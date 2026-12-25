@@ -11,7 +11,15 @@
       "cefr": "B1",
       "summaryRu": "First Conditional описывает реальную ситуацию в будущем и её вероятный результат. Second Conditional — воображаемую, маловероятную ситуацию в настоящем/будущем или совет «на твоём месте».",
       "formula": "If + Present Simple, will + V1  vs  If + Past Simple, would + V1",
-      "markers": ["if", "unless", "will", "would", "If I were you", "tomorrow", "imagine"],
+      "markers": [
+        "if",
+        "unless",
+        "will",
+        "would",
+        "If I were you",
+        "tomorrow",
+        "imagine"
+      ],
       "ruTrap": "В русском языке «если» часто сочетается с будущим временем («если пойдёт дождь, мы останемся») и с частицей «бы» в обеих частях («если бы я знал, я бы сказал»). В английском ЗАПРЕЩЕНО ставить will/would внутри if-части!",
       "contrast": {
         "left": {
@@ -30,8 +38,20 @@
         }
       },
       "signalWords": {
-        "left": ["tomorrow", "soon", "if it rains", "unless", "probably"],
-        "right": ["If I were you", "if I had", "imagine", "in theory", "dream"]
+        "left": [
+          "tomorrow",
+          "soon",
+          "if it rains",
+          "unless",
+          "probably"
+        ],
+        "right": [
+          "If I were you",
+          "if I had",
+          "imagine",
+          "in theory",
+          "dream"
+        ]
       },
       "ruleStepsRu": [
         "Проверь реальность ситуации: это реальный план на будущее или фантазия/совет?",
@@ -49,7 +69,100 @@
           "right": "If I had more time, I would learn Italian.",
           "noteRu": "В части с if нужен Past Simple (had), а would ставится только в главной части."
         }
-      ]
+      ],
+      "deepTheory": {
+        "intuitionRu": "Разница между First и Second Conditional — это уровень реальности. Если ситуация вполне может произойти завтра («Если пойдёт дождь, вызовем такси») — это First Conditional (Present Simple + will). Если мы мечтаем, представляем маловероятный сценарий или даём совет «на твоём месте» — сдвигаем оба глагола на шаг в прошлое: Second Conditional (Past Simple + would).",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "1-й тип (реально)",
+            "pattern": "If + Present Simple, S + will + V1",
+            "exampleEn": "If the client approves the draft, we will launch on Friday.",
+            "exampleRu": "Если клиент утвердит черновик, мы запустимся в пятницу."
+          },
+          {
+            "kind": "+",
+            "labelRu": "2-й тип (гипотетически)",
+            "pattern": "If + Past Simple / were, S + would + V1",
+            "exampleEn": "If I had a four-day week, I would travel every Friday.",
+            "exampleRu": "Если бы у меня была четырёхдневная неделя, я бы путешествовал каждую пятницу."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Отрицание в условии и результате",
+            "pattern": "If + don't/didn't + V1, S + won't/wouldn't + V1",
+            "exampleEn": "If we don't hurry, we won't catch the ferry.",
+            "exampleRu": "Если мы не поторопимся, мы не успеем на паром."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вопрос + формула совета",
+            "pattern": "What would you do if...?  |  If I were you, I would...",
+            "exampleEn": "If I were you, I would accept that remote offer.",
+            "exampleRu": "На твоём месте я бы принял это удалённое предложение."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "If I get the bonus, I will buy a new bike.",
+            "leftRu": "Если я получу премию, я куплю новый велосипед (премия реальна).",
+            "rightEn": "If I won the lottery, I would buy a sailboat.",
+            "rightRu": "Если бы я выиграл в лотерею, я бы купил парусник (мечта).",
+            "diffRu": "Глаголы в Second Conditional выглядят как прошедшее время, но говорят о НАСТОЯЩЕМ или БУДУЩЕМ — это «грамматическая дистанция» от реальности."
+          },
+          {
+            "leftEn": "If she calls, I will tell her.",
+            "leftRu": "Если она позвонит, я ей скажу (ожидаю звонка).",
+            "rightEn": "If she called, I would tell her.",
+            "rightRu": "Если бы она позвонила, я бы ей сказал (но вряд ли позвонит).",
+            "diffRu": "Одна и та же фраза в 1-м и 2-м типе показывает, насколько говорящий верит в вероятность события."
+          },
+          {
+            "leftEn": "Unless it rains, we will eat outside.",
+            "leftRu": "Если не пойдёт дождь, мы поедим на улице.",
+            "rightEn": "If it doesn't rain, we will eat outside.",
+            "rightRu": "Если не пойдёт дождь, мы поедим на улице.",
+            "diffRu": "Unless означает «если не» — после него уже не нужно отрицание don’t/doesn’t."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Без will после if",
+            "sentenceEn": "If you finish early today, we will walk to the harbour.",
+            "translationRu": "Если ты закончишь сегодня пораньше, мы прогуляемся к гавани.",
+            "highlight": "If you finish",
+            "whyRu": "Главное правило английских условий: сразу после if никогда не ставится will (только Present Simple)."
+          },
+          {
+            "contextTag": "Совет",
+            "sentenceEn": "If I were you, I would double-check the contract before signing.",
+            "translationRu": "На твоём месте я бы перепроверил контракт перед подписанием.",
+            "highlight": "If I were you",
+            "whyRu": "В Second Conditional для совета принято говорить If I were you (а не was) + I would + V1."
+          },
+          {
+            "contextTag": "Обратный порядок",
+            "sentenceEn": "We would hire two more designers if the budget allowed it.",
+            "translationRu": "Мы бы наняли ещё двух дизайнеров, если бы бюджет это позволял.",
+            "highlight": "would hire",
+            "whyRu": "Части можно менять местами: когда if стоит в середине предложения, запятая перед ним не ставится."
+          },
+          {
+            "contextTag": "Вопрос",
+            "sentenceEn": "What would you do if you could live in any city for a year?",
+            "translationRu": "Что бы ты делал, если бы мог прожить год в любом городе?",
+            "highlight": "What would you do",
+            "whyRu": "В вопросе Second Conditional вспомогательный глагол would выносится перед подлежащим."
+          },
+          {
+            "contextTag": "Модальный в результате",
+            "sentenceEn": "If you leave now, you might avoid the evening traffic.",
+            "translationRu": "Если ты выедешь сейчас, ты, возможно, избежишь вечерних пробок.",
+            "highlight": "might avoid",
+            "whyRu": "Вместо will в реальном условии можно ставить can / may / might, чтобы смягчить уверенность."
+          }
+        ]
+      }
     },
     {
       "id": "gram_b1_passive_present_past",
@@ -57,7 +170,15 @@
       "cefr": "B1",
       "summaryRu": "Страдательный залог (Passive) переносит фокус с исполнителя на объект или само действие. Формируется связкой to be в нужном времени и третьей формой глагола (V3).",
       "formula": "am/is/are + V3  vs  was/were + V3  (+ by agent)",
-      "markers": ["is made", "are sold", "was built", "were sent", "by", "every year", "in 2020"],
+      "markers": [
+        "is made",
+        "are sold",
+        "was built",
+        "were sent",
+        "by",
+        "every year",
+        "in 2020"
+      ],
       "ruTrap": "В русском часто используют безличные предложения без подлежащего («здесь говорят по-английски», «этот мост построили в 1998 году»). В английском обязательно нужно подлежащее + to be + V3 — нельзя просто сказать Here speak English или This bridge built in 1998.",
       "contrast": {
         "left": {
@@ -76,8 +197,19 @@
         }
       },
       "signalWords": {
-        "left": ["the team", "the author", "we", "they built"],
-        "right": ["was built", "is grown", "are delivered", "by a designer", "in 2015"]
+        "left": [
+          "the team",
+          "the author",
+          "we",
+          "they built"
+        ],
+        "right": [
+          "was built",
+          "is grown",
+          "are delivered",
+          "by a designer",
+          "in 2015"
+        ]
       },
       "ruleStepsRu": [
         "Спроси: подлежащее само выполняет действие или испытывает его на себе?",
@@ -95,7 +227,100 @@
           "right": "The email was written by Alex.",
           "noteRu": "В пассиве всегда используется третья форма (V3 — written), а не вторая (wrote)."
         }
-      ]
+      ],
+      "deepTheory": {
+        "intuitionRu": "В русском мы легко говорим без подлежащего: «Мост построили в 1990 году», «Здесь продают свежий хлеб». В английском предложение не может жить без подлежащего, поэтому объект («мост», «хлеб») ставится на первое место и включается Пассив: глагол be в нужном времени + третья форма глагола (V3).",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Present Simple Passive",
+            "pattern": "S + am/is/are + V3",
+            "exampleEn": "Fresh bread is delivered to this cafe every morning.",
+            "exampleRu": "Свежий хлеб доставляют в это кафе каждое утро."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Past Simple Passive",
+            "pattern": "S + was/were + V3",
+            "exampleEn": "These wooden chairs were designed by a Danish studio.",
+            "exampleRu": "Эти деревянные стулья спроектировала датская студия."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Отрицание в Пассиве",
+            "pattern": "S + isn't/aren't / wasn't/weren't + V3",
+            "exampleEn": "Our personal data isn't shared with third parties.",
+            "exampleRu": "Наши персональные данные не передаются третьим лицам."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вопрос в Пассиве",
+            "pattern": "Is/Are/Was/Were + S + V3?",
+            "exampleEn": "When was this historic bridge repaired?",
+            "exampleRu": "Когда отремонтировали этот исторический мост?"
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "An Italian architect designed this station.",
+            "leftRu": "Итальянский архитектор спроектировал эту станцию (фокус на авторе).",
+            "rightEn": "This station was designed by an Italian architect.",
+            "rightRu": "Эта станция была спроектирована итальянским архитектором (фокус на станции).",
+            "diffRu": "Active выделяет исполнителя; Passive выдвигает на первый план сам объект или результат."
+          },
+          {
+            "leftEn": "English is spoken in over 50 countries.",
+            "leftRu": "На английском говорят более чем в 50 странах (факт сейчас).",
+            "rightEn": "Latin was spoken across the Roman Empire.",
+            "rightRu": "На латыни говорили по всей Римской империи (факт в прошлом).",
+            "diffRu": "Время в пассиве меняется ТОЛЬКО через глагол be (is/are vs was/were), а третья форма V3 всегда неизменна."
+          },
+          {
+            "leftEn": "The letter was written by Anna.",
+            "leftRu": "Письмо было написано Анной (исполнитель → by).",
+            "rightEn": "The letter was written with a fountain pen.",
+            "rightRu": "Письмо было написано перьевой ручкой (инструмент → with).",
+            "diffRu": "Предлог by указывает КТО выполнил действие, а предлог with — ЧЕМ (каким инструментом)."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Технологии",
+            "sentenceEn": "All user guides are translated into twelve languages before release.",
+            "translationRu": "Все руководства переводят на двенадцать языков перед релизом.",
+            "highlight": "are translated",
+            "whyRu": "Подлежащее guides во множественном числе, действие регулярное → Present Simple Passive (are + V3)."
+          },
+          {
+            "contextTag": "Сервис",
+            "sentenceEn": "The faulty battery was replaced free of charge yesterday.",
+            "translationRu": "Неисправный аккумулятор вчера заменили бесплатно.",
+            "highlight": "was replaced",
+            "whyRu": "Нам неважно, какой именно мастер это сделал, важен результат в прошлом → Past Simple Passive."
+          },
+          {
+            "contextTag": "Безопасность",
+            "sentenceEn": "The network is protected by an automated firewall.",
+            "translationRu": "Сеть защищена автоматическим брандмауэром.",
+            "highlight": "is protected by",
+            "whyRu": "Перед агентом действия в пассиве всегда используется предлог by (а не from)."
+          },
+          {
+            "contextTag": "Неправильный глагол",
+            "sentenceEn": "Those articles were written by two editors in London.",
+            "translationRu": "Те статьи были написаны двумя редакторами в Лондоне.",
+            "highlight": "were written",
+            "whyRu": "Для множественного числа articles нужно were + третья форма V3 (written, а не wrote)."
+          },
+          {
+            "contextTag": "Вопрос",
+            "sentenceEn": "Where are these coffee beans grown?",
+            "translationRu": "Где выращивают эти кофейные зёрна?",
+            "highlight": "are these coffee beans grown",
+            "whyRu": "В вопросе пассива глагол are выносится перед подлежащим, а V3 (grown) остаётся в конце."
+          }
+        ]
+      }
     }
   ],
   "lexemes": [
@@ -105,11 +330,20 @@
       "pos": "verb",
       "translationRu": "строить, возводить",
       "ipa": "/bɪld/",
-      "forms": { "past": "built", "pastParticiple": "built", "presentParticiple": "building", "thirdPerson": "builds" },
+      "forms": {
+        "past": "built",
+        "pastParticiple": "built",
+        "presentParticiple": "building",
+        "thirdPerson": "builds"
+      },
       "exampleEn": "The new station was built last year.",
       "exampleRu": "Новую станцию построили в прошлом году.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_choose",
@@ -117,11 +351,20 @@
       "pos": "verb",
       "translationRu": "выбирать",
       "ipa": "/tʃuːz/",
-      "forms": { "past": "chose", "pastParticiple": "chosen", "presentParticiple": "choosing", "thirdPerson": "chooses" },
+      "forms": {
+        "past": "chose",
+        "pastParticiple": "chosen",
+        "presentParticiple": "choosing",
+        "thirdPerson": "chooses"
+      },
       "exampleEn": "The winners are chosen by the jury.",
       "exampleRu": "Победителей выбирает жюри.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_write",
@@ -129,11 +372,20 @@
       "pos": "verb",
       "translationRu": "писать, составлять",
       "ipa": "/raɪt/",
-      "forms": { "past": "wrote", "pastParticiple": "written", "presentParticiple": "writing", "thirdPerson": "writes" },
+      "forms": {
+        "past": "wrote",
+        "pastParticiple": "written",
+        "presentParticiple": "writing",
+        "thirdPerson": "writes"
+      },
       "exampleEn": "This report was written in two hours.",
       "exampleRu": "Этот отчёт был написан за два часа.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_send",
@@ -141,11 +393,20 @@
       "pos": "verb",
       "translationRu": "отправлять, высылать",
       "ipa": "/send/",
-      "forms": { "past": "sent", "pastParticiple": "sent", "presentParticiple": "sending", "thirdPerson": "sends" },
+      "forms": {
+        "past": "sent",
+        "pastParticiple": "sent",
+        "presentParticiple": "sending",
+        "thirdPerson": "sends"
+      },
       "exampleEn": "All invoices are sent on Mondays.",
       "exampleRu": "Все счета отправляются по понедельникам.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_sell",
@@ -153,11 +414,20 @@
       "pos": "verb",
       "translationRu": "продавать",
       "ipa": "/sel/",
-      "forms": { "past": "sold", "pastParticiple": "sold", "presentParticiple": "selling", "thirdPerson": "sells" },
+      "forms": {
+        "past": "sold",
+        "pastParticiple": "sold",
+        "presentParticiple": "selling",
+        "thirdPerson": "sells"
+      },
       "exampleEn": "Fresh bread is sold in this bakery.",
       "exampleRu": "Свежий хлеб продаётся в этой пекарне.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_grow",
@@ -165,11 +435,20 @@
       "pos": "verb",
       "translationRu": "расти, выращивать",
       "ipa": "/ɡrəʊ/",
-      "forms": { "past": "grew", "pastParticiple": "grown", "presentParticiple": "growing", "thirdPerson": "grows" },
+      "forms": {
+        "past": "grew",
+        "pastParticiple": "grown",
+        "presentParticiple": "growing",
+        "thirdPerson": "grows"
+      },
       "exampleEn": "Coffee is grown in Colombia.",
       "exampleRu": "Кофе выращивается в Колумбии.",
       "cefr": "B1",
-      "tags": ["irregular", "passive", "b1"]
+      "tags": [
+        "irregular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_deliver",
@@ -177,11 +456,20 @@
       "pos": "verb",
       "translationRu": "доставлять",
       "ipa": "/dɪˈlɪvə/",
-      "forms": { "past": "delivered", "pastParticiple": "delivered", "presentParticiple": "delivering", "thirdPerson": "delivers" },
+      "forms": {
+        "past": "delivered",
+        "pastParticiple": "delivered",
+        "presentParticiple": "delivering",
+        "thirdPerson": "delivers"
+      },
       "exampleEn": "If we order now, it will be delivered tomorrow.",
       "exampleRu": "Если закажем сейчас, это доставят завтра.",
       "cefr": "B1",
-      "tags": ["regular", "passive", "b1"]
+      "tags": [
+        "regular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_design",
@@ -189,11 +477,20 @@
       "pos": "verb",
       "translationRu": "проектировать, создавать дизайн",
       "ipa": "/dɪˈzaɪn/",
-      "forms": { "past": "designed", "pastParticiple": "designed", "presentParticiple": "designing", "thirdPerson": "designs" },
+      "forms": {
+        "past": "designed",
+        "pastParticiple": "designed",
+        "presentParticiple": "designing",
+        "thirdPerson": "designs"
+      },
       "exampleEn": "The app was designed by a small studio.",
       "exampleRu": "Приложение спроектировала небольшая студия.",
       "cefr": "B1",
-      "tags": ["regular", "passive", "b1"]
+      "tags": [
+        "regular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_offer",
@@ -201,11 +498,20 @@
       "pos": "verb",
       "translationRu": "предлагать",
       "ipa": "/ˈɒfə/",
-      "forms": { "past": "offered", "pastParticiple": "offered", "presentParticiple": "offering", "thirdPerson": "offers" },
+      "forms": {
+        "past": "offered",
+        "pastParticiple": "offered",
+        "presentParticiple": "offering",
+        "thirdPerson": "offers"
+      },
       "exampleEn": "If they offered me that job, I would accept.",
       "exampleRu": "Если бы мне предложили эту работу, я бы согласился.",
       "cefr": "B1",
-      "tags": ["regular", "conditional", "b1"]
+      "tags": [
+        "regular",
+        "conditional",
+        "b1"
+      ]
     },
     {
       "id": "b1_publish",
@@ -213,11 +519,20 @@
       "pos": "verb",
       "translationRu": "публиковать",
       "ipa": "/ˈpʌblɪʃ/",
-      "forms": { "past": "published", "pastParticiple": "published", "presentParticiple": "publishing", "thirdPerson": "publishes" },
+      "forms": {
+        "past": "published",
+        "pastParticiple": "published",
+        "presentParticiple": "publishing",
+        "thirdPerson": "publishes"
+      },
       "exampleEn": "The new guide was published yesterday.",
       "exampleRu": "Новое руководство опубликовали вчера.",
       "cefr": "B1",
-      "tags": ["regular", "passive", "b1"]
+      "tags": [
+        "regular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_invite",
@@ -225,11 +540,20 @@
       "pos": "verb",
       "translationRu": "приглашать",
       "ipa": "/ɪnˈvaɪt/",
-      "forms": { "past": "invited", "pastParticiple": "invited", "presentParticiple": "inviting", "thirdPerson": "invites" },
+      "forms": {
+        "past": "invited",
+        "pastParticiple": "invited",
+        "presentParticiple": "inviting",
+        "thirdPerson": "invites"
+      },
       "exampleEn": "We were invited to the launch event.",
       "exampleRu": "Нас пригласили на презентацию.",
       "cefr": "B1",
-      "tags": ["regular", "passive", "b1"]
+      "tags": [
+        "regular",
+        "passive",
+        "b1"
+      ]
     },
     {
       "id": "b1_protect",
@@ -237,11 +561,140 @@
       "pos": "verb",
       "translationRu": "защищать",
       "ipa": "/prəˈtekt/",
-      "forms": { "past": "protected", "pastParticiple": "protected", "presentParticiple": "protecting", "thirdPerson": "protects" },
+      "forms": {
+        "past": "protected",
+        "pastParticiple": "protected",
+        "presentParticiple": "protecting",
+        "thirdPerson": "protects"
+      },
       "exampleEn": "All backups are protected by validation.",
       "exampleRu": "Все резервные копии защищены проверкой.",
       "cefr": "B1",
-      "tags": ["regular", "passive", "b1"]
+      "tags": [
+        "regular",
+        "passive",
+        "b1"
+      ]
+    },
+    {
+      "id": "b1_repair",
+      "lemma": "repair",
+      "pos": "verb",
+      "translationRu": "ремонтировать, чинить",
+      "ipa": "/rɪˈpeə/",
+      "forms": {
+        "past": "repaired",
+        "pastParticiple": "repaired",
+        "presentParticiple": "repairing",
+        "thirdPerson": "repairs"
+      },
+      "exampleEn": "The old bridge was repaired last summer.",
+      "exampleRu": "Старый мост отремонтировали прошлым летом.",
+      "cefr": "B1",
+      "tags": [
+        "passive",
+        "daily"
+      ]
+    },
+    {
+      "id": "b1_approve",
+      "lemma": "approve",
+      "pos": "verb",
+      "translationRu": "одобрять, утверждать",
+      "ipa": "/əˈpruːv/",
+      "forms": {
+        "past": "approved",
+        "pastParticiple": "approved",
+        "presentParticiple": "approving",
+        "thirdPerson": "approves"
+      },
+      "exampleEn": "If the budget is approved, we will hire two designers.",
+      "exampleRu": "Если бюджет утвердят, мы наймём двух дизайнеров.",
+      "cefr": "B1",
+      "tags": [
+        "work",
+        "conditional"
+      ]
+    },
+    {
+      "id": "b1_translate",
+      "lemma": "translate",
+      "pos": "verb",
+      "translationRu": "переводить (текст)",
+      "ipa": "/trænzˈleɪt/",
+      "forms": {
+        "past": "translated",
+        "pastParticiple": "translated",
+        "presentParticiple": "translating",
+        "thirdPerson": "translates"
+      },
+      "exampleEn": "The app is translated into twelve languages.",
+      "exampleRu": "Приложение переведено на двенадцать языков.",
+      "cefr": "B1",
+      "tags": [
+        "passive",
+        "tech"
+      ]
+    },
+    {
+      "id": "b1_afford",
+      "lemma": "afford",
+      "pos": "verb",
+      "translationRu": "позволить себе (финансово)",
+      "ipa": "/əˈfɔːd/",
+      "forms": {
+        "past": "afforded",
+        "pastParticiple": "afforded",
+        "presentParticiple": "affording",
+        "thirdPerson": "affords"
+      },
+      "exampleEn": "If I could afford a sailboat, I would travel every summer.",
+      "exampleRu": "Если бы я мог позволить себе парусник, я бы путешествовал каждое лето.",
+      "cefr": "B1",
+      "tags": [
+        "conditional",
+        "finance"
+      ]
+    },
+    {
+      "id": "b1_replace",
+      "lemma": "replace",
+      "pos": "verb",
+      "translationRu": "заменять",
+      "ipa": "/rɪˈpleɪs/",
+      "forms": {
+        "past": "replaced",
+        "pastParticiple": "replaced",
+        "presentParticiple": "replacing",
+        "thirdPerson": "replaces"
+      },
+      "exampleEn": "The broken battery was replaced free of charge.",
+      "exampleRu": "Сломанный аккумулятор заменили бесплатно.",
+      "cefr": "B1",
+      "tags": [
+        "passive",
+        "service"
+      ]
+    },
+    {
+      "id": "b1_accept",
+      "lemma": "accept",
+      "pos": "verb",
+      "translationRu": "принимать (предложение)",
+      "ipa": "/əkˈsept/",
+      "forms": {
+        "past": "accepted",
+        "pastParticiple": "accepted",
+        "presentParticiple": "accepting",
+        "thirdPerson": "accepts"
+      },
+      "exampleEn": "If they offered me that role, I would accept it immediately.",
+      "exampleRu": "Если бы мне предложили эту роль, я бы сразу её принял.",
+      "cefr": "B1",
+      "tags": [
+        "work",
+        "conditional"
+      ]
     }
   ],
   "drills": [
@@ -249,7 +702,9 @@
       "id": "b1-cloze-01",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_send"],
+      "lexemeIds": [
+        "b1_send"
+      ],
       "difficulty": 2,
       "promptRu": "Выбери правильную форму в if-части реального условия (First Conditional).",
       "hintRu": "В части с if никогда не ставим will.",
@@ -281,7 +736,9 @@
       "id": "b1-cloze-02",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_choose"],
+      "lexemeIds": [
+        "b1_choose"
+      ],
       "difficulty": 2,
       "promptRu": "Выбери форму для совета «на твоём месте» (Second Conditional).",
       "hintRu": "Фраза If I were you всегда сочетается с would + V1.",
@@ -313,7 +770,9 @@
       "id": "b1-cloze-03",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_build"],
+      "lexemeIds": [
+        "b1_build"
+      ],
       "difficulty": 2,
       "promptRu": "Выбери верную форму пассива для завершённого события в прошлом.",
       "hintRu": "Есть маркер in 1998, а дом не строит сам себя.",
@@ -345,7 +804,9 @@
       "id": "b1-cloze-04",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_grow"],
+      "lexemeIds": [
+        "b1_grow"
+      ],
       "difficulty": 2,
       "promptRu": "Выбери форму, чтобы сказать о регулярном факте («кофе выращивают»).",
       "hintRu": "Факт происходит постоянно — Present Simple Passive.",
@@ -377,7 +838,9 @@
       "id": "b1-morph-01",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_write"],
+      "lexemeIds": [
+        "b1_write"
+      ],
       "difficulty": 2,
       "promptRu": "Перепиши предложение в Past Simple Passive.",
       "sourceSentence": "Elena wrote this guide yesterday.",
@@ -394,7 +857,9 @@
       "id": "b1-morph-02",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_sell"],
+      "lexemeIds": [
+        "b1_sell"
+      ],
       "difficulty": 2,
       "promptRu": "Преобразуй в Present Simple Passive (без указания they).",
       "sourceSentence": "They sell organic apples in this market.",
@@ -410,7 +875,9 @@
       "id": "b1-morph-03",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_offer"],
+      "lexemeIds": [
+        "b1_offer"
+      ],
       "difficulty": 3,
       "promptRu": "Сделай из реального условия гипотетическое (Second Conditional).",
       "sourceSentence": "If they offer me a bonus, I will accept.",
@@ -427,11 +894,26 @@
       "id": "b1-tile-01",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_deliver"],
+      "lexemeIds": [
+        "b1_deliver"
+      ],
       "difficulty": 2,
       "promptRu": "Собери фразу: «Если ты закажешь сегодня, это доставят завтра».",
-      "correctSequence": ["If", "you", "order", "today,", "it", "will", "arrive", "tomorrow"],
-      "distractors": ["would", "arrives", "ordered"],
+      "correctSequence": [
+        "If",
+        "you",
+        "order",
+        "today,",
+        "it",
+        "will",
+        "arrive",
+        "tomorrow"
+      ],
+      "distractors": [
+        "would",
+        "arrives",
+        "ordered"
+      ],
       "hintRu": "После if ставь Present Simple, во второй части — will.",
       "explanationRu": "First Conditional: If you order today, it will arrive tomorrow."
     },
@@ -439,11 +921,25 @@
       "id": "b1-tile-02",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_design"],
+      "lexemeIds": [
+        "b1_design"
+      ],
       "difficulty": 2,
       "promptRu": "Собери предложение: «Логотип был создан небольшой студией».",
-      "correctSequence": ["The", "logo", "was", "designed", "by", "a", "studio"],
-      "distractors": ["were", "designing", "from"],
+      "correctSequence": [
+        "The",
+        "logo",
+        "was",
+        "designed",
+        "by",
+        "a",
+        "studio"
+      ],
+      "distractors": [
+        "were",
+        "designing",
+        "from"
+      ],
       "hintRu": "Исполнитель в пассиве вводится предлогом by.",
       "explanationRu": "Past Simple Passive + исполнитель: was designed by a studio."
     },
@@ -451,11 +947,26 @@
       "id": "b1-tile-03",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_invite"],
+      "lexemeIds": [
+        "b1_invite"
+      ],
       "difficulty": 2,
       "promptRu": "Собери совет: «На твоём месте я бы пригласил его».",
-      "correctSequence": ["If", "I", "were", "you,", "I", "would", "invite", "him"],
-      "distractors": ["am", "will", "invited"],
+      "correctSequence": [
+        "If",
+        "I",
+        "were",
+        "you,",
+        "I",
+        "would",
+        "invite",
+        "him"
+      ],
+      "distractors": [
+        "am",
+        "will",
+        "invited"
+      ],
       "hintRu": "Устойчивая формула совета: If I were you, I would...",
       "explanationRu": "В Second Conditional для совета классически используется If I were you, I would + V1."
     },
@@ -463,12 +974,30 @@
       "id": "b1-error-01",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_publish"],
+      "lexemeIds": [
+        "b1_publish"
+      ],
       "difficulty": 2,
       "promptRu": "Найди типичную ошибку в части с if (First Conditional).",
-      "tokens": ["If", "she", "will publish", "it", "early,", "we", "will", "share", "it."],
+      "tokens": [
+        "If",
+        "she",
+        "will",
+        "publish",
+        "it",
+        "early,",
+        "we",
+        "will",
+        "share",
+        "it."
+      ],
       "errorIndex": 2,
-      "correctionOptions": ["publishes", "published", "would publish"],
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "publishes",
+        "published",
+        "would publish"
+      ],
       "correctCorrection": "publishes",
       "correctionExplanations": {
         "published": "Не подходит: published относится ко второму типу условия, а во второй части стоит will share.",
@@ -481,12 +1010,26 @@
       "id": "b1-error-02",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_write"],
+      "lexemeIds": [
+        "b1_write"
+      ],
       "difficulty": 2,
       "promptRu": "Найди неправильную форму глагола в страдательном залоге.",
-      "tokens": ["Those", "articles", "were", "wrote", "by", "two", "editors."],
+      "tokens": [
+        "Those",
+        "articles",
+        "were",
+        "wrote",
+        "by",
+        "two",
+        "editors."
+      ],
       "errorIndex": 3,
-      "correctionOptions": ["written", "write", "writing"],
+      "correctionOptions": [
+        "written",
+        "write",
+        "writing"
+      ],
       "correctCorrection": "written",
       "correctionExplanations": {
         "write": "Не подходит: V1 не используется после were для образования пассива.",
@@ -499,12 +1042,27 @@
       "id": "b1-error-03",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_protect"],
+      "lexemeIds": [
+        "b1_protect"
+      ],
       "difficulty": 2,
       "promptRu": "Найди неверный предлог перед исполнителем в пассиве.",
-      "tokens": ["The", "system", "is", "protected", "from", "an", "expert", "team."],
+      "tokens": [
+        "The",
+        "system",
+        "is",
+        "protected",
+        "from",
+        "an",
+        "expert",
+        "team."
+      ],
       "errorIndex": 4,
-      "correctionOptions": ["by", "of", "for"],
+      "correctionOptions": [
+        "by",
+        "of",
+        "for"
+      ],
       "correctCorrection": "by",
       "correctionExplanations": {
         "of": "Не подходит: of не указывает на исполнителя действия в Passive Voice.",
@@ -517,7 +1075,9 @@
       "id": "b1-trans-01",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_build"],
+      "lexemeIds": [
+        "b1_build"
+      ],
       "difficulty": 2,
       "promptRu": "Переведи на английский безличное русское предложение (используй Passive).",
       "sourceRu": "Этот офис построили в 2020 году.",
@@ -532,7 +1092,9 @@
       "id": "b1-trans-02",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_first_vs_second_conditional",
-      "lexemeIds": ["b1_choose"],
+      "lexemeIds": [
+        "b1_choose"
+      ],
       "difficulty": 2,
       "promptRu": "Переведи совет (Second Conditional).",
       "sourceRu": "На твоём месте я бы выбрал этот курс.",
@@ -550,7 +1112,9 @@
       "id": "b1-trans-03",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_passive_present_past",
-      "lexemeIds": ["b1_send"],
+      "lexemeIds": [
+        "b1_send"
+      ],
       "difficulty": 2,
       "promptRu": "Переведи на английский (Present Simple Passive).",
       "sourceRu": "Письма отправляются каждый понедельник.",
@@ -563,6 +1127,370 @@
       ],
       "hintRu": "Множественное число → are + V3 (sent).",
       "explanationRu": "Регулярное пассивное действие → Present Simple Passive: are sent every Monday."
+    },
+    {
+      "id": "b1-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_accept",
+        "b1_offer"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму для гипотетической ситуации (Second Conditional).",
+      "hintRu": "В главной части стоит would accept — значит условие гипотетическое.",
+      "explanationRu": "В Second Conditional условие после if стоит в Past Simple (offered), а результат — с would + V1.",
+      "sentenceBefore": "If the studio ",
+      "sentenceAfter": " me a remote contract, I would accept it right away.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "offered",
+          "isCorrect": true,
+          "explanationRu": "В Second Conditional в if-части нужен Past Simple (offered) в паре с would accept."
+        },
+        {
+          "id": "opt-2",
+          "text": "offers",
+          "isCorrect": false,
+          "explanationRu": "Present Simple (offers) используется в First Conditional в паре с will, а не would."
+        },
+        {
+          "id": "opt-3",
+          "text": "would offer",
+          "isCorrect": false,
+          "explanationRu": "Внутри if-части нельзя ставить would."
+        }
+      ]
+    },
+    {
+      "id": "b1-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_translate"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери верную форму Present Simple Passive для регулярного факта.",
+      "hintRu": "Подлежащее user guides во множественном числе → are + V3.",
+      "explanationRu": "Для множественного числа в Present Simple Passive используется are + V3: are translated.",
+      "sentenceBefore": "All user guides ",
+      "sentenceAfter": " into six languages before every release.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "are translated",
+          "isCorrect": true,
+          "explanationRu": "Подлежащее guides во множественном числе, факт регулярный — нужен Present Simple Passive (are translated)."
+        },
+        {
+          "id": "opt-2",
+          "text": "is translated",
+          "isCorrect": false,
+          "explanationRu": "Guides — множественное число, поэтому вместо is нужно are."
+        },
+        {
+          "id": "opt-3",
+          "text": "translate",
+          "isCorrect": false,
+          "explanationRu": "Руководства не переводят сами себя — нужен пассивный залог."
+        }
+      ]
+    },
+    {
+      "id": "b1-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_approve"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи реальное условие (First Conditional) в гипотетическое (Second Conditional).",
+      "hintRu": "Замени approve → approved и will start → would start.",
+      "explanationRu": "Second Conditional сдвигает время на шаг назад: If they approved the plan, we would start tomorrow.",
+      "sourceSentence": "If they approve the plan, we will start tomorrow.",
+      "instructionRu": "Перестрой в Second Conditional (гипотетическая ситуация).",
+      "canonicalAnswer": "If they approved the plan, we would start tomorrow.",
+      "acceptedAnswers": [
+        "If they approved the plan, we would start tomorrow.",
+        "If they approved the plan, we'd start tomorrow."
+      ]
+    },
+    {
+      "id": "b1-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_invite"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой совет в классическую конструкцию Second Conditional с If I were you.",
+      "hintRu": "If I were you, I would invite...",
+      "explanationRu": "В вежливом совете используется формула If I were you, I would + V1.",
+      "sourceSentence": "You should invite Emma to the workshop.",
+      "instructionRu": "Перефразируй как совет через If I were you, I would...",
+      "canonicalAnswer": "If I were you, I would invite Emma to the workshop.",
+      "acceptedAnswers": [
+        "If I were you, I would invite Emma to the workshop.",
+        "If I were you, I'd invite Emma to the workshop."
+      ]
+    },
+    {
+      "id": "b1-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_repair"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой предложение из Active Voice в Past Simple Passive.",
+      "hintRu": "The roof + was + V3 (repaired) + last autumn.",
+      "explanationRu": "Объект (the roof) становится подлежащим, а сказуемое — was repaired (Past Simple Passive).",
+      "sourceSentence": "Workers repaired the roof last autumn.",
+      "instructionRu": "Перестрой в Past Simple Passive (без указания workers).",
+      "canonicalAnswer": "The roof was repaired last autumn.",
+      "acceptedAnswers": [
+        "The roof was repaired last autumn.",
+        "The roof was repaired by workers last autumn."
+      ]
+    },
+    {
+      "id": "b1-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_afford"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу в Second Conditional: «Если бы у меня было больше времени, я бы выучил испанский».",
+      "hintRu": "После If ставится Past Simple (had), в главной части — would learn.",
+      "explanationRu": "Second Conditional для воображаемой ситуации сейчас: If I had more time, I would learn Spanish.",
+      "correctSequence": [
+        "If",
+        "I",
+        "had",
+        "more",
+        "time,",
+        "I",
+        "would",
+        "learn",
+        "Spanish."
+      ],
+      "distractors": [
+        "have",
+        "will"
+      ]
+    },
+    {
+      "id": "b1-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_replace"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери вопрос в Past Simple Passive: «Когда заменили сломанный замок?»",
+      "hintRu": "Вопрос в Past Passive: When + was + подлежащее + V3?",
+      "explanationRu": "В вопросе Past Simple Passive вспомогательный глагол was стоит перед подлежащим: When was the broken lock replaced?",
+      "correctSequence": [
+        "When",
+        "was",
+        "the",
+        "broken",
+        "lock",
+        "replaced?"
+      ],
+      "distractors": [
+        "did",
+        "replace"
+      ]
+    },
+    {
+      "id": "b1-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_deliver"
+      ],
+      "difficulty": 1,
+      "promptRu": "Собери фразу в Present Simple Passive: «Свежий хлеб доставляют каждое утро».",
+      "hintRu": "Хлеб (bread) — неисчисляемое существительное в единственном числе (is delivered).",
+      "explanationRu": "Слово bread неисчисляемое и требует глагола is: Fresh bread is delivered every morning.",
+      "correctSequence": [
+        "Fresh",
+        "bread",
+        "is",
+        "delivered",
+        "every",
+        "morning."
+      ],
+      "distractors": [
+        "are",
+        "delivers"
+      ]
+    },
+    {
+      "id": "b1-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_offer"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди лишнее модальное слово в if-части условного предложения.",
+      "hintRu": "Внутри условия после if нельзя ставить would.",
+      "explanationRu": "В Second Conditional после if ставится Past Simple (knew), а would используется только в главной части.",
+      "tokens": [
+        "If",
+        "I",
+        "would",
+        "know",
+        "his",
+        "number,",
+        "I",
+        "would",
+        "call",
+        "him."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "knew",
+        "know",
+        "will know"
+      ],
+      "correctCorrection": "knew",
+      "correctionExplanations": {
+        "knew": "В if-части Second Conditional используется Past Simple (knew), без would.",
+        "know": "Present Simple (know) не сочетается с would call в главной части.",
+        "will know": "Will также нельзя ставить внутри условия после if."
+      }
+    },
+    {
+      "id": "b1-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_accept"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в сочетании времён (First Conditional vs Second Conditional).",
+      "hintRu": "Если условие реально (If it rains), в результате нужен will, а не would.",
+      "explanationRu": "В реальном условии First Conditional (If it rains) главная часть строится через will, а не would.",
+      "tokens": [
+        "If",
+        "it",
+        "rains",
+        "tomorrow,",
+        "we",
+        "would",
+        "stay",
+        "at",
+        "home."
+      ],
+      "errorIndex": 5,
+      "correctionOptions": [
+        "will",
+        "are",
+        "were"
+      ],
+      "correctCorrection": "will",
+      "correctionExplanations": {
+        "will": "First Conditional (If + Present Simple) требует will + V1 в результате.",
+        "are": "Are stay грамматически некорректно.",
+        "were": "Were stay не образует правильной формы глагола."
+      }
+    },
+    {
+      "id": "b1-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_design"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в согласовании глагола be в Past Simple Passive.",
+      "hintRu": "Подлежащее these chairs — множественное число.",
+      "explanationRu": "Для подлежащего во множественном числе (these chairs) в Past Simple Passive нужен глагол were, а не was.",
+      "tokens": [
+        "These",
+        "chairs",
+        "was",
+        "designed",
+        "by",
+        "a",
+        "Danish",
+        "studio."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "were",
+        "are",
+        "did"
+      ],
+      "correctCorrection": "were",
+      "correctionExplanations": {
+        "were": "С подлежащим во множественном числе (chairs) в Past Passive используется were.",
+        "are": "Речь идёт о создании дизайна в прошлом, поэтому естественнее Past Passive (were).",
+        "did": "В пассивном залоге используется глагол be (was/were), а не did."
+      }
+    },
+    {
+      "id": "b1-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_approve"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи реальное условие (First Conditional — не ставь will после if).",
+      "hintRu": "If you finish early, we will go...",
+      "explanationRu": "После if используется Present Simple (finish), а в главной части — will: If you finish early, we will go for a walk.",
+      "sourceRu": "Если ты закончишь пораньше, мы пойдём гулять.",
+      "canonicalAnswer": "If you finish early, we will go for a walk.",
+      "acceptedAnswers": [
+        "If you finish early, we will go for a walk.",
+        "If you finish early, we'll go for a walk.",
+        "We will go for a walk if you finish early.",
+        "We'll go for a walk if you finish early."
+      ]
+    },
+    {
+      "id": "b1-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_first_vs_second_conditional",
+      "lexemeIds": [
+        "b1_accept"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи совет с помощью конструкции If I were you.",
+      "hintRu": "If I were you, I would accept the offer.",
+      "explanationRu": "Конструкция совета в Second Conditional: If I were you, I would accept the offer.",
+      "sourceRu": "На твоём месте я бы принял это предложение.",
+      "canonicalAnswer": "If I were you, I would accept this offer.",
+      "acceptedAnswers": [
+        "If I were you, I would accept this offer.",
+        "If I were you, I'd accept this offer.",
+        "If I were you, I would accept the offer.",
+        "If I were you, I'd accept the offer."
+      ]
+    },
+    {
+      "id": "b1-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_passive_present_past",
+      "lexemeIds": [
+        "b1_repair"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи безличную русскую фразу («отремонтировали») через Past Simple Passive.",
+      "hintRu": "The bridge was repaired last year.",
+      "explanationRu": "Русское безличное «отремонтировали» переводится через Past Simple Passive: The bridge was repaired last year.",
+      "sourceRu": "Мост отремонтировали в прошлом году.",
+      "canonicalAnswer": "The bridge was repaired last year.",
+      "acceptedAnswers": [
+        "The bridge was repaired last year."
+      ]
     }
   ],
   "dialogues": [
@@ -570,8 +1498,13 @@
       "id": "dlg-b1-conditionals-01",
       "title": "Выбор нового офиса",
       "contextRu": "Руководитель и коллега обсуждают реальный вариант и гипотетический переезд.",
-      "grammarNodeIds": ["gram_b1_first_vs_second_conditional"],
-      "lexemeIds": ["b1_offer", "b1_choose"],
+      "grammarNodeIds": [
+        "gram_b1_first_vs_second_conditional"
+      ],
+      "lexemeIds": [
+        "b1_offer",
+        "b1_choose"
+      ],
       "turns": [
         {
           "id": "t1",
@@ -631,7 +1564,10 @@
           "gap": {
             "mode": "input",
             "canonicalAnswer": "would choose",
-            "acceptedAnswers": ["would choose", "'d choose"],
+            "acceptedAnswers": [
+              "would choose",
+              "'d choose"
+            ],
             "hintRu": "В главной части Second Conditional нужен would + V1 (choose).",
             "explanationRu": "Совет If I were you всегда продолжается через would + V1: I would choose."
           }
@@ -642,8 +1578,14 @@
       "id": "dlg-b1-passive-01",
       "title": "Запуск нового продукта",
       "contextRu": "Разговор с дизайнером о том, как создавался и публикуется новый сайт.",
-      "grammarNodeIds": ["gram_b1_passive_present_past"],
-      "lexemeIds": ["b1_design", "b1_publish", "b1_protect"],
+      "grammarNodeIds": [
+        "gram_b1_passive_present_past"
+      ],
+      "lexemeIds": [
+        "b1_design",
+        "b1_publish",
+        "b1_protect"
+      ],
       "turns": [
         {
           "id": "t1",
@@ -703,10 +1645,101 @@
           "gap": {
             "mode": "input",
             "canonicalAnswer": "is protected",
-            "acceptedAnswers": ["is protected"],
+            "acceptedAnswers": [
+              "is protected"
+            ],
             "hintRu": "Present Simple Passive для Every form (ед. число): is + V3 (protected).",
             "explanationRu": "Постоянное правило защиты → Present Simple Passive: is protected."
           }
+        }
+      ]
+    },
+    {
+      "id": "dlg-b1-product-launch",
+      "title": "Запуск обновления: условия и пассив",
+      "contextRu": "Продакт и разработчик обсуждают релиз: что уже переведено и что будет, если сдвинут срок.",
+      "grammarNodeIds": [
+        "gram_b1_first_vs_second_conditional",
+        "gram_b1_passive_present_past"
+      ],
+      "lexemeIds": [
+        "b1_translate",
+        "b1_approve",
+        "b1_publish"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Elena",
+          "textEn": "Are the release notes ready? Were they ___ into German yet?",
+          "textRu": "Заметки к релизу готовы? Их уже перевели на немецкий?",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "translated",
+            "acceptedAnswers": [
+              "translated"
+            ],
+            "hintRu": "Пассивный залог (Were they + V3 от translate).",
+            "explanationRu": "В Past Simple Passive после Were they нужна третья форма translated."
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Tim",
+          "textEn": "Yes! And if QA ___ the final build today, we will publish it tonight.",
+          "textRu": "Да! И если QA утвердит финальную сборку сегодня, мы опубликуем её вечером.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Внутри if-части реального условия (First Conditional) нужен Present Simple.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "approves",
+                "isCorrect": true,
+                "feedbackRu": "После if в First Conditional используется Present Simple (approves), без will."
+              },
+              {
+                "id": "o2",
+                "text": "will approve",
+                "isCorrect": false,
+                "feedbackRu": "После слова if вспомогательный глагол will не ставится."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Elena",
+          "textEn": "Great. Honestly, if I ___ you, I would launch tomorrow morning instead of late at night.",
+          "textRu": "Отлично. Честно говоря, на твоём месте я бы запустила завтра утром, а не поздно ночью.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Устойчивая формула совета в Second Conditional.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "were",
+                "isCorrect": true,
+                "feedbackRu": "В конструкции совета Second Conditional используется If I were you, I would..."
+              },
+              {
+                "id": "o2",
+                "text": "am",
+                "isCorrect": false,
+                "feedbackRu": "Настоящее время am не сочетается с гипотетическим would launch."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Tim",
+          "textEn": "Good point — morning releases are always monitored much more easily.",
+          "textRu": "Дельное замечание — утренние релизы всегда отслеживать гораздо проще."
         }
       ]
     }

@@ -40,10 +40,17 @@ function resolveDrillSpeech(drill) {
       return drill.canonicalAnswer;
     case 'tile_builder':
       return drill.correctSequence.join(' ');
-    case 'error_spotting':
-      return drill.tokens
-        .map((t, idx) => (idx === drill.errorIndex ? drill.correctCorrection : t))
-        .join(' ');
+    case 'error_spotting': {
+      const endIndex = drill.errorEndIndex ?? drill.errorIndex;
+      return [
+        ...drill.tokens.slice(0, drill.errorIndex),
+        drill.correctCorrection,
+        ...drill.tokens.slice(endIndex + 1),
+      ]
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
     default:
       return '';
   }
@@ -91,6 +98,18 @@ function collectPhrases() {
     for (const node of pack.grammarNodes ?? []) {
       add(`gram-${node.id}-left`, node.contrast?.left?.exampleEn, `${pack.id}:grammar`);
       add(`gram-${node.id}-right`, node.contrast?.right?.exampleEn, `${pack.id}:grammar`);
+      if (node.deepTheory) {
+        (node.deepTheory.formsTable ?? []).forEach((row, idx) => {
+          add(`gram-${node.id}-form-${idx}`, row.exampleEn, `${pack.id}:grammar-form`);
+        });
+        (node.deepTheory.minimalPairs ?? []).forEach((pair, idx) => {
+          add(`gram-${node.id}-pair-${idx}-left`, pair.leftEn, `${pack.id}:grammar-pair`);
+          add(`gram-${node.id}-pair-${idx}-right`, pair.rightEn, `${pack.id}:grammar-pair`);
+        });
+        (node.deepTheory.annotatedExamples ?? []).forEach((ex, idx) => {
+          add(`gram-${node.id}-ex-${idx}`, ex.sentenceEn, `${pack.id}:grammar-example`);
+        });
+      }
     }
 
     for (const drill of pack.drills ?? []) {

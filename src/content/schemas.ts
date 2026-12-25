@@ -63,6 +63,41 @@ export const GrammarPitfallSchema = z.object({
   noteRu: z.string().min(1),
 });
 
+export const GrammarFormRowSchema = z.object({
+  kind: z.enum(['+', '-', '?', 'short']),
+  labelRu: z.string().min(1),
+  pattern: z.string().min(1),
+  exampleEn: z.string().min(1),
+  exampleRu: z.string().min(1),
+});
+export type GrammarFormRow = z.infer<typeof GrammarFormRowSchema>;
+
+export const GrammarMinimalPairSchema = z.object({
+  leftEn: z.string().min(1),
+  leftRu: z.string().min(1),
+  rightEn: z.string().min(1),
+  rightRu: z.string().min(1),
+  diffRu: z.string().min(1),
+});
+export type GrammarMinimalPair = z.infer<typeof GrammarMinimalPairSchema>;
+
+export const GrammarAnnotatedExampleSchema = z.object({
+  sentenceEn: z.string().min(1),
+  translationRu: z.string().min(1),
+  highlight: z.string().min(1),
+  whyRu: z.string().min(1),
+  contextTag: z.string().min(1).optional(),
+});
+export type GrammarAnnotatedExample = z.infer<typeof GrammarAnnotatedExampleSchema>;
+
+export const GrammarDeepTheorySchema = z.object({
+  intuitionRu: z.string().min(1),
+  formsTable: z.array(GrammarFormRowSchema).min(2),
+  minimalPairs: z.array(GrammarMinimalPairSchema).min(2),
+  annotatedExamples: z.array(GrammarAnnotatedExampleSchema).min(4),
+});
+export type GrammarDeepTheory = z.infer<typeof GrammarDeepTheorySchema>;
+
 export const GrammarNodeSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -81,6 +116,7 @@ export const GrammarNodeSchema = z.object({
   }),
   ruleStepsRu: z.array(z.string().min(1)).min(1),
   pitfalls: z.array(GrammarPitfallSchema).default([]),
+  deepTheory: GrammarDeepTheorySchema.optional(),
 });
 export type GrammarNode = z.infer<typeof GrammarNodeSchema>;
 
@@ -128,6 +164,7 @@ export const ErrorSpottingDrillSchema = DrillBaseSchema.extend({
   type: z.literal('error_spotting'),
   tokens: z.array(z.string().min(1)).min(2),
   errorIndex: z.number().int().min(0),
+  errorEndIndex: z.number().int().min(0).optional(),
   correctionOptions: z.array(z.string().min(1)).min(2),
   correctCorrection: z.string().min(1),
   correctionExplanations: z.record(z.string(), z.string().min(1)).optional(),
@@ -135,6 +172,14 @@ export const ErrorSpottingDrillSchema = DrillBaseSchema.extend({
   .refine((drill) => drill.errorIndex < drill.tokens.length, {
     message: 'errorIndex должен быть меньше длины массива tokens',
   })
+  .refine(
+    (drill) =>
+      drill.errorEndIndex === undefined ||
+      (drill.errorEndIndex >= drill.errorIndex && drill.errorEndIndex < drill.tokens.length),
+    {
+      message: 'errorEndIndex должен находиться в пределах [errorIndex, tokens.length - 1]',
+    }
+  )
   .refine((drill) => drill.correctionOptions.includes(drill.correctCorrection), {
     message: 'correctCorrection должен присутствовать в correctionOptions',
   });

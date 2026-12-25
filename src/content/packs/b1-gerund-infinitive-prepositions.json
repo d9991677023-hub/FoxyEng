@@ -1,0 +1,1546 @@
+{
+  "id": "b1-gerund-infinitive-prepositions",
+  "version": "1.0.0",
+  "title": "Герундий, инфинитив и предлоги",
+  "descriptionRu": "Когда ставить V-ing, а когда to V1 (включая глаголы со сменой смысла stop/remember/try), плюс точные предлоги времени и зависимые предлоги после глаголов и прилагательных.",
+  "level": "B1",
+  "grammarNodes": [
+    {
+      "id": "gram_b1_gerund_vs_infinitive",
+      "title": "Gerund (V-ing) vs Infinitive (to V1)",
+      "cefr": "B1",
+      "summaryRu": "После одних глаголов и всех предлогов идёт герундий (V-ing), после других — инфинитив с to (to V1). У глаголов stop, remember, forget и try выбор формы меняет смысл.",
+      "formula": "enjoy / avoid / suggest / prep + V-ing  |  decide / promise / manage / afford + to V1",
+      "markers": [
+        "enjoy + -ing",
+        "avoid + -ing",
+        "suggest + -ing",
+        "decide to",
+        "manage to",
+        "stop doing vs stop to do"
+      ],
+      "ruTrap": "В русском после «предложить» и «избегать» стоит инфинитив («предлагаю пойти»), поэтому хочется сказать suggest to go. В английском после suggest, enjoy, avoid, mind, finish всегда идёт V-ing (suggest going)!",
+      "contrast": {
+        "left": {
+          "label": "Gerund (V-ing)",
+          "formula": "enjoy / avoid / finish / suggest / предлог + V-ing",
+          "usageRu": "После глаголов процесса/предпочтения, после любых предлогов (good at, interested in, before) и в роли подлежащего.",
+          "exampleEn": "She suggested taking the morning train to avoid sitting in traffic.",
+          "exampleRu": "Она предложила поехать утренним поездом, чтобы избежать пробок."
+        },
+        "right": {
+          "label": "Infinitive (to V1)",
+          "formula": "decide / plan / promise / manage / afford + to V1",
+          "usageRu": "После глаголов намерения/решения/цели, после прилагательных (easy to learn) и для выражения цели («чтобы...»).",
+          "exampleEn": "We decided to postpone the trip because it was hard to book tickets.",
+          "exampleRu": "Мы решили отложить поездку, потому что было трудно забронировать билеты."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "enjoy",
+          "avoid",
+          "suggest",
+          "mind",
+          "finish",
+          "keep",
+          "look forward to"
+        ],
+        "right": [
+          "decide",
+          "hope",
+          "promise",
+          "manage",
+          "afford",
+          "refuse",
+          "agree"
+        ]
+      },
+      "ruleStepsRu": [
+        "Если перед глаголом стоит предлог (in, on, at, for, about, without, look forward to) — ставь V-ing.",
+        "Запомни «ловушку suggest/enjoy/avoid/mind» — после них всегда V-ing, никогда to V1.",
+        "У stop/remember/forget различай смысл: stop smoking (бросил курить) vs stop to smoke (остановился, чтобы покурить)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I suggest to start earlier.",
+          "right": "I suggest starting earlier.",
+          "noteRu": "После suggest никогда не ставится инфинитив с to — только V-ing или that-clause."
+        },
+        {
+          "wrong": "I look forward to see you.",
+          "right": "I look forward to seeing you.",
+          "noteRu": "В фразе look forward to слово to — это предлог, поэтому после него идёт V-ing."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "В английском два глагола подряд соединяются либо через -ing (герундий — «процесс, занятие как вещь»), либо через to V1 (инфинитив — «намерение, цель, взгляд в будущее»). Удобный лайфхак для 80% случаев: после любого предлога и после глаголов enjoy/avoid/suggest/mind/finish всегда ставь -ing; для цели («чтобы») и после decide/plan/promise/manage — ставь to V1.",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Глаголы + V-ing",
+            "pattern": "enjoy / avoid / suggest / mind / finish + V-ing",
+            "exampleEn": "She suggested taking the morning train to avoid sitting in traffic.",
+            "exampleRu": "Она предложила поехать утренним поездом, чтобы не стоять в пробке."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Глаголы + to V1",
+            "pattern": "decide / manage / promise / refuse / afford + to V1",
+            "exampleEn": "We managed to book the last two seats on the ferry.",
+            "exampleRu": "Мы сумели забронировать последние два места на пароме."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вежливая просьба + предлоги",
+            "pattern": "Would you mind + V-ing?  |  look forward to + V-ing",
+            "exampleEn": "Would you mind closing the window? I look forward to seeing you.",
+            "exampleRu": "Вы не возражаете закрыть окно? С нетерпением жду встречи с вами."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Смена смысла (stop / remember)",
+            "pattern": "stop V-ing (бросил)  vs  stop to V1 (остановился, чтобы)",
+            "exampleEn": "Remember to lock the door! / I remember locking the door.",
+            "exampleRu": "Не забудь запереть дверь! / Я помню, как запирал дверь."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "He stopped smoking last year.",
+            "leftRu": "В прошлом году он бросил курить (прекратил действие).",
+            "rightEn": "He stopped to smoke outside the station.",
+            "rightRu": "Он остановился у станции, чтобы покурить (остановка ради цели).",
+            "diffRu": "После stop форма -ing означает «прекратить делать», а to V1 — «остановиться, ЧТОБЫ сделать»."
+          },
+          {
+            "leftEn": "Remember to send the invoice before 5 pm.",
+            "leftRu": "Не забудь отправить счёт до пяти (действие ещё впереди).",
+            "rightEn": "I clearly remember sending the invoice yesterday.",
+            "rightRu": "Я чётко помню, как отправлял счёт вчера (воспоминание о прошлом).",
+            "diffRu": "Remember/forget + to V1 — о задаче, которую нужно выполнить; + V-ing — о воспоминании, которое уже было."
+          },
+          {
+            "leftEn": "She tried restarting the router.",
+            "leftRu": "Она попробовала перезагрузить роутер (как эксперимент/решение).",
+            "rightEn": "She tried to lift the heavy box, but she could not.",
+            "rightRu": "Она попыталась поднять тяжёлую коробку, но не смогла (усилие).",
+            "diffRu": "Try + V-ing = «попробуй такой способ»; try + to V1 = «приложить усилие, чтобы получилось»."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Ловушка suggest",
+            "sentenceEn": "Our guide suggested booking museum tickets online in advance.",
+            "translationRu": "Наш гид предложил заранее забронировать билеты в музей онлайн.",
+            "highlight": "suggested booking",
+            "whyRu": "В русском «предложил забронировать», но в английском после suggest никогда не ставят to book — только V-ing."
+          },
+          {
+            "contextTag": "Деловое письмо",
+            "sentenceEn": "I look forward to hearing your thoughts on the proposal.",
+            "translationRu": "С нетерпением жду ваших комментариев по предложению.",
+            "highlight": "look forward to hearing",
+            "whyRu": "В выражении look forward to слово to — предлог, а после любого предлога идёт V-ing."
+          },
+          {
+            "contextTag": "Вежливость",
+            "sentenceEn": "Would you mind turning the music down a little?",
+            "translationRu": "Вы не возражаете сделать музыку чуть потише?",
+            "highlight": "mind turning",
+            "whyRu": "Глагол mind («возражать») всегда требует герундия (V-ing)."
+          },
+          {
+            "contextTag": "Успех",
+            "sentenceEn": "Despite the rain, we managed to reach the summit before sunset.",
+            "translationRu": "Несмотря на дождь, мы сумели добраться до вершины до заката.",
+            "highlight": "managed to reach",
+            "whyRu": "После manage («суметь») всегда ставится инфинитив с to."
+          },
+          {
+            "contextTag": "Отказ",
+            "sentenceEn": "She refused to sign the agreement without legal review.",
+            "translationRu": "Она отказалась подписывать соглашение без проверки юриста.",
+            "highlight": "refused to sign",
+            "whyRu": "Глаголы решения и отказа (decide, agree, refuse, promise) требуют to V1."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram_b1_prepositions_time_dependent",
+      "title": "Предлоги времени и зависимые предлоги",
+      "cefr": "B1",
+      "summaryRu": "Точная система предлогов времени (at / on / in, for / during / while) и устойчивых связок глагол/прилагательное + предлог (depend on, interested in, good at, apologize for).",
+      "formula": "at (время) / on (день/дата) / in (месяц/год) | for + период / during + сущ. / while + подл.+глагол",
+      "markers": [
+        "at / on / in",
+        "for vs during vs while",
+        "depend on",
+        "interested in",
+        "good at",
+        "apologize for"
+      ],
+      "ruTrap": "Русские предлоги часто обманывают: «зависит ОТ» → depend ON (не from!), «в понедельник» → ON Monday (не in!), «во время встречи» → DURING the meeting (не while!).",
+      "contrast": {
+        "left": {
+          "label": "for / during / while (длительность)",
+          "formula": "for + 2 hours | during + noun | while + S + V",
+          "usageRu": "For отвечает на «как долго?», during ставится перед существительным, while — перед целой частью с глаголом.",
+          "exampleEn": "Nobody spoke during the exam, while the clock was ticking for two hours.",
+          "exampleRu": "Во время экзамена никто не говорил, пока часы тикали два часа."
+        },
+        "right": {
+          "label": "Зависимые предлоги (Verb/Adj + Prep)",
+          "formula": "depend on | interested in | good at | afraid of | apologize for",
+          "usageRu": "Запоминай глагол или прилагательное сразу в паре с его предлогом — они образуют единую связку.",
+          "exampleEn": "The final price depends on the season, and she is really good at negotiating.",
+          "exampleRu": "Итоговая цена зависит от сезона, а она отлично умеет вести переговоры."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "at 6 pm / at night",
+          "on Monday / on May 5",
+          "in July / in 2026",
+          "during the flight"
+        ],
+        "right": [
+          "depend on",
+          "interested in",
+          "good at",
+          "responsible for",
+          "keen on"
+        ]
+      },
+      "ruleStepsRu": [
+        "Пирамида времени: at — точка (at noon), on — день/дата (on Friday), in — большой отрезок (in autumn, in 2026).",
+        "После during идёт существительное (during lunch); после while — подлежащее и глагол (while we were eating).",
+        "Учи зависимые предлоги парами: depend on, listen to, apply for, interested in, good at, afraid of."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "It depends from the weather.",
+          "right": "It depends on the weather.",
+          "noteRu": "После depend в английском всегда используется предлог on, никогда from."
+        },
+        {
+          "wrong": "I fell asleep while the movie.",
+          "right": "I fell asleep during the movie.",
+          "noteRu": "Перед существительным (the movie) ставится during, а while требует глагола (while watching)."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Предлоги нельзя переводить дословно с русского: они живут в связке со словом. Для времени запомни простую пирамиду от узкого к широкому: AT (точная минута/час) → ON (один день или дата) → IN (неделя, месяц, сезон, год). А глаголы и прилагательные учи сразу «парами с хвостом»: depend ON, good AT, interested IN, responsible FOR.",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Пирамида времени: at / on / in",
+            "pattern": "at 9 am | on Monday / May 5 | in July / 2026",
+            "exampleEn": "The workshop starts at 9 am on Friday in October.",
+            "exampleRu": "Воркшоп начинается в 9 утра в пятницу в октябре."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Длительность: for / during / while",
+            "pattern": "for + 2 hours | during + сущ. | while + S + V",
+            "exampleEn": "It rained for two hours during the concert while we sat inside.",
+            "exampleRu": "Дождь шёл два часа во время концерта, пока мы сидели внутри."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Глаголы + предлог",
+            "pattern": "depend on | apply for | insist on | apologize for",
+            "exampleEn": "When did you apply for the grant? It depends on your portfolio.",
+            "exampleRu": "Когда ты подал заявку на грант? Это зависит от твоего портфолио."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Прилагательные + предлог (+ V-ing)",
+            "pattern": "good at | interested in | afraid of | responsible for",
+            "exampleEn": "She is good at negotiating and responsible for key accounts.",
+            "exampleRu": "Она отлично ведёт переговоры и отвечает за ключевых клиентов."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "I fell asleep during the flight.",
+            "leftRu": "Я уснул во время перелёта (during + существительное).",
+            "rightEn": "I fell asleep while we were flying to Lisbon.",
+            "rightRu": "Я уснул, пока мы летели в Лиссабон (while + подлежащее и глагол).",
+            "diffRu": "During всегда ставится перед существительным (названием события), а while — перед действием с глаголом."
+          },
+          {
+            "leftEn": "We stayed in Vienna for three days.",
+            "leftRu": "Мы пробыли в Вене три дня (сколько по времени? → for).",
+            "rightEn": "We visited four museums during our stay.",
+            "rightRu": "Мы посетили четыре музея во время нашего пребывания (в рамках какого события? → during).",
+            "diffRu": "For отвечает на вопрос «как долго?» (+ число), during — «в какой период/событие?»."
+          },
+          {
+            "leftEn": "She arrived on time.",
+            "leftRu": "Она пришла вовремя (точно по расписанию, не опоздала).",
+            "rightEn": "She arrived in time to catch the last ferry.",
+            "rightRu": "Она успела как раз вовремя, чтобы попасть на последний паром.",
+            "diffRu": "On time = «точно по графику»; in time = «с запасом, не слишком поздно, чтобы что-то успеть»."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Зависимый предлог",
+            "sentenceEn": "Whether we hike tomorrow depends on the morning forecast.",
+            "translationRu": "Пойдём ли мы завтра в поход, зависит от утреннего прогноза.",
+            "highlight": "depends on",
+            "whyRu": "В английском всегда depend on — предлог from является типичной ошибкой из-за русского «от»."
+          },
+          {
+            "contextTag": "Навык + V-ing",
+            "sentenceEn": "He is really good at explaining complex ideas simply.",
+            "translationRu": "Он отлично умеет просто объяснять сложные идеи.",
+            "highlight": "good at explaining",
+            "whyRu": "Для навыков используется good at (не in!), а глагол после предлога at принимает -ing."
+          },
+          {
+            "contextTag": "Предлог дня",
+            "sentenceEn": "Our product demo takes place at 3 pm on Thursday.",
+            "translationRu": "Наше демо продукта пройдёт в четверг в 3 часа дня.",
+            "highlight": "at 3 pm on Thursday",
+            "whyRu": "Точный час всегда берёт at, а конкретный день недели — on (не in Thursday!)."
+          },
+          {
+            "contextTag": "Работа",
+            "sentenceEn": "Who is responsible for updating the client dashboard?",
+            "translationRu": "Кто отвечает за обновление клиентского дашборда?",
+            "highlight": "responsible for updating",
+            "whyRu": "Связка responsible for («ответственный за») требует после предлога форму с -ing."
+          },
+          {
+            "contextTag": "Поддержка",
+            "sentenceEn": "Don't be afraid of making mistakes — that's how fluency grows.",
+            "translationRu": "Не бойся делать ошибки — именно так растёт беглость речи.",
+            "highlight": "afraid of making",
+            "whyRu": "Прилагательное afraid сочетается с предлогом of + герундий (V-ing)."
+          }
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "gi-lex-suggest",
+      "lemma": "suggest",
+      "pos": "verb",
+      "translationRu": "предлагать (идею)",
+      "ipa": "/səˈdʒest/",
+      "forms": {
+        "past": "suggested",
+        "pastParticiple": "suggested",
+        "presentParticiple": "suggesting",
+        "thirdPerson": "suggests"
+      },
+      "exampleEn": "He suggested meeting at the central station.",
+      "exampleRu": "Он предложил встретиться на центральном вокзале.",
+      "cefr": "B1",
+      "tags": [
+        "gerund",
+        "work"
+      ]
+    },
+    {
+      "id": "gi-lex-avoid",
+      "lemma": "avoid",
+      "pos": "verb",
+      "translationRu": "избегать",
+      "ipa": "/əˈvɔɪd/",
+      "forms": {
+        "past": "avoided",
+        "pastParticiple": "avoided",
+        "presentParticiple": "avoiding",
+        "thirdPerson": "avoids"
+      },
+      "exampleEn": "Try to avoid driving during rush hour.",
+      "exampleRu": "Постарайся избегать поездок за рулём в час пик.",
+      "cefr": "B1",
+      "tags": [
+        "gerund",
+        "daily"
+      ]
+    },
+    {
+      "id": "gi-lex-manage",
+      "lemma": "manage",
+      "pos": "verb",
+      "translationRu": "суметь, справиться",
+      "ipa": "/ˈmæn.ɪdʒ/",
+      "forms": {
+        "past": "managed",
+        "pastParticiple": "managed",
+        "presentParticiple": "managing",
+        "thirdPerson": "manages"
+      },
+      "exampleEn": "We managed to catch the last ferry.",
+      "exampleRu": "Мы сумели успеть на последний паром.",
+      "cefr": "B1",
+      "tags": [
+        "infinitive",
+        "travel"
+      ]
+    },
+    {
+      "id": "gi-lex-refuse",
+      "lemma": "refuse",
+      "pos": "verb",
+      "translationRu": "отказываться",
+      "ipa": "/rɪˈfjuːz/",
+      "forms": {
+        "past": "refused",
+        "pastParticiple": "refused",
+        "presentParticiple": "refusing",
+        "thirdPerson": "refuses"
+      },
+      "exampleEn": "She refused to sign the unclear contract.",
+      "exampleRu": "Она отказалась подписывать неясный контракт.",
+      "cefr": "B1",
+      "tags": [
+        "infinitive",
+        "work"
+      ]
+    },
+    {
+      "id": "gi-lex-mind",
+      "lemma": "mind",
+      "pos": "verb",
+      "translationRu": "возражать",
+      "ipa": "/maɪnd/",
+      "forms": {
+        "past": "minded",
+        "pastParticiple": "minded",
+        "presentParticiple": "minding",
+        "thirdPerson": "minds"
+      },
+      "exampleEn": "Would you mind opening the window?",
+      "exampleRu": "Вы не возражаете открыть окно?",
+      "cefr": "B1",
+      "tags": [
+        "gerund",
+        "polite"
+      ]
+    },
+    {
+      "id": "gi-lex-look-forward",
+      "lemma": "look forward to",
+      "pos": "phrase",
+      "translationRu": "с нетерпением ждать",
+      "ipa": "/lʊk ˈfɔː.wəd tuː/",
+      "exampleEn": "I look forward to hearing from you soon.",
+      "exampleRu": "С нетерпением жду вашего ответа.",
+      "cefr": "B1",
+      "tags": [
+        "gerund",
+        "email"
+      ]
+    },
+    {
+      "id": "gi-lex-remember",
+      "lemma": "remember",
+      "pos": "verb",
+      "translationRu": "помнить, не забывать",
+      "ipa": "/rɪˈmem.bə/",
+      "forms": {
+        "past": "remembered",
+        "pastParticiple": "remembered",
+        "presentParticiple": "remembering",
+        "thirdPerson": "remembers"
+      },
+      "exampleEn": "Remember to lock the back door before leaving.",
+      "exampleRu": "Не забудь запереть заднюю дверь перед выходом.",
+      "cefr": "A2",
+      "tags": [
+        "gerund-infinitive",
+        "daily"
+      ]
+    },
+    {
+      "id": "gi-lex-depend",
+      "lemma": "depend on",
+      "pos": "phrase",
+      "translationRu": "зависеть от",
+      "ipa": "/dɪˈpend ɒn/",
+      "exampleEn": "Our weekend plans depend on the weather.",
+      "exampleRu": "Наши планы на выходные зависят от погоды.",
+      "cefr": "B1",
+      "tags": [
+        "prepositions",
+        "core"
+      ]
+    },
+    {
+      "id": "gi-lex-interested",
+      "lemma": "interested in",
+      "pos": "phrase",
+      "translationRu": "заинтересованный в",
+      "ipa": "/ˈɪn.trə.stɪd ɪn/",
+      "exampleEn": "Are you interested in joining our book club?",
+      "exampleRu": "Тебе интересно присоединиться к нашему книжному клубу?",
+      "cefr": "A2",
+      "tags": [
+        "prepositions",
+        "social"
+      ]
+    },
+    {
+      "id": "gi-lex-good-at",
+      "lemma": "good at",
+      "pos": "phrase",
+      "translationRu": "хорош в чём-то",
+      "ipa": "/ɡʊd æt/",
+      "exampleEn": "He is very good at explaining complex rules.",
+      "exampleRu": "Он отлично умеет объяснять сложные правила.",
+      "cefr": "A2",
+      "tags": [
+        "prepositions",
+        "skills"
+      ]
+    },
+    {
+      "id": "gi-lex-responsible",
+      "lemma": "responsible for",
+      "pos": "phrase",
+      "translationRu": "ответственный за",
+      "ipa": "/rɪˈspɒn.sə.bəl fɔː/",
+      "exampleEn": "Who is responsible for updating the website?",
+      "exampleRu": "Кто отвечает за обновление сайта?",
+      "cefr": "B1",
+      "tags": [
+        "prepositions",
+        "work"
+      ]
+    },
+    {
+      "id": "gi-lex-apply-for",
+      "lemma": "apply for",
+      "pos": "phrase",
+      "translationRu": "подавать заявку на",
+      "ipa": "/əˈplaɪ fɔː/",
+      "exampleEn": "She applied for a scholarship in March.",
+      "exampleRu": "В марте она подала заявку на стипендию.",
+      "cefr": "B1",
+      "tags": [
+        "prepositions",
+        "career"
+      ]
+    },
+    {
+      "id": "gi-lex-during",
+      "lemma": "during",
+      "pos": "phrase",
+      "translationRu": "во время (перед сущ.)",
+      "ipa": "/ˈdjʊə.rɪŋ/",
+      "exampleEn": "Please keep your phone silent during the presentation.",
+      "exampleRu": "Пожалуйста, держите телефон без звука во время презентации.",
+      "cefr": "B1",
+      "tags": [
+        "prepositions",
+        "time"
+      ]
+    },
+    {
+      "id": "gi-lex-afraid-of",
+      "lemma": "afraid of",
+      "pos": "phrase",
+      "translationRu": "бояться чего-то",
+      "ipa": "/əˈfreɪd əv/",
+      "exampleEn": "Do not be afraid of making mistakes when speaking.",
+      "exampleRu": "Не бойся делать ошибки в разговорной речи.",
+      "cefr": "A2",
+      "tags": [
+        "prepositions",
+        "mindset"
+      ]
+    },
+    {
+      "id": "gi-lex-rush-hour",
+      "lemma": "rush hour",
+      "pos": "noun",
+      "translationRu": "час пик",
+      "ipa": "/ˈrʌʃ aʊə/",
+      "exampleEn": "I avoid taking the ring road during rush hour.",
+      "exampleRu": "Я избегаю выезжать на кольцевую дорогу в час пик.",
+      "cefr": "B1",
+      "tags": [
+        "city",
+        "time"
+      ]
+    },
+    {
+      "id": "gi-lex-insist",
+      "lemma": "insist on",
+      "pos": "phrase",
+      "translationRu": "настаивать на",
+      "ipa": "/ɪnˈsɪst ɒn/",
+      "exampleEn": "They insisted on paying for dinner.",
+      "exampleRu": "Они настояли на том, чтобы заплатить за ужин.",
+      "cefr": "B1",
+      "tags": [
+        "prepositions",
+        "gerund"
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "gi-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-suggest"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери правильную форму глагола после suggest.",
+      "hintRu": "После suggest никогда не ставится инфинитив с to.",
+      "explanationRu": "Глагол suggest требует герундия (V-ing): suggested booking.",
+      "sentenceBefore": "Our guide suggested ",
+      "sentenceAfter": " the museum tickets online in advance.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "booking",
+          "isCorrect": true,
+          "explanationRu": "После глагола suggest используется герундий (V-ing)."
+        },
+        {
+          "id": "o2",
+          "text": "to book",
+          "isCorrect": false,
+          "explanationRu": "После suggest инфинитив с to в английском не употребляется."
+        },
+        {
+          "id": "o3",
+          "text": "book",
+          "isCorrect": false,
+          "explanationRu": "Чистый инфинитив без to после suggest невозможен."
+        }
+      ]
+    },
+    {
+      "id": "gi-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-look-forward"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму после устойчивой фразы look forward to.",
+      "hintRu": "Здесь to — предлог, а после любого предлога идёт V-ing.",
+      "explanationRu": "В выражении look forward to слово to является предлогом, поэтому требуется герундий: hearing.",
+      "sentenceBefore": "Thank you for your help! I look forward to ",
+      "sentenceAfter": " from you next week.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "hearing",
+          "isCorrect": true,
+          "explanationRu": "После предлога to в конструкции look forward to всегда идёт V-ing."
+        },
+        {
+          "id": "o2",
+          "text": "hear",
+          "isCorrect": false,
+          "explanationRu": "Частая ловушка: здесь to — предлог, а не частица инфинитива."
+        },
+        {
+          "id": "o3",
+          "text": "heard",
+          "isCorrect": false,
+          "explanationRu": "Прошедшая форма после предлога to не ставится."
+        }
+      ]
+    },
+    {
+      "id": "gi-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-remember"
+      ],
+      "difficulty": 3,
+      "promptRu": "Выбери форму по смыслу: «Мы остановились в пути, ЧТОБЫ выпить кофе».",
+      "hintRu": "Stop + to V1 = остановиться с целью что-то сделать; stop + V-ing = прекратить привычку.",
+      "explanationRu": "Конструкция stop to grab означает «остановиться, чтобы взять кофе» (цель). Stop grabbing означало бы «перестать брать».",
+      "sentenceBefore": "On our way to the coast, we stopped ",
+      "sentenceAfter": " a quick coffee at a small cafe.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "to grab",
+          "isCorrect": true,
+          "explanationRu": "Stop + to V1 выражает цель остановки («остановились, чтобы взять кофе»)."
+        },
+        {
+          "id": "o2",
+          "text": "grabbing",
+          "isCorrect": false,
+          "explanationRu": "Stop + V-ing означает «прекратить действие навсегда/на время», что меняет смысл."
+        },
+        {
+          "id": "o3",
+          "text": "grab",
+          "isCorrect": false,
+          "explanationRu": "После stop нужен либо инфинитив с to (цель), либо V-ing (прекращение)."
+        }
+      ]
+    },
+    {
+      "id": "gi-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-depend"
+      ],
+      "difficulty": 1,
+      "promptRu": "Выбери правильный зависимый предлог после глагола depend.",
+      "hintRu": "Не переводи дословно с русского «от» (from)!",
+      "explanationRu": "Глагол depend всегда используется с предлогом on: depends on the traffic.",
+      "sentenceBefore": "Our arrival time depends ",
+      "sentenceAfter": " the traffic on the highway.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "on",
+          "isCorrect": true,
+          "explanationRu": "Устойчивая связка в английском — depend on."
+        },
+        {
+          "id": "o2",
+          "text": "from",
+          "isCorrect": false,
+          "explanationRu": "Калька с русского «зависит от»: depend from — грамматическая ошибка."
+        },
+        {
+          "id": "o3",
+          "text": "of",
+          "isCorrect": false,
+          "explanationRu": "С глаголом depend предлог of не сочетается."
+        }
+      ]
+    },
+    {
+      "id": "gi-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-during"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери правильное слово перед существительным (the flight).",
+      "hintRu": "Перед существительным без глагола ставится during, а не while.",
+      "explanationRu": "During употребляется с существительными (during the flight), а while требует подлежащего и глагола.",
+      "sentenceBefore": "I read two chapters of my book ",
+      "sentenceAfter": " the flight to Lisbon.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "during",
+          "isCorrect": true,
+          "explanationRu": "Перед существительным (the flight) используется предлог during."
+        },
+        {
+          "id": "o2",
+          "text": "while",
+          "isCorrect": false,
+          "explanationRu": "While — союз, после него нужно действие (while flying / while we were flying)."
+        },
+        {
+          "id": "o3",
+          "text": "for",
+          "isCorrect": false,
+          "explanationRu": "For ставится перед отрезком времени с числом (for two hours), а не перед событием."
+        }
+      ]
+    },
+    {
+      "id": "gi-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-good-at"
+      ],
+      "difficulty": 1,
+      "promptRu": "Выбери правильный предлог после прилагательного good.",
+      "hintRu": "«Быть хорошим в чём-то» — good at (не in!).",
+      "explanationRu": "Устойчивая связка «хорошо разбираться в чём-либо» — good at + существительное/V-ing.",
+      "sentenceBefore": "Nina is really good ",
+      "sentenceAfter": " spotting tiny grammar mistakes.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "at",
+          "isCorrect": true,
+          "explanationRu": "Прилагательное good для навыков всегда требует предлога at."
+        },
+        {
+          "id": "o2",
+          "text": "in",
+          "isCorrect": false,
+          "explanationRu": "Калька с русского «хороша в...»: для навыков используется good at."
+        },
+        {
+          "id": "o3",
+          "text": "on",
+          "isCorrect": false,
+          "explanationRu": "Good on в значении навыка не используется."
+        }
+      ]
+    },
+    {
+      "id": "gi-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-mind"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переделай просьбу в вежливый вопрос с Would you mind + V-ing?",
+      "hintRu": "После Would you mind ставится форма с -ing (closing).",
+      "explanationRu": "После Would you mind всегда используется герундий: Would you mind closing the window?",
+      "sourceSentence": "Please close the window.",
+      "instructionRu": "Перестрой в вежливую просьбу через Would you mind...?",
+      "canonicalAnswer": "Would you mind closing the window?",
+      "acceptedAnswers": [
+        "Would you mind closing the window?"
+      ]
+    },
+    {
+      "id": "gi-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-manage"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перепиши фразу через глагол managed (+ инфинитив с to).",
+      "hintRu": "We managed to finish the report on time.",
+      "explanationRu": "Глагол manage требует инфинитива с to (managed to finish).",
+      "sourceSentence": "We finally finished the report on time.",
+      "instructionRu": "Перестрой через We managed... (убери finally).",
+      "canonicalAnswer": "We managed to finish the report on time.",
+      "acceptedAnswers": [
+        "We managed to finish the report on time."
+      ]
+    },
+    {
+      "id": "gi-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-avoid"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой фразу с помощью глагола avoid (+ V-ing).",
+      "hintRu": "I avoid checking emails late at night.",
+      "explanationRu": "После avoid всегда идёт герундий (V-ing): I avoid checking emails late at night.",
+      "sourceSentence": "I don't check emails late at night.",
+      "instructionRu": "Замени don’t check на avoid + V-ing.",
+      "canonicalAnswer": "I avoid checking emails late at night.",
+      "acceptedAnswers": [
+        "I avoid checking emails late at night."
+      ]
+    },
+    {
+      "id": "gi-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-responsible"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перепиши через конструкцию is responsible for + V-ing.",
+      "hintRu": "После предлога for глагол принимает окончание -ing (testing).",
+      "explanationRu": "Связка responsible for требует герундия: Mark is responsible for testing the app.",
+      "sourceSentence": "Mark tests the app.",
+      "instructionRu": "Перестрой через Mark is responsible for...",
+      "canonicalAnswer": "Mark is responsible for testing the app.",
+      "acceptedAnswers": [
+        "Mark is responsible for testing the app."
+      ]
+    },
+    {
+      "id": "gi-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-interested"
+      ],
+      "difficulty": 2,
+      "promptRu": "Сделай вопрос о хобби через Are you interested in + V-ing?",
+      "hintRu": "После предлога in ставь learning.",
+      "explanationRu": "После interested in используется герундий: Are you interested in learning Italian?",
+      "sourceSentence": "Do you want to learn Italian?",
+      "instructionRu": "Перестрой через Are you interested in...?",
+      "canonicalAnswer": "Are you interested in learning Italian?",
+      "acceptedAnswers": [
+        "Are you interested in learning Italian?"
+      ]
+    },
+    {
+      "id": "gi-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-during"
+      ],
+      "difficulty": 2,
+      "promptRu": "Замени придаточную часть while we were having lunch на предлог during + существительное.",
+      "hintRu": "We discussed the budget during lunch.",
+      "explanationRu": "Перед существительным (lunch) вместо while используется предлог during.",
+      "sourceSentence": "We discussed the budget while we were having lunch.",
+      "instructionRu": "Сократи вторую часть до during lunch.",
+      "canonicalAnswer": "We discussed the budget during lunch.",
+      "acceptedAnswers": [
+        "We discussed the budget during lunch.",
+        "We discussed the budget during the lunch."
+      ]
+    },
+    {
+      "id": "gi-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-refuse"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери предложение: «Он отказался подписывать документ».",
+      "hintRu": "После refuse всегда идёт инфинитив с to (refused to sign).",
+      "explanationRu": "Глагол refuse требует инфинитива с to: He refused to sign the document.",
+      "correctSequence": [
+        "He",
+        "refused",
+        "to",
+        "sign",
+        "the",
+        "document."
+      ],
+      "distractors": [
+        "signing",
+        "signed"
+      ]
+    },
+    {
+      "id": "gi-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-remember"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери напоминание: «Не забудь выключить свет перед уходом».",
+      "hintRu": "Remember to turn off (не забудь сделать) + before leaving (предлог + V-ing).",
+      "explanationRu": "Remember to V1 — «не забудь сделать»; после предлога before идёт V-ing (leaving).",
+      "correctSequence": [
+        "Remember",
+        "to",
+        "turn",
+        "off",
+        "the",
+        "lights",
+        "before",
+        "leaving."
+      ],
+      "distractors": [
+        "turning",
+        "leave"
+      ]
+    },
+    {
+      "id": "gi-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-insist"
+      ],
+      "difficulty": 3,
+      "promptRu": "Собери фразу: «Она настояла на том, чтобы заплатить за обед».",
+      "hintRu": "Insist on + V-ing (insisted on paying).",
+      "explanationRu": "После предлога on в связке insist on ставится герундий: She insisted on paying for lunch.",
+      "correctSequence": [
+        "She",
+        "insisted",
+        "on",
+        "paying",
+        "for",
+        "lunch."
+      ],
+      "distractors": [
+        "to",
+        "pay"
+      ]
+    },
+    {
+      "id": "gi-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-afraid-of"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери совет: «Не бойся совершать ошибки».",
+      "hintRu": "Afraid of + V-ing (making mistakes).",
+      "explanationRu": "После afraid of ставится герундий: Don’t be afraid of making mistakes.",
+      "correctSequence": [
+        "Don't",
+        "be",
+        "afraid",
+        "of",
+        "making",
+        "mistakes."
+      ],
+      "distractors": [
+        "to",
+        "make"
+      ]
+    },
+    {
+      "id": "gi-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-apply-for"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу с точным предлогом даты и глагола: «В понедельник я подал заявку на эту вакансию».",
+      "hintRu": "Apply for a job + on Monday.",
+      "explanationRu": "Подавать заявку на вакансию — apply for; с днём недели ставится предлог on (on Monday).",
+      "correctSequence": [
+        "I",
+        "applied",
+        "for",
+        "that",
+        "job",
+        "on",
+        "Monday."
+      ],
+      "distractors": [
+        "in",
+        "to"
+      ]
+    },
+    {
+      "id": "gi-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-rush-hour"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Встреча начинается в 9 утра в пятницу».",
+      "hintRu": "Точное время — at 9 am, день недели — on Friday.",
+      "explanationRu": "Точное время требует at (at 9 am), а день недели — on (on Friday).",
+      "correctSequence": [
+        "The",
+        "meeting",
+        "starts",
+        "at",
+        "9",
+        "am",
+        "on",
+        "Friday."
+      ],
+      "distractors": [
+        "in",
+        "during"
+      ]
+    },
+    {
+      "id": "gi-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-suggest"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в форме глагола после suggest.",
+      "hintRu": "После suggest вместо to take нужен герундий taking.",
+      "explanationRu": "После глагола suggest ставится V-ing (taking), а не инфинитив с to.",
+      "tokens": [
+        "She",
+        "suggested",
+        "to",
+        "take",
+        "a",
+        "short",
+        "break",
+        "after",
+        "lunch."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "taking",
+        "took",
+        "taken"
+      ],
+      "correctCorrection": "taking",
+      "correctionExplanations": {
+        "taking": "После suggest всегда используется герундий (V-ing).",
+        "took": "Прошедшая форма took не может идти сразу после suggested.",
+        "taken": "Третья форма taken здесь грамматически невозможна."
+      }
+    },
+    {
+      "id": "gi-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-avoid"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку после глагола avoid.",
+      "hintRu": "Глагол avoid всегда требует V-ing (drinking).",
+      "explanationRu": "После avoid нельзя ставить инфинитив с to — правильно avoid drinking.",
+      "tokens": [
+        "I",
+        "avoid",
+        "to",
+        "drink",
+        "coffee",
+        "after",
+        "6",
+        "pm."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "drinking",
+        "drank",
+        "drunk"
+      ],
+      "correctCorrection": "drinking",
+      "correctionExplanations": {
+        "drinking": "После avoid всегда используется герундий (V-ing).",
+        "drank": "Вторая форма drank не ставится после avoid.",
+        "drunk": "Третья форма drunk здесь не подходит."
+      }
+    },
+    {
+      "id": "gi-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-look-forward"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в конце делового письма после look forward to.",
+      "hintRu": "В look forward to слово to — предлог, после него идёт V-ing.",
+      "explanationRu": "После предлога to в выражении look forward to всегда ставится герундий: meeting.",
+      "tokens": [
+        "We",
+        "look",
+        "forward",
+        "to",
+        "meet",
+        "you",
+        "in",
+        "Berlin."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "meeting",
+        "met",
+        "meets"
+      ],
+      "correctCorrection": "meeting",
+      "correctionExplanations": {
+        "meeting": "Look forward to + V-ing — устойчивая конструкция с предлогом to.",
+        "met": "Прошедшая форма после предлога to невозможна.",
+        "meets": "Форма третьего лица meets здесь грамматически неверна."
+      }
+    },
+    {
+      "id": "gi-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-depend"
+      ],
+      "difficulty": 1,
+      "promptRu": "Найди ошибочный предлог после глагола depends.",
+      "hintRu": "Depend сочетается с on, а не from.",
+      "explanationRu": "Запомни пару depend on — предлог from является ошибкой из-за русского «зависит от».",
+      "tokens": [
+        "The",
+        "delivery",
+        "date",
+        "depends",
+        "from",
+        "your",
+        "city."
+      ],
+      "errorIndex": 4,
+      "correctionOptions": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correctCorrection": "on",
+      "correctionExplanations": {
+        "on": "Правильный зависимый предлог — depend on.",
+        "at": "Depend at в английском не употребляется.",
+        "in": "Depend in не существует."
+      }
+    },
+    {
+      "id": "gi-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-during"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку: перед существительным (the concert) поставили союз while.",
+      "hintRu": "Перед существительным нужен предлог during.",
+      "explanationRu": "While требует действия/глагола, а перед существительным (the concert) всегда ставится during.",
+      "tokens": [
+        "My",
+        "phone",
+        "rang",
+        "while",
+        "the",
+        "concert."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "during",
+        "for",
+        "at"
+      ],
+      "correctCorrection": "during",
+      "correctionExplanations": {
+        "during": "Предлог during ставится перед существительным (during the concert).",
+        "for": "For указывает длительность в часах/днях (for two hours), а не событие.",
+        "at": "At the concert означает место («на концерте»), но для значения «во время» нужен during."
+      }
+    },
+    {
+      "id": "gi-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-good-at"
+      ],
+      "difficulty": 1,
+      "promptRu": "Найди неверный предлог перед днём недели.",
+      "hintRu": "С днями недели всегда используется предлог on.",
+      "explanationRu": "Для дней недели и конкретных дат всегда используется предлог on (on Thursday), а не in.",
+      "tokens": [
+        "Our",
+        "team",
+        "has",
+        "a",
+        "demo",
+        "in",
+        "Thursday."
+      ],
+      "errorIndex": 5,
+      "correctionOptions": [
+        "on",
+        "at",
+        "during"
+      ],
+      "correctCorrection": "on",
+      "correctionExplanations": {
+        "on": "Перед днями недели (Monday, Thursday) всегда ставится предлог on.",
+        "at": "At используется для точного времени (at 3 pm), но не для дней недели.",
+        "during": "During не заменяет базовый предлог дня недели on."
+      }
+    },
+    {
+      "id": "gi-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-suggest"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи через suggest + V-ing.",
+      "hintRu": "I suggest ordering pizza.",
+      "explanationRu": "После suggest ставится герундий: I suggest ordering pizza.",
+      "sourceRu": "Я предлагаю заказать пиццу.",
+      "canonicalAnswer": "I suggest ordering pizza.",
+      "acceptedAnswers": [
+        "I suggest ordering pizza.",
+        "I suggest ordering a pizza."
+      ]
+    },
+    {
+      "id": "gi-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-manage"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи с помощью managed to + V1.",
+      "hintRu": "We managed to find the hotel.",
+      "explanationRu": "Глагол manage требует инфинитива с to: We managed to find the hotel.",
+      "sourceRu": "Мы сумели найти отель.",
+      "canonicalAnswer": "We managed to find the hotel.",
+      "acceptedAnswers": [
+        "We managed to find the hotel."
+      ]
+    },
+    {
+      "id": "gi-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_gerund_vs_infinitive",
+      "lexemeIds": [
+        "gi-lex-look-forward"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи устойчивое завершение письма (look forward to + V-ing).",
+      "hintRu": "I look forward to seeing you.",
+      "explanationRu": "После предлога to в look forward to ставится V-ing: I look forward to seeing you.",
+      "sourceRu": "Я с нетерпением жду встречи с тобой.",
+      "canonicalAnswer": "I look forward to seeing you.",
+      "acceptedAnswers": [
+        "I look forward to seeing you.",
+        "I am looking forward to seeing you.",
+        "I'm looking forward to seeing you.",
+        "I look forward to meeting you."
+      ]
+    },
+    {
+      "id": "gi-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-depend"
+      ],
+      "difficulty": 1,
+      "promptRu": "Переведи с правильным зависимым предлогом после depend.",
+      "hintRu": "It depends on the weather.",
+      "explanationRu": "В английском всегда depend on: It depends on the weather.",
+      "sourceRu": "Это зависит от погоды.",
+      "canonicalAnswer": "It depends on the weather.",
+      "acceptedAnswers": [
+        "It depends on the weather.",
+        "That depends on the weather."
+      ]
+    },
+    {
+      "id": "gi-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-good-at"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи с правильным предлогом навыка (good at + V-ing).",
+      "hintRu": "She is good at cooking.",
+      "explanationRu": "После good at ставится герундий: She is good at cooking.",
+      "sourceRu": "Она хорошо готовит (хороша в готовке).",
+      "canonicalAnswer": "She is good at cooking.",
+      "acceptedAnswers": [
+        "She is good at cooking.",
+        "She's good at cooking."
+      ]
+    },
+    {
+      "id": "gi-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_prepositions_time_dependent",
+      "lexemeIds": [
+        "gi-lex-during"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи фразу с предлогом during перед существительным.",
+      "hintRu": "It rained during the night.",
+      "explanationRu": "Перед существительным (the night) используется предлог during: It rained during the night.",
+      "sourceRu": "Ночью (во время ночи) шёл дождь.",
+      "canonicalAnswer": "It rained during the night.",
+      "acceptedAnswers": [
+        "It rained during the night.",
+        "It was raining during the night."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-gi-roadtrip",
+      "title": "Планируем поездку за город",
+      "contextRu": "Друзья обсуждают маршрут, используя герундий после suggest/avoid и предлоги времени.",
+      "grammarNodeIds": [
+        "gram_b1_gerund_vs_infinitive",
+        "gram_b1_prepositions_time_dependent"
+      ],
+      "lexemeIds": [
+        "gi-lex-suggest",
+        "gi-lex-avoid",
+        "gi-lex-depend"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Kira",
+          "textEn": "I suggest ___ early on Saturday to avoid sitting in rush hour traffic.",
+          "textRu": "Я предлагаю выехать пораньше в субботу, чтобы не стоять в пробке в час пик.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Какая форма глагола всегда идёт после suggest?",
+            "options": [
+              {
+                "id": "o1",
+                "text": "leaving",
+                "isCorrect": true,
+                "feedbackRu": "После suggest всегда ставится герундий (V-ing): suggest leaving."
+              },
+              {
+                "id": "o2",
+                "text": "to leave",
+                "isCorrect": false,
+                "feedbackRu": "После suggest инфинитив с to не употребляется."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Roman",
+          "textEn": "Sounds smart! Are we stopping ___ coffee on the way?",
+          "textRu": "Звучит разумно! Мы остановимся по дороге, чтобы взять кофе?",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Остановиться С ЦЕЛЬЮ выпить кофе.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "to grab",
+                "isCorrect": true,
+                "feedbackRu": "Stop + to V1 выражает цель остановки («чтобы взять кофе»)."
+              },
+              {
+                "id": "o2",
+                "text": "grabbing",
+                "isCorrect": false,
+                "feedbackRu": "Stop + V-ing означало бы «прекратить брать кофе»."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Kira",
+          "textEn": "Definitely! Whether we hike or visit the museum depends ___ the weather.",
+          "textRu": "Обязательно! Пойдём ли мы в поход или в музей, зависит от погоды.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "on",
+            "acceptedAnswers": [
+              "on"
+            ],
+            "hintRu": "Зависимый предлог после depend.",
+            "explanationRu": "В английском всегда используется связка depend on (не from!)."
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Roman",
+          "textEn": "Awesome, I really look forward to getting out of the city for the weekend!",
+          "textRu": "Супер, с нетерпением жду выезда за город на выходные!"
+        }
+      ]
+    },
+    {
+      "id": "dlg-gi-job-interview",
+      "title": "Подготовка к собеседованию",
+      "contextRu": "Коллега помогает другу подготовиться к интервью: предлоги и конструкции с глаголами.",
+      "grammarNodeIds": [
+        "gram_b1_prepositions_time_dependent",
+        "gram_b1_gerund_vs_infinitive"
+      ],
+      "lexemeIds": [
+        "gi-lex-apply-for",
+        "gi-lex-responsible",
+        "gi-lex-good-at"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Tanya",
+          "textEn": "Congrats on the interview! When did you apply ___ the position?",
+          "textRu": "Поздравляю с собеседованием! Когда ты подал заявку на эту позицию?",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "for",
+            "acceptedAnswers": [
+              "for"
+            ],
+            "hintRu": "Предлог после apply («подавать на вакансию»).",
+            "explanationRu": "Устойчивый глагол с предлогом — apply for a job/position."
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Anton",
+          "textEn": "Last month! In the new role I would be responsible ___ leading two designers.",
+          "textRu": "В прошлом месяце! В новой роли я бы отвечал за руководство двумя дизайнерами.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Устойчивая связка «ответственный за».",
+            "options": [
+              {
+                "id": "o1",
+                "text": "for",
+                "isCorrect": true,
+                "feedbackRu": "Правильный предлог — responsible for (+ V-ing)."
+              },
+              {
+                "id": "o2",
+                "text": "of",
+                "isCorrect": false,
+                "feedbackRu": "После responsible используется for, а не of."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Tanya",
+          "textEn": "You are great ___ mentoring people — just remember to mention concrete results during the call.",
+          "textRu": "Ты отлично наставляешь людей — только не забудь упомянуть конкретные результаты во время звонка.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Предлог после good / great для навыка.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "at",
+                "isCorrect": true,
+                "feedbackRu": "Для навыков всегда используется good/great at + V-ing."
+              },
+              {
+                "id": "o2",
+                "text": "in",
+                "isCorrect": false,
+                "feedbackRu": "В английском для навыков используют at, а не in."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Anton",
+          "textEn": "Thanks! I will avoid rushing my answers and keep my notes ready.",
+          "textRu": "Спасибо! Я постараюсь не торопиться с ответами и держать заметки под рукой."
+        }
+      ]
+    }
+  ]
+}

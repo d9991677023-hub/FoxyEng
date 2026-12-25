@@ -205,6 +205,385 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
       'В косвенном вопросе прямой порядок слов (без do/does/did)',
     ],
   },
+  {
+    id: 'wp-prs-prc-temporary',
+    grammarNodeId: 'present-simple-vs-present-continuous',
+    level: 'A2',
+    titleRu: 'Необычная неделя: привычки против исключений',
+    taskRu:
+      'Опиши в 3–5 предложениях 2 свои стабильные привычки или предпочтения (Present Simple + глагол состояния вроде prefer/know/need) и 2 временных изменения на этой неделе (Present Continuous).',
+    minWords: 22,
+    targetMarkers: ['usually', 'prefer', 'need', 'this week', 'currently', 'working'],
+    rubricRu: [
+      'Глаголы состояния (prefer / need / know) употреблены без -ing',
+      'Временные ситуации на этой неделе описаны в Present Continuous',
+      'Нет путаницы между постоянной привычкой и временным периодом',
+    ],
+  },
+  {
+    id: 'wp-future-spontaneous',
+    grammarNodeId: 'gram_future_will_vs_going_to',
+    level: 'A2',
+    titleRu: 'Экстренная помощь другу и прогноз по фактам',
+    taskRu:
+      'Представь, что друг опаздывает в аэропорт и надвигается гроза. Напиши 3–5 предложений: прогноз по видимым признакам (going to), мгновенное предложение помощи (will) и обещание.',
+    minWords: 22,
+    targetMarkers: ['going to', 'will', "I'll", 'promise', 'look at'],
+    rubricRu: [
+      'Прогноз по очевидным признакам выражен через be going to',
+      'Спонтанное предложение помощи и обещание оформлены через will',
+      'После will нет частицы to',
+    ],
+  },
+  {
+    id: 'wp-future-calendar',
+    grammarNodeId: 'gram_future_arrangements_pc_vs_going_to',
+    level: 'B1',
+    titleRu: 'Рабочий календарь на неделю и личные цели',
+    taskRu:
+      'Напиши 4 предложения: 2 подтверждённые встречи с точным временем (Present Continuous) и 2 личных намерения на месяц без точной даты (be going to).',
+    minWords: 24,
+    targetMarkers: ['tomorrow', 'at', 'on Friday', 'going to', 'meeting', 'signing'],
+    rubricRu: [
+      'Подтверждённые встречи с временем записаны в Present Continuous',
+      'Личные намерения без точной даты выражены через be going to',
+      'Нет ошибки смешения конструкций вроде going to signing',
+    ],
+  },
+  {
+    id: 'wp-irv-crazy-day',
+    grammarNodeId: 'gram_irregular_verb_patterns',
+    level: 'A2',
+    titleRu: 'День, когда всё пошло не по плану',
+    taskRu:
+      'Расскажи короткую историю в 4–5 предложениях о забавном или хаотичном дне, используя минимум 5 неправильных глаголов в Past Simple (например: woke up, forgot, lost, ran, bought, met).',
+    minWords: 24,
+    targetMarkers: ['woke', 'forgot', 'lost', 'took', 'bought', 'found'],
+    rubricRu: [
+      'Использовано минимум 5 неправильных глаголов в форме V2',
+      'Нет выдуманных форм с -ed (вроде losed, buyed, spended)',
+      'Глаголы согласованы с контекстом завершённого дня в прошлом',
+    ],
+  },
+  {
+    id: 'wp-irv-recent-updates',
+    grammarNodeId: 'gram_irregular_verb_patterns',
+    level: 'B1',
+    titleRu: 'Новости месяца: что уже сделано (V3)',
+    taskRu:
+      'Напиши 4 предложения о недавних событиях и результатах (Present Perfect или Passive), используя минимум 4 третьих формы (V3): written, built, chosen, flown, taken, broken, spoken.',
+    minWords: 24,
+    targetMarkers: ['have', 'has', 'written', 'taken', 'chosen', 'spoken'],
+    rubricRu: [
+      'После have/has/was/were везде стоит именно третья форма (V3)',
+      'Не перепутаны V2 и V3 (например: wrote vs written, flew vs flown)',
+      'Минимум 4 разных неправильных глагола употреблены в контексте',
+    ],
+  },
+  {
+    id: 'wp-b1-modals-mystery',
+    grammarNodeId: 'gram_b1_modals_obligation_deduction',
+    level: 'B1',
+    titleRu: 'Детектив по деталям: догадки о незнакомце',
+    taskRu:
+      'Представь человека в кафе с чемоданом, картой города и тремя чашками кофе. Напиши 4 предложения с догадками разной уверенности (must be, might be, can’t be) и одним правилом кафе.',
+    minWords: 24,
+    targetMarkers: ['must be', "can't be", 'might be', "mustn't", "don't have to"],
+    rubricRu: [
+      'Уверенная догадка выражена через must be, отрицательная — через can’t be',
+      'Возможность выражена через might/may/could be',
+      'После модальных глаголов нет частицы to',
+    ],
+  },
+  {
+    id: 'wp-b1-articles-new-flat',
+    grammarNodeId: 'gram_b1_articles_quantifiers',
+    level: 'B1',
+    titleRu: 'Обзор новой квартиры или рабочего места',
+    taskRu:
+      'Опиши в 4 предложениях комнату или офис: сколько там мебели/света/вещей (little / a little / few / a few / much / many), используя неисчисляемые слова furniture, information или news.',
+    minWords: 24,
+    targetMarkers: ['furniture', 'little', 'a few', 'much', 'the', 'a'],
+    rubricRu: [
+      'Неисчисляемые furniture / information / news стоят в ед. числе без артикля a/an',
+      'Квантификаторы little/much и few/many верно разделены по исчисляемости',
+      'Определённый артикль the использован для конкретных объектов комнаты',
+    ],
+  },
+  {
+    id: 'wp-b2-perfect-chronology',
+    grammarNodeId: 'gram_b2_perfect_continuous_vs_simple',
+    level: 'B2',
+    titleRu: 'Цепочка событий: до и во время поездки',
+    taskRu:
+      'Напиши 4–5 предложений о поездке или рабочем релизе: что произошло заранее (Past Perfect с by the time / before), что длится до сих пор (Present Perfect Continuous) и каков измеримый итог (Perfect Simple).',
+    minWords: 28,
+    targetMarkers: ['by the time', 'had', 'have been', 'for', 'since', 'already'],
+    rubricRu: [
+      'Событие «раньше другого в прошлом» передано через had + V3',
+      'Длительный процесс до настоящего момента оформлен через have/has been + V-ing',
+      'Подсчитанный результат (сколько раз/штук) стоит в Perfect Simple',
+    ],
+  },
+  {
+    id: 'wp-b2-reported-inquiry',
+    grammarNodeId: 'gram_b2_reported_speech_indirect',
+    level: 'B2',
+    titleRu: 'Вежливое письмо в службу поддержки',
+    taskRu:
+      'Напиши короткое сообщение в поддержку (4 предложения): перескажи, что тебе пообещал оператор вчера (backshift: warned/promised/told me), и задай 2 вежливых косвенных вопроса (Could you tell me... / Do you know whether...).',
+    minWords: 28,
+    targetMarkers: ['told me', 'warned', 'would', 'could you tell me', 'whether', 'do you know'],
+    rubricRu: [
+      'В пересказе соблюдён сдвиг времён назад (will → would, past → past perfect)',
+      'В обоих косвенных вопросах прямой порядок слов без do/does/did',
+      'Для вопроса «да/нет» использовано if или whether',
+    ],
+  },
+  // --- Wave 2: past-narrative-a2-b1 ---
+  {
+    id: 'wp-pn-interrupted-evening',
+    grammarNodeId: 'gram_past_continuous_vs_simple',
+    level: 'A2',
+    titleRu: 'Неожиданное происшествие: фон и событие',
+    taskRu:
+      'Опиши в 4 предложениях небольшой случай из жизни (внезапный дождь, звонок, отключение света): чем ты занимался на фоне (Past Continuous с while) и что неожиданно произошло (Past Simple с when).',
+    minWords: 24,
+    targetMarkers: ['was', 'were', 'while', 'when', 'suddenly'],
+    rubricRu: [
+      'Длительный фон оформлен через was/were + V-ing',
+      'Прерывающее событие стоит в Past Simple (V2)',
+      'Союзы while и when использованы логично',
+    ],
+  },
+  {
+    id: 'wp-pn-exact-moment',
+    grammarNodeId: 'gram_past_continuous_vs_simple',
+    level: 'A2',
+    titleRu: 'Кадр из вчерашнего дня',
+    taskRu:
+      'Напиши 3–5 предложений о том, чем ты и твои близкие были заняты в конкретное время вчера (например, в 8 утра и в 9 вечера), и добавь 1 короткое событие, которое случилось в этот момент.',
+    minWords: 22,
+    targetMarkers: ['yesterday', 'at', 'was', 'were', 'when'],
+    rubricRu: [
+      'Для точного часа в прошлом использован Past Continuous',
+      'Согласованы was (I/he/she) и were (you/we/they)',
+      'Короткое событие оформлено через Past Simple',
+    ],
+  },
+  {
+    id: 'wp-pn-childhood-habits',
+    grammarNodeId: 'gram_used_to_past_habits',
+    level: 'B1',
+    titleRu: 'Как изменились мои привычки за 5 лет',
+    taskRu:
+      'Сравни в 4–5 предложениях: 2 вещи, которые ты раньше делал или любил (used to), 1 вещь, которой раньше не делал (didn’t use to), и как это происходит сейчас (usually + Present Simple).',
+    minWords: 25,
+    targetMarkers: ['used to', "didn't use to", 'now', 'usually', 'anymore'],
+    rubricRu: [
+      'В утверждении использовано used to + V1',
+      'В отрицании написано didn’t use to (без буквы -d у use)',
+      'Для привычек в настоящем использован Present Simple + usually',
+    ],
+  },
+  {
+    id: 'wp-pn-old-neighbourhood',
+    grammarNodeId: 'gram_used_to_past_habits',
+    level: 'B1',
+    titleRu: 'Мой район раньше и сейчас',
+    taskRu:
+      'Опиши в 4 предложениях, как изменился твой город или район: что там было раньше (There used to be...), чего раньше не было (didn’t use to have) и что появилось недавно.',
+    minWords: 24,
+    targetMarkers: ['used to be', "didn't use to", 'nowadays', 'now', 'changed'],
+    rubricRu: [
+      'Прошлые состояния описаны через used to be / used to have',
+      'Нет ошибки didn’t used to',
+      'Показан чёткий контраст между прошлым и настоящим',
+    ],
+  },
+  // --- Wave 2: b1-gerund-infinitive-prepositions ---
+  {
+    id: 'wp-gi-productivity-tips',
+    grammarNodeId: 'gram_b1_gerund_vs_infinitive',
+    level: 'B1',
+    titleRu: 'Мои правила продуктивного дня',
+    taskRu:
+      'Напиши 4–5 предложений о своих рабочих привычках, используя минимум 2 глагола с герундием (enjoy / avoid / suggest / finish + V-ing) и 2 глагола с инфинитивом (decide / manage / promise + to V1).',
+    minWords: 26,
+    targetMarkers: ['avoid', 'enjoy', 'suggest', 'decide to', 'manage to'],
+    rubricRu: [
+      'После avoid / enjoy / suggest стоит V-ing (а не to V1)',
+      'После decide / manage / promise стоит инфинитив с to',
+      'После любых предлогов глагол стоит в форме V-ing',
+    ],
+  },
+  {
+    id: 'wp-gi-polite-email',
+    grammarNodeId: 'gram_b1_gerund_vs_infinitive',
+    level: 'B1',
+    titleRu: 'Короткое письмо коллеге с предложением',
+    taskRu:
+      'Напиши короткое письмо (4 предложения): предложи перенести встречу (suggest + V-ing), вежливо попроси прислать файл (Would you mind + V-ing?), пообещай ответить вовремя и заверши через look forward to + V-ing.',
+    minWords: 25,
+    targetMarkers: ['suggest', 'would you mind', 'promise to', 'look forward to'],
+    rubricRu: [
+      'После suggest и Would you mind использован герундий (V-ing)',
+      'В завершении написано look forward to + V-ing (например, hearing / seeing)',
+      'После promise использован инфинитив с to',
+    ],
+  },
+  {
+    id: 'wp-gi-skills-and-schedule',
+    grammarNodeId: 'gram_b1_prepositions_time_dependent',
+    level: 'B1',
+    titleRu: 'Мои сильные стороны и рабочий график',
+    taskRu:
+      'Напиши 4 предложения о себе: в чём ты хорош (good at), чем интересуешься (interested in), за что отвечаешь (responsible for) и от чего зависят твои планы (depend on) с точным предлогом времени (at/on/in).',
+    minWords: 25,
+    targetMarkers: ['good at', 'interested in', 'responsible for', 'depend on', 'on'],
+    rubricRu: [
+      'Зависимые предлоги выбраны без русских калек (depend on, good at, interested in)',
+      'После предлогов перед глаголом стоит -ing',
+      'Предлоги времени at / on / in соответствуют часу, дню или месяцу',
+    ],
+  },
+  {
+    id: 'wp-gi-trip-during-while',
+    grammarNodeId: 'gram_b1_prepositions_time_dependent',
+    level: 'B1',
+    titleRu: 'Короткий дневник поездки (for / during / while)',
+    taskRu:
+      'Опиши дорогу или перелёт в 4 предложениях, обязательно использовав все три маркера: for (длительность в часах), during (перед существительным вроде the flight) и while (перед действием).',
+    minWords: 24,
+    targetMarkers: ['for', 'during', 'while', 'on', 'at'],
+    rubricRu: [
+      'После during стоит существительное (during the flight / trip)',
+      'После while стоит действие с глаголом (while we were flying / while waiting)',
+      'For использован перед отрезком времени с числом (for two hours)',
+    ],
+  },
+  // --- Wave 2: b1-b2-relative-linking ---
+  {
+    id: 'wp-rl-favourite-place',
+    grammarNodeId: 'gram_b1_b2_relative_clauses',
+    level: 'B1',
+    titleRu: 'Любимое место и люди вокруг него',
+    taskRu:
+      'Опиши любимое кафе, город или коворкинг в 4 предложениях, используя where (место), whose (чей владелец/дизайн) и одно Non-defining-придаточное в запятых (, which ... ,).',
+    minWords: 28,
+    targetMarkers: ['where', 'whose', 'which', 'who'],
+    rubricRu: [
+      'В Non-defining-придаточном после запятой использовано which/who (а не that)',
+      'Whose стоит перед существительным и не перепутано с who’s',
+      'В придаточном нет лишнего дублирующего местоимения (there / it / him)',
+    ],
+  },
+  {
+    id: 'wp-rl-mentor-tool',
+    grammarNodeId: 'gram_b1_b2_relative_clauses',
+    level: 'B2',
+    titleRu: 'Инструмент или наставник, который мне помог',
+    taskRu:
+      'Расскажи в 4 предложениях о человеке или приложении, которые ускорили твою работу: добавь Defining clause (that/who), Non-defining clause в запятых и итоговую оценку всего факта через «, which ...».',
+    minWords: 28,
+    targetMarkers: ['who', 'that', 'which', 'whose'],
+    rubricRu: [
+      'Для оценки целого факта после запятой использовано , which (а не , what)',
+      'Разделены Defining (без запятых) и Non-defining (в запятых)',
+      'Относительные местоимения who/which/whose выбраны точно по смыслу',
+    ],
+  },
+  {
+    id: 'wp-rl-overcoming-obstacle',
+    grammarNodeId: 'gram_b1_b2_contrast_purpose_linkers',
+    level: 'B2',
+    titleRu: 'Задача, которую удалось решить вопреки всему',
+    taskRu:
+      'Напиши 4–5 предложений о сложной задаче или поездке, используя обе контрастные структуры (Although + S + V и Despite + сущ./V-ing) и одну связку цели (in order to или so that).',
+    minWords: 30,
+    targetMarkers: ['although', 'despite', 'however', 'in order to', 'so that'],
+    rubricRu: [
+      'После despite нет предлога of и нет полноценного глагола-сказуемого',
+      'В предложении с although нет лишнего союза but',
+      'Связка цели (in order to + V1 или so that + S + modal) построена верно',
+    ],
+  },
+  {
+    id: 'wp-rl-remote-pros-cons',
+    grammarNodeId: 'gram_b1_b2_contrast_purpose_linkers',
+    level: 'B2',
+    titleRu: 'Плюсы и минусы удалённой работы',
+    taskRu:
+      'Сформулируй взвешенное мнение в 4 предложениях, используя even though, in spite of, however и in order not to (отрицательная цель).',
+    minWords: 30,
+    targetMarkers: ['even though', 'in spite of', 'however', 'in order not to'],
+    rubricRu: [
+      'Even though вводит полное предложение (подлежащее + глагол)',
+      'In spite of вводит существительное или герундий (V-ing)',
+      'Отрицательная цель оформлена строго как in order not to + V1',
+    ],
+  },
+  // --- Wave 2: b2-hypotheticals-wishes ---
+  {
+    id: 'wp-hw-sliding-doors',
+    grammarNodeId: 'gram_b2_third_mixed_conditionals',
+    level: 'B2',
+    titleRu: 'Эффект бабочки: одно решение в прошлом',
+    taskRu:
+      'Вспомни поворотный момент в прошлом и напиши 4 предложения: 2 в Third Conditional (как сложилось бы прошлое) и 2 в Mixed Conditional (как бы выглядела твоя жизнь сейчас — с маркером now/today).',
+    minWords: 30,
+    targetMarkers: ['if', 'had', 'would have', 'would', 'now'],
+    rubricRu: [
+      'Внутри if-части везде стоит Past Perfect (had + V3), без would have',
+      'Для последствий в прошлом использовано would have + V3',
+      'Для последствий прямо сейчас (now/today) использовано would + V1',
+    ],
+  },
+  {
+    id: 'wp-hw-project-postmortem',
+    grammarNodeId: 'gram_b2_third_mixed_conditionals',
+    level: 'B2',
+    titleRu: 'Разбор неудачного дня или срыва дедлайна',
+    taskRu:
+      'Опиши короткий постмортем (4 предложения): что можно было бы сделать иначе в прошлом (If we had double-checked / backed up...) и к какому результату тогда или сегодня это бы привело.',
+    minWords: 28,
+    targetMarkers: ['if', 'had', "hadn't", 'would have', 'today'],
+    rubricRu: [
+      'После would have везде стоит третья форма глагола (V3)',
+      'Нет ошибки If I would have...',
+      'Логично разделены прошлые и настоящие последствия',
+    ],
+  },
+  {
+    id: 'wp-hw-three-wishes',
+    grammarNodeId: 'gram_b2_wishes_regrets',
+    level: 'B2',
+    titleRu: 'Три желания: настоящее, прошлое и привычки',
+    taskRu:
+      'Напиши 4 предложения с I wish / If only: одно желание о настоящем (Past Simple / could), одно сожаление о прошлом (had + V3) и одно пожелание к погоде или окружающим (would + V1).',
+    minWords: 28,
+    targetMarkers: ['i wish', 'if only', 'had', 'could', 'would'],
+    rubricRu: [
+      'Для желания о настоящем время сдвинуто в Past Simple / were / could',
+      'Для сожаления о прошлом использован Past Perfect (had / hadn’t + V3)',
+      'Would после I wish использовано для внешнего субъекта, а не для самого себя',
+    ],
+  },
+  {
+    id: 'wp-hw-advice-to-younger-self',
+    grammarNodeId: 'gram_b2_wishes_regrets',
+    level: 'B2',
+    titleRu: 'Письмо себе пять лет назад',
+    taskRu:
+      'Напиши 4–5 предложений о вещах, которые ты бы хотел знать или сделать раньше, используя I wish I had..., I wish I hadn’t... и If only I had known...',
+    minWords: 28,
+    targetMarkers: ['i wish', 'if only', 'had', "hadn't", 'known'],
+    rubricRu: [
+      'Все сожаления о прошлом построены через had / hadn’t + V3',
+      'Не использован Present Simple или will после I wish',
+      'Неправильные глаголы после had стоят в третьей форме (known, taken, bought)',
+    ],
+  },
 ];
 
 export function getWritingPromptById(id: string): WritingPrompt | undefined {

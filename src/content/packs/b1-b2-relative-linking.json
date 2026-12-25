@@ -1,0 +1,1542 @@
+{
+  "id": "b1-b2-relative-linking",
+  "version": "1.0.0",
+  "title": "Сложные предложения и связки",
+  "descriptionRu": "Придаточные определительные (who / which / that / whose / where, Defining vs Non-defining) и связки контраста и цели (although vs despite, so that vs in order to).",
+  "level": "B1-B2",
+  "grammarNodes": [
+    {
+      "id": "gram_b1_b2_relative_clauses",
+      "title": "Relative Clauses (who / which / that / whose / where)",
+      "cefr": "B1",
+      "summaryRu": "Defining-придаточные уточняют, о каком именно объекте речь (без запятых, можно that), а Non-defining добавляют попутный факт в запятых — и там that строго запрещён.",
+      "formula": "Defining (без запятых): who/which/that/whose/where | Non-defining (, ...,): ТОЛЬКО who/which/whose/where (НЕ that!)",
+      "markers": [
+        "who",
+        "which",
+        "that",
+        "whose",
+        "where",
+        "comma + which"
+      ],
+      "ruTrap": "Три главные ошибки: 1) ставить that после запятой в Non-defining (, that... → неверно, нужно , which/who); 2) путать whose («чей») с who’s («кто есть»); 3) дублировать местоимение («the person who I met him» — лишнее him).",
+      "contrast": {
+        "left": {
+          "label": "Defining (необходимое уточнение)",
+          "formula": "сущ. + who / which / that (без запятых)",
+          "usageRu": "Без этой части непонятно, о ком или о чём речь. Можно использовать that вместо who/which.",
+          "exampleEn": "The developer who built this tool works in Prague.",
+          "exampleRu": "Разработчик, который создал этот инструмент, работает в Праге."
+        },
+        "right": {
+          "label": "Non-defining (добавочный факт в запятых)",
+          "formula": "сущ., who / which / whose ..., (БЕЗ that)",
+          "usageRu": "Объект уже ясен (имя, город, «мой брат»). Запятые обязательны, that запрещён, союз нельзя опустить.",
+          "exampleEn": "My sister, who lives in Milan, is an architect.",
+          "exampleRu": "Моя сестра, которая живёт в Милане, — архитектор."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "the person who/that",
+          "the book which/that",
+          "whose (+ сущ.)",
+          "the city where"
+        ],
+        "right": [
+          "My boss, who...",
+          "Berlin, which...",
+          "..., which surprised us"
+        ]
+      },
+      "ruleStepsRu": [
+        "Выбери союз по смыслу: who (люди), which (вещи/идеи), whose (чей/чья + существительное), where (место, внутри которого происходит действие).",
+        "Проверь, есть ли запятые (Non-defining): если есть — НИКОГДА не ставь that, используй who или which.",
+        "Не дублируй объект лишним местоимением в конце придаточного («the cafe where we met there» → убери there)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "My car, that I bought in 2022, is still very reliable.",
+          "right": "My car, which I bought in 2022, is still very reliable.",
+          "noteRu": "После запятой в Non-defining-придаточном слово that запрещено — нужен which."
+        },
+        {
+          "wrong": "The colleague who I called him yesterday left early.",
+          "right": "The colleague who I called yesterday left early.",
+          "noteRu": "Слово who уже заменяет объект — повторное him лишнее."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Относительные придаточные позволяют склеить две короткие фразы в одну плавную мысль. Главный тест — «можно ли выбросить эту вставку без потери смысла?». Если НЕЛЬЗЯ (она уточняет, какой именно человек или предмет) — запятых нет и можно that. Если МОЖНО (это просто попутный факт про уже известного человека/город) — ставь запятые и ЗАБУДЬ про that!",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Defining (без запятых)",
+            "pattern": "сущ. + who / which / that / where",
+            "exampleEn": "The app that works offline saved me on the flight.",
+            "exampleRu": "Приложение, которое работает офлайн, выручило меня в полёте."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Non-defining (в запятых, БЕЗ that!)",
+            "pattern": "имя / my ..., who / which ...,",
+            "exampleEn": "My mentor, who lives in Zurich, reviewed my portfolio.",
+            "exampleRu": "Мой наставник, который живёт в Цюрихе, посмотрел моё портфолио."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Принадлежность (чей?)",
+            "pattern": "сущ. + whose + сущ.",
+            "exampleEn": "We met the founder whose talk went viral last month.",
+            "exampleRu": "Мы познакомились с основателем, чьё выступление стало вирусным в прошлом месяце."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Оценка всего факта целиком",
+            "pattern": "Предложение, which + глагол (НЕ what!)",
+            "exampleEn": "The update fixed both bugs, which surprised everyone.",
+            "exampleRu": "Обновление исправило оба бага, что всех удивило."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "My brother who lives in Oslo is visiting.",
+            "leftRu": "Приезжает тот мой брат, который живёт в Осло (у меня несколько братьев).",
+            "rightEn": "My brother, who lives in Oslo, is visiting.",
+            "rightRu": "Мой брат (кстати, он живёт в Осло) приезжает (у меня один брат).",
+            "diffRu": "Запятые буквально меняют смысл: без запятых вы выбираете одного из нескольких, с запятыми — просто добавляете факт."
+          },
+          {
+            "leftEn": "That is the founder whose startup won.",
+            "leftRu": "Это основатель, чей стартап победил (whose = «чей»).",
+            "rightEn": "That is the founder who's speaking next.",
+            "rightRu": "Это основатель, который сейчас будет выступать (who’s = who is).",
+            "diffRu": "На слух whose и who’s звучат одинаково, но перед существительным («чей стартап») всегда пишется whose."
+          },
+          {
+            "leftEn": "This is the cafe where we met.",
+            "leftRu": "Это кафе, ГДЕ мы встретились (внутри этого места).",
+            "rightEn": "This is the cafe which/that we visited.",
+            "rightRu": "Это кафе, КОТОРОЕ мы посетили (прямое дополнение глагола visited).",
+            "diffRu": "Если глагол уже имеет объект или не требует предлога («посетили что? — кафе»), нужен which/that; если «в этом месте» — where."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Запрет that",
+            "sentenceEn": "My old laptop, which I bought six years ago, still runs fast.",
+            "translationRu": "Мой старый ноутбук, который я купил шесть лет назад, всё ещё работает быстро.",
+            "highlight": ", which",
+            "whyRu": "В Non-defining-придаточном после запятой слово that запрещено — нужен which."
+          },
+          {
+            "contextTag": "Комментарий к факту",
+            "sentenceEn": "Support tickets dropped by 40%, which thrilled the whole team.",
+            "translationRu": "Обращений в поддержку стало на 40% меньше, что обрадовало всю команду.",
+            "highlight": ", which thrilled",
+            "whyRu": "Русское «..., что ...» в значении оценки всего предыдущего факта всегда переводится через «, which» (не what!)."
+          },
+          {
+            "contextTag": "Принадлежность",
+            "sentenceEn": "I know a teacher whose explanations make grammar effortless.",
+            "translationRu": "Я знаю преподавателя, чьи объяснения делают грамматику лёгкой.",
+            "highlight": "whose explanations",
+            "whyRu": "После whose сразу идёт существительное без артикля (whose explanations)."
+          },
+          {
+            "contextTag": "Место",
+            "sentenceEn": "That is the historic venue where we hosted last year’s summit.",
+            "translationRu": "Это историческая площадка, где мы провели прошлогодний саммит.",
+            "highlight": "where we hosted",
+            "whyRu": "Where заменяет «in which» и не требует лишнего слова there в конце предложения."
+          },
+          {
+            "contextTag": "Без дублирования",
+            "sentenceEn": "The manager who I emailed yesterday replied this morning.",
+            "translationRu": "Менеджер, которому я вчера написал, ответил сегодня утром.",
+            "highlight": "who I emailed",
+            "whyRu": "Местоимение who уже заменяет дополнение, поэтому добавлять him/her после emailed нельзя."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram_b1_b2_contrast_purpose_linkers",
+      "title": "Связки контраста и цели (although / despite / in order to)",
+      "cefr": "B2",
+      "summaryRu": "Связки контраста делятся по грамматике: после although / even though идёт полное предложение (подлежащее + глагол), а после despite / in spite of — существительное или V-ing.",
+      "formula": "although / even though + S + V  |  despite / in spite of + Noun / V-ing  |  in order to + V1 / so that + S + can/could",
+      "markers": [
+        "although",
+        "even though",
+        "despite",
+        "in spite of",
+        "however",
+        "in order to",
+        "so that"
+      ],
+      "ruTrap": "Две ловушки: 1) писать despite OF (of есть только в in spite OF, после despite предлог of запрещён!); 2) ставить целое предложение сразу после despite («despite it rained» → нужно despite the rain или although it rained).",
+      "contrast": {
+        "left": {
+          "label": "although / even though (+ S + V)",
+          "formula": "Although / Even though + подлежащее + глагол",
+          "usageRu": "Вводит целую придаточную часть с подлежащим и сказуемым; не ставь после него but в том же предложении.",
+          "exampleEn": "Although the flight was delayed, we arrived before midnight.",
+          "exampleRu": "Хотя рейс задержали, мы прибыли до полуночи."
+        },
+        "right": {
+          "label": "despite / in spite of (+ Noun / V-ing)",
+          "formula": "Despite / In spite of + сущ. / V-ing / the fact that...",
+          "usageRu": "Вводит именную группу или герундий. Для цели: in order to + V1 (один субъект) vs so that + S + modal.",
+          "exampleEn": "Despite the delay, we arrived on time in order to catch the ferry.",
+          "exampleRu": "Несмотря на задержку, мы прибыли вовремя, чтобы успеть на паром."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "although",
+          "even though",
+          "though",
+          "so that + S + can/could"
+        ],
+        "right": [
+          "despite",
+          "in spite of",
+          "however,",
+          "in order to + V1"
+        ]
+      },
+      "ruleStepsRu": [
+        "Посмотри, что идёт сразу после связки: если подлежащее + глагол — выбирай although / even though; если существительное или V-ing — despite / in spite of.",
+        "Никогда не пиши despite of и не соединяй although ... but в одном предложении.",
+        "Для цели: перед глаголом V1 ставь to / in order to (или in order not to); если дальше новое подлежащее — используй so that."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "Despite of the heavy rain, the match continued.",
+          "right": "Despite the heavy rain, the match continued.",
+          "noteRu": "После despite предлог of не ставится (of нужен только в in spite of)."
+        },
+        {
+          "wrong": "Although she was tired, but she finished the report.",
+          "right": "Although she was tired, she finished the report.",
+          "noteRu": "В английском нельзя использовать одновременно although и but в одном предложении."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Все связки «несмотря на / хотя» передают одну и ту же идею контраста, но требуют разной грамматики сразу после себя. Просто посмотри на следующее слово: если дальше есть глагол («хотя шёл дождь») — бери although / even though; если только существительное или -ing («несмотря на дождь») — бери despite / in spite of.",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Контраст + S + V",
+            "pattern": "Although / Even though + подл. + глагол",
+            "exampleEn": "Although the flight was delayed, we arrived before midnight.",
+            "exampleRu": "Хотя рейс задержали, мы прибыли до полуночи."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Контраст + сущ. / V-ing",
+            "pattern": "Despite / In spite of + сущ. / V-ing",
+            "exampleEn": "Despite the tight budget, the team delivered on schedule.",
+            "exampleRu": "Несмотря на скромный бюджет, команда уложилась в срок."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Цель (один субъект)",
+            "pattern": "in order to + V1  |  in order not to + V1",
+            "exampleEn": "We left early in order not to miss the express train.",
+            "exampleRu": "Мы вышли пораньше, чтобы не опоздать на экспресс."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Цель (новое подлежащее)",
+            "pattern": "so that + S + can / could / will",
+            "exampleEn": "Use the microphone so that everyone in the back can hear you.",
+            "exampleRu": "Воспользуйся микрофоном, чтобы все на задних рядах тебя слышали."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "Although it rained heavily, we went hiking.",
+            "leftRu": "Хотя шёл сильный дождь, мы пошли в поход (after although → S + V).",
+            "rightEn": "Despite the heavy rain, we went hiking.",
+            "rightRu": "Несмотря на сильный дождь, мы пошли в поход (after despite → noun).",
+            "diffRu": "Смысл идентичен, но грамматика разная: после Although идёт глагол (it rained), после Despite — существительное (the heavy rain)."
+          },
+          {
+            "leftEn": "She whispered in order not to wake the baby.",
+            "leftRu": "Она говорила шёпотом, чтобы не разбудить малыша (подлежащее одно).",
+            "rightEn": "She whispered so that the baby could keep sleeping.",
+            "rightRu": "Она говорила шёпотом, чтобы малыш мог продолжать спать (новое подлежащее).",
+            "diffRu": "Когда цель относится к тому же человеку — проще in order (not) to + V1; когда появляется новый субъект — so that."
+          },
+          {
+            "leftEn": "In spite of feeling tired, he finished the task.",
+            "leftRu": "Несмотря на усталость, он закончил задачу (in spite OF).",
+            "rightEn": "Despite feeling tired, he finished the task.",
+            "rightRu": "Несмотря на усталость, он закончил задачу (despite БЕЗ of!).",
+            "diffRu": "Предлог of есть ТОЛЬКО в трёхсловной связке in spite of; после одного слова despite ставить of строго нельзя."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Без of!",
+            "sentenceEn": "Despite the two-hour delay, everyone stayed remarkably calm.",
+            "translationRu": "Несмотря на двухчасовую задержку, все сохраняли удивительное спокойствие.",
+            "highlight": "Despite the two-hour delay",
+            "whyRu": "После Despite сразу идёт именная группа без предлога of."
+          },
+          {
+            "contextTag": "Без лишнего but",
+            "sentenceEn": "Even though the cafe was crowded, we found a quiet corner.",
+            "translationRu": "Даже несмотря на то, что кафе было переполнено, мы нашли тихий уголок.",
+            "highlight": "Even though",
+            "whyRu": "Even though усиливает контраст, вводит полное предложение (was crowded) и не требует but во второй части."
+          },
+          {
+            "contextTag": "Отрицательная цель",
+            "sentenceEn": "We simplified the menu in order not to confuse first-time users.",
+            "translationRu": "Мы упростили меню, чтобы не запутать новых пользователей.",
+            "highlight": "in order not to",
+            "whyRu": "Для отрицательной цели «чтобы не» нельзя просто сказать «not to» — естественно звучит in order not to / so as not to."
+          },
+          {
+            "contextTag": "Стык предложений",
+            "sentenceEn": "The setup looked simple; however, migrating the old data took hours.",
+            "translationRu": "Настройка выглядела простой; однако перенос старых данных занял часы.",
+            "highlight": "however,",
+            "whyRu": "However — вводное наречие между двумя самостоятельными фразами (с точкой или точкой с запятой и запятой после)."
+          },
+          {
+            "contextTag": "Цель с can",
+            "sentenceEn": "Let’s publish the agenda today so that attendees can plan their trip.",
+            "translationRu": "Давай опубликуем программу сегодня, чтобы участники могли спланировать поездку.",
+            "highlight": "so that attendees can",
+            "whyRu": "Во второй части новое подлежащее (attendees) → связка so that + модальный can."
+          }
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "rl-lex-founder",
+      "lemma": "founder",
+      "pos": "noun",
+      "translationRu": "основатель",
+      "ipa": "/ˈfaʊn.də/",
+      "exampleEn": "That is the founder whose speech inspired our team.",
+      "exampleRu": "Это основатель, чья речь вдохновила нашу команду.",
+      "cefr": "B1",
+      "tags": [
+        "relative",
+        "business"
+      ]
+    },
+    {
+      "id": "rl-lex-reliable",
+      "lemma": "reliable",
+      "pos": "adj",
+      "translationRu": "надёжный",
+      "ipa": "/rɪˈlaɪ.ə.bəl/",
+      "exampleEn": "This bike, which I bought five years ago, is still reliable.",
+      "exampleRu": "Этот велосипед, который я купил пять лет назад, всё ещё надёжен.",
+      "cefr": "B1",
+      "tags": [
+        "relative",
+        "quality"
+      ]
+    },
+    {
+      "id": "rl-lex-venue",
+      "lemma": "venue",
+      "pos": "noun",
+      "translationRu": "место проведения (события)",
+      "ipa": "/ˈven.juː/",
+      "exampleEn": "This is the venue where we hosted last year’s conference.",
+      "exampleRu": "Это площадка, где мы проводили прошлогоднюю конференцию.",
+      "cefr": "B2",
+      "tags": [
+        "relative",
+        "events"
+      ]
+    },
+    {
+      "id": "rl-lex-delay",
+      "lemma": "delay",
+      "pos": "noun",
+      "translationRu": "задержка",
+      "ipa": "/dɪˈleɪ/",
+      "exampleEn": "Despite the delay, everyone stayed calm.",
+      "exampleRu": "Несмотря на задержку, все сохраняли спокойствие.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "travel"
+      ]
+    },
+    {
+      "id": "rl-lex-despite",
+      "lemma": "despite",
+      "pos": "phrase",
+      "translationRu": "несмотря на (+ сущ./V-ing)",
+      "ipa": "/dɪˈspaɪt/",
+      "exampleEn": "Despite feeling tired, he went for a short walk.",
+      "exampleRu": "Несмотря на усталость, он вышел на короткую прогулку.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "contrast"
+      ]
+    },
+    {
+      "id": "rl-lex-although",
+      "lemma": "although",
+      "pos": "phrase",
+      "translationRu": "хотя (+ подл. + глагол)",
+      "ipa": "/ɔːlˈðəʊ/",
+      "exampleEn": "Although the flat is small, it gets plenty of sunlight.",
+      "exampleRu": "Хотя квартира небольшая, в ней много солнечного света.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "contrast"
+      ]
+    },
+    {
+      "id": "rl-lex-however",
+      "lemma": "however",
+      "pos": "adv",
+      "translationRu": "однако, тем не менее",
+      "ipa": "/haʊˈev.ə/",
+      "exampleEn": "The plan looked simple; however, the setup took hours.",
+      "exampleRu": "План казался простым; однако настройка заняла несколько часов.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "contrast"
+      ]
+    },
+    {
+      "id": "rl-lex-in-order-to",
+      "lemma": "in order to",
+      "pos": "phrase",
+      "translationRu": "для того чтобы (+ V1)",
+      "ipa": "/ɪn ˈɔː.də tuː/",
+      "exampleEn": "She left early in order to avoid the evening traffic.",
+      "exampleRu": "Она вышла пораньше, чтобы избежать вечерних пробок.",
+      "cefr": "B2",
+      "tags": [
+        "linkers",
+        "purpose"
+      ]
+    },
+    {
+      "id": "rl-lex-so-that",
+      "lemma": "so that",
+      "pos": "phrase",
+      "translationRu": "чтобы (+ подл. + глагол)",
+      "ipa": "/səʊ ðæt/",
+      "exampleEn": "Write the notes clearly so that new members can follow them.",
+      "exampleRu": "Пиши заметки понятно, чтобы новые участники могли ими пользоваться.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "purpose"
+      ]
+    },
+    {
+      "id": "rl-lex-whose",
+      "lemma": "whose",
+      "pos": "phrase",
+      "translationRu": "чей, чья, чьи",
+      "ipa": "/huːz/",
+      "exampleEn": "I met an author whose novel won a major prize.",
+      "exampleRu": "Я познакомился с автором, чей роман получил крупную премию.",
+      "cefr": "B1",
+      "tags": [
+        "relative",
+        "core"
+      ]
+    },
+    {
+      "id": "rl-lex-crowded",
+      "lemma": "crowded",
+      "pos": "adj",
+      "translationRu": "переполненный (людьми)",
+      "ipa": "/ˈkraʊ.dɪd/",
+      "exampleEn": "Even though the cafe was crowded, we found a quiet table.",
+      "exampleRu": "Даже несмотря на то, что кафе было переполнено, мы нашли тихий столик.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "city"
+      ]
+    },
+    {
+      "id": "rl-lex-feature",
+      "lemma": "feature",
+      "pos": "noun",
+      "translationRu": "функция, особенность",
+      "ipa": "/ˈfiː.tʃə/",
+      "exampleEn": "The update includes a feature that works offline.",
+      "exampleRu": "Обновление включает функцию, которая работает офлайн.",
+      "cefr": "B1",
+      "tags": [
+        "relative",
+        "tech"
+      ]
+    },
+    {
+      "id": "rl-lex-budget",
+      "lemma": "budget",
+      "pos": "noun",
+      "translationRu": "бюджет",
+      "ipa": "/ˈbʌdʒ.ɪt/",
+      "exampleEn": "In spite of the tight budget, the film looked impressive.",
+      "exampleRu": "Несмотря на скромный бюджет, фильм выглядел впечатляюще.",
+      "cefr": "B1",
+      "tags": [
+        "linkers",
+        "business"
+      ]
+    },
+    {
+      "id": "rl-lex-mentor",
+      "lemma": "mentor",
+      "pos": "noun",
+      "translationRu": "наставник",
+      "ipa": "/ˈmen.tɔː/",
+      "exampleEn": "My mentor, who has twenty years of experience, gave me great advice.",
+      "exampleRu": "Мой наставник, у которого двадцать лет опыта, дал мне отличный совет.",
+      "cefr": "B2",
+      "tags": [
+        "relative",
+        "work"
+      ]
+    },
+    {
+      "id": "rl-lex-in-spite-of",
+      "lemma": "in spite of",
+      "pos": "phrase",
+      "translationRu": "вопреки, несмотря на",
+      "ipa": "/ɪn spaɪt əv/",
+      "exampleEn": "In spite of the cold wind, they walked along the pier.",
+      "exampleRu": "Несмотря на холодный ветер, они прогулялись по пирсу.",
+      "cefr": "B2",
+      "tags": [
+        "linkers",
+        "contrast"
+      ]
+    },
+    {
+      "id": "rl-lex-save-time",
+      "lemma": "streamline",
+      "pos": "verb",
+      "translationRu": "оптимизировать, упрощать процесс",
+      "ipa": "/ˈstriːm.laɪn/",
+      "forms": {
+        "past": "streamlined",
+        "pastParticiple": "streamlined",
+        "presentParticiple": "streamlining",
+        "thirdPerson": "streamlines"
+      },
+      "exampleEn": "We automated the checklist in order to streamline onboarding.",
+      "exampleRu": "Мы автоматизировали чек-лист, чтобы упростить онбординг.",
+      "cefr": "B2",
+      "tags": [
+        "linkers",
+        "work"
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "rl-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-founder",
+        "rl-lex-whose"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери союзное слово со значением принадлежности («чей проект»).",
+      "hintRu": "После пропуска стоит существительное startup — нужно слово «чей».",
+      "explanationRu": "Для выражения принадлежности («чей стартап») используется whose (не путать с who’s = who is).",
+      "sentenceBefore": "We interviewed the founder ",
+      "sentenceAfter": " startup raised two million euros last year.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "whose",
+          "isCorrect": true,
+          "explanationRu": "Whose показывает принадлежность перед существительным startup («чей стартап»)."
+        },
+        {
+          "id": "o2",
+          "text": "who's",
+          "isCorrect": false,
+          "explanationRu": "Who’s — это сокращение от who is / who has, а не притяжательное «чей»."
+        },
+        {
+          "id": "o3",
+          "text": "which",
+          "isCorrect": false,
+          "explanationRu": "Which не выражает принадлежность и не относится к людям."
+        }
+      ]
+    },
+    {
+      "id": "rl-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-reliable"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери правильный союз для Non-defining-придаточного (после запятой!).",
+      "hintRu": "В придаточных, выделенных запятыми, слово that строго запрещено.",
+      "explanationRu": "В Non-defining-придаточном (после запятой) для неодушевлённых объектов и целых ситуаций ставится только which.",
+      "sentenceBefore": "My old laptop, ",
+      "sentenceAfter": " I bought six years ago, still runs surprisingly fast.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "which",
+          "isCorrect": true,
+          "explanationRu": "После запятой в Non-defining-придаточном для предметов используется which."
+        },
+        {
+          "id": "o2",
+          "text": "that",
+          "isCorrect": false,
+          "explanationRu": "После запятой (Non-defining clause) that использовать нельзя."
+        },
+        {
+          "id": "o3",
+          "text": "what",
+          "isCorrect": false,
+          "explanationRu": "What не используется как относительное местоимение после существительного."
+        }
+      ]
+    },
+    {
+      "id": "rl-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-venue"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери относительное слово для места, внутри которого произошло событие.",
+      "hintRu": "Мы провели конференцию ТАМ (in the venue) → where.",
+      "explanationRu": "Если речь о месте, где происходит действие (без предлога in в конце), используется where.",
+      "sentenceBefore": "That is the historic venue ",
+      "sentenceAfter": " we hosted our annual design summit.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "where",
+          "isCorrect": true,
+          "explanationRu": "Where заменяет «в этом месте» (in which) для описания места действия."
+        },
+        {
+          "id": "o2",
+          "text": "which",
+          "isCorrect": false,
+          "explanationRu": "Без предлога (in which) слово which требует прямого дополнения, а у hosted оно уже есть (summit)."
+        },
+        {
+          "id": "o3",
+          "text": "whose",
+          "isCorrect": false,
+          "explanationRu": "Whose выражает принадлежность («чей»), а не место."
+        }
+      ]
+    },
+    {
+      "id": "rl-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-despite",
+        "rl-lex-delay"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери связку контраста перед именной группой (the two-hour delay).",
+      "hintRu": "После пропуска нет глагола — только существительное с определением.",
+      "explanationRu": "Перед существительным (the two-hour delay) используется despite (без of!), а although требует подлежащего и глагола.",
+      "sentenceBefore": "",
+      "sentenceAfter": " the two-hour delay, everyone stayed in good spirits.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Despite",
+          "isCorrect": true,
+          "explanationRu": "Перед именной группой без глагола ставится Despite (без of)."
+        },
+        {
+          "id": "o2",
+          "text": "Although",
+          "isCorrect": false,
+          "explanationRu": "После Although обязательно нужны подлежащее и глагол (Although there was a delay)."
+        },
+        {
+          "id": "o3",
+          "text": "Despite of",
+          "isCorrect": false,
+          "explanationRu": "После despite предлог of никогда не ставится."
+        }
+      ]
+    },
+    {
+      "id": "rl-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-although",
+        "rl-lex-crowded"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери связку контраста перед полным предложением (подлежащее + глагол).",
+      "hintRu": "После пропуска идёт the train was crowded (S + V).",
+      "explanationRu": "Перед полным придаточным с глаголом (the train was crowded) используется although / even though.",
+      "sentenceBefore": "",
+      "sentenceAfter": " the train was crowded, I managed to read half of my book.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Although",
+          "isCorrect": true,
+          "explanationRu": "Although вводит полноценное придаточное с подлежащим (the train) и глаголом (was)."
+        },
+        {
+          "id": "o2",
+          "text": "Despite",
+          "isCorrect": false,
+          "explanationRu": "После Despite нельзя ставить подлежащее и спрягаемый глагол напрямую (нужно существительное или V-ing)."
+        },
+        {
+          "id": "o3",
+          "text": "In spite of",
+          "isCorrect": false,
+          "explanationRu": "Как и despite, in spite of требует существительного или герундия."
+        }
+      ]
+    },
+    {
+      "id": "rl-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-so-that"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери связку цели перед новым подлежащим и модальным глаголом (everyone can hear).",
+      "hintRu": "Перед S + can используется so that, а перед V1 — in order to.",
+      "explanationRu": "Когда в целевой части есть своё подлежащее и модальный глагол (everyone can hear), используется so that.",
+      "sentenceBefore": "Please use the microphone ",
+      "sentenceAfter": " everyone in the back row can hear you.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "so that",
+          "isCorrect": true,
+          "explanationRu": "So that вводит придаточное цели с новым подлежащим и глаголом (everyone can hear)."
+        },
+        {
+          "id": "o2",
+          "text": "in order to",
+          "isCorrect": false,
+          "explanationRu": "После in order to сразу идёт инфинитив V1, а не новое подлежащее everyone."
+        },
+        {
+          "id": "o3",
+          "text": "despite",
+          "isCorrect": false,
+          "explanationRu": "Despite выражает контраст («вопреки»), а не цель («чтобы»)."
+        }
+      ]
+    },
+    {
+      "id": "rl-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-mentor"
+      ],
+      "difficulty": 2,
+      "promptRu": "Объедини два предложения в одно с помощью Non-defining clause (, who ... ,).",
+      "hintRu": "My mentor, who lives in Zurich, reviewed my portfolio.",
+      "explanationRu": "Добавочная информация об уже известном человеке (My mentor) выделяется запятыми и вводится через who.",
+      "sourceSentence": "My mentor reviewed my portfolio. She lives in Zurich.",
+      "instructionRu": "Объедини в одно предложение: My mentor, who..., reviewed my portfolio.",
+      "canonicalAnswer": "My mentor, who lives in Zurich, reviewed my portfolio.",
+      "acceptedAnswers": [
+        "My mentor, who lives in Zurich, reviewed my portfolio."
+      ]
+    },
+    {
+      "id": "rl-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-whose"
+      ],
+      "difficulty": 3,
+      "promptRu": "Объедини два предложения с помощью whose.",
+      "hintRu": "Замени His на whose: I met a designer whose app won an award.",
+      "explanationRu": "Притяжательное местоимение his заменяется на whose для связки двух частей в одно предложение.",
+      "sourceSentence": "I met a designer. His app won an award.",
+      "instructionRu": "Объедини в одно предложение через whose.",
+      "canonicalAnswer": "I met a designer whose app won an award.",
+      "acceptedAnswers": [
+        "I met a designer whose app won an award."
+      ]
+    },
+    {
+      "id": "rl-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-feature"
+      ],
+      "difficulty": 2,
+      "promptRu": "Объедини предложения через Defining Relative Clause (that или which).",
+      "hintRu": "This is the feature that works offline.",
+      "explanationRu": "В Defining-придаточном для вещей без запятых одинаково верны that и which.",
+      "sourceSentence": "This is the feature. It works offline.",
+      "instructionRu": "Объедини в одно предложение без запятых (через that или which).",
+      "canonicalAnswer": "This is the feature that works offline.",
+      "acceptedAnswers": [
+        "This is the feature that works offline.",
+        "This is the feature which works offline."
+      ]
+    },
+    {
+      "id": "rl-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-despite"
+      ],
+      "difficulty": 3,
+      "promptRu": "Перестрой предложение с Although в конструкцию с Despite + существительное.",
+      "hintRu": "Despite the heavy rain, we went hiking.",
+      "explanationRu": "После Despite ставится именная группа (the heavy rain) без глагола.",
+      "sourceSentence": "Although it rained heavily, we went hiking.",
+      "instructionRu": "Начни предложение с Despite the heavy rain,...",
+      "canonicalAnswer": "Despite the heavy rain, we went hiking.",
+      "acceptedAnswers": [
+        "Despite the heavy rain, we went hiking."
+      ]
+    },
+    {
+      "id": "rl-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-in-order-to"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой отрицательную цель через in order not to.",
+      "hintRu": "Поставь not перед to: in order not to wake the baby.",
+      "explanationRu": "Отрицательная цель с in order to строится строго как in order not to + V1.",
+      "sourceSentence": "She whispered because she did not want to wake the baby.",
+      "instructionRu": "Перестрой через She whispered in order not to...",
+      "canonicalAnswer": "She whispered in order not to wake the baby.",
+      "acceptedAnswers": [
+        "She whispered in order not to wake the baby."
+      ]
+    },
+    {
+      "id": "rl-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-in-spite-of",
+        "rl-lex-budget"
+      ],
+      "difficulty": 3,
+      "promptRu": "Замени Despite на синонимичную связку In spite of.",
+      "hintRu": "Не забудь предлог of в In spite of!",
+      "explanationRu": "Despite и In spite of полностью взаимозаменяемы перед существительным или герундием.",
+      "sourceSentence": "Despite the small budget, they launched on time.",
+      "instructionRu": "Замени Despite на In spite of.",
+      "canonicalAnswer": "In spite of the small budget, they launched on time.",
+      "acceptedAnswers": [
+        "In spite of the small budget, they launched on time."
+      ]
+    },
+    {
+      "id": "rl-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-venue"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Это кафе, где мы впервые встретились».",
+      "hintRu": "This is the cafe where we first met.",
+      "explanationRu": "Место действия вводится через where (без лишнего there в конце).",
+      "correctSequence": [
+        "This",
+        "is",
+        "the",
+        "cafe",
+        "where",
+        "we",
+        "first",
+        "met."
+      ],
+      "distractors": [
+        "which",
+        "there"
+      ]
+    },
+    {
+      "id": "rl-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-whose"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Я знаю преподавателя, чьи уроки всегда понятны».",
+      "hintRu": "I know a teacher whose lessons are always clear.",
+      "explanationRu": "Притяжательная связка whose ставится перед существительным lessons.",
+      "correctSequence": [
+        "I",
+        "know",
+        "a",
+        "teacher",
+        "whose",
+        "lessons",
+        "are",
+        "always",
+        "clear."
+      ],
+      "distractors": [
+        "who's",
+        "which"
+      ]
+    },
+    {
+      "id": "rl-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-reliable"
+      ],
+      "difficulty": 3,
+      "promptRu": "Собери Non-defining фразу о целом факте: «Он пришёл рано, что всех удивило».",
+      "hintRu": "Комментарий к целому предыдущему предложению вводится через , which.",
+      "explanationRu": "Когда придаточное оценивает всё предыдущее высказывание целиком, используется только , which (никогда what или that).",
+      "correctSequence": [
+        "He",
+        "arrived",
+        "early,",
+        "which",
+        "surprised",
+        "everyone."
+      ],
+      "distractors": [
+        "what",
+        "that"
+      ]
+    },
+    {
+      "id": "rl-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-despite"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу с Despite + V-ing: «Несмотря на усталость, она закончила задачу».",
+      "hintRu": "Despite feeling tired, she finished the task.",
+      "explanationRu": "После Despite можно ставить герундий (feeling tired), если подлежащее в обеих частях совпадает.",
+      "correctSequence": [
+        "Despite",
+        "feeling",
+        "tired,",
+        "she",
+        "finished",
+        "the",
+        "task."
+      ],
+      "distractors": [
+        "of",
+        "although"
+      ]
+    },
+    {
+      "id": "rl-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-in-order-to",
+        "rl-lex-save-time"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу цели: «Мы вышли пораньше, чтобы не опоздать на поезд».",
+      "hintRu": "We left early in order not to miss the train.",
+      "explanationRu": "Для отрицательной цели перед to ставится not: in order not to miss.",
+      "correctSequence": [
+        "We",
+        "left",
+        "early",
+        "in",
+        "order",
+        "not",
+        "to",
+        "miss",
+        "the",
+        "train."
+      ],
+      "distractors": [
+        "for",
+        "missing"
+      ]
+    },
+    {
+      "id": "rl-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-however"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу с контрастом: «Хотя билет был дорогим, концерт того стоил».",
+      "hintRu": "Even though the ticket was expensive, the concert was worth it.",
+      "explanationRu": "Even though вводит придаточное контраста без лишнего but.",
+      "correctSequence": [
+        "Even",
+        "though",
+        "the",
+        "ticket",
+        "was",
+        "expensive,",
+        "the",
+        "concert",
+        "was",
+        "worth",
+        "it."
+      ],
+      "distractors": [
+        "despite",
+        "but"
+      ]
+    },
+    {
+      "id": "rl-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-mentor"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди запрещённое слово в Non-defining-придаточном (после запятой).",
+      "hintRu": "После запятой нельзя ставить that — для человека нужен who.",
+      "explanationRu": "В Non-defining Relative Clause (в запятых) that запрещён — для людей всегда используется who.",
+      "tokens": [
+        "My",
+        "brother,",
+        "that",
+        "lives",
+        "in",
+        "Oslo,",
+        "is",
+        "visiting",
+        "next",
+        "week."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "who",
+        "which",
+        "whose"
+      ],
+      "correctCorrection": "who",
+      "correctionExplanations": {
+        "who": "Для людей в Non-defining-придаточном после запятой используется только who.",
+        "which": "Which относится к предметам и явлениям, но не к людям.",
+        "whose": "Whose означает «чей» и требует существительного сразу после себя."
+      }
+    },
+    {
+      "id": "rl-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-founder"
+      ],
+      "difficulty": 3,
+      "promptRu": "Найди лишнее местоимение, дублирующее подлежащее/объект в придаточном.",
+      "hintRu": "Слово who уже заменяет «её» (her) — повторное her здесь лишнее.",
+      "explanationRu": "В английском нельзя дублировать относительное местоимение объектным: the manager who I emailed yesterday (без her).",
+      "tokens": [
+        "The",
+        "manager",
+        "who",
+        "I",
+        "emailed",
+        "her",
+        "yesterday",
+        "replied",
+        "today."
+      ],
+      "errorIndex": 4,
+      "errorEndIndex": 5,
+      "correctionOptions": [
+        "emailed",
+        "emailed to",
+        "emailing"
+      ],
+      "correctCorrection": "emailed",
+      "correctionExplanations": {
+        "emailed": "Относительное слово who уже выступает объектом глагола emailed — местоимение her лишнее.",
+        "emailed to": "Глагол email используется без предлога to (email someone).",
+        "emailing": "Здесь нужен прошедший глагол emailed, а не причастие."
+      }
+    },
+    {
+      "id": "rl-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-feature"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди неверное союзное слово для оценки всего предыдущего факта после запятой.",
+      "hintRu": "«..., что всех обрадовало» — в английском это , which (не , what!).",
+      "explanationRu": "Для отсылки ко всему предыдущему предложению используется , which — слово what здесь типичная калька с русского «что».",
+      "tokens": [
+        "The",
+        "update",
+        "fixed",
+        "both",
+        "bugs,",
+        "what",
+        "saved",
+        "us",
+        "hours."
+      ],
+      "errorIndex": 5,
+      "correctionOptions": [
+        "which",
+        "that",
+        "who"
+      ],
+      "correctCorrection": "which",
+      "correctionExplanations": {
+        "which": "Относительное местоимение which после запятой может относиться ко всему предыдущему факту целиком.",
+        "that": "После запятой (Non-defining) слово that запрещено.",
+        "who": "Who относится только к людям."
+      }
+    },
+    {
+      "id": "rl-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-despite"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди лишний предлог после связки Despite.",
+      "hintRu": "Of используется в In spite of, но НИКОГДА после Despite.",
+      "explanationRu": "Правильно говорить либо Despite the snow, либо In spite of the snow — но никогда Despite of.",
+      "tokens": [
+        "Despite",
+        "of",
+        "the",
+        "snow,",
+        "the",
+        "trains",
+        "ran",
+        "on",
+        "schedule."
+      ],
+      "errorIndex": 0,
+      "errorEndIndex": 1,
+      "correctionOptions": [
+        "Despite",
+        "Although",
+        "However"
+      ],
+      "correctCorrection": "Despite",
+      "correctionExplanations": {
+        "Despite": "После Despite предлог of не ставится — существительное идёт напрямую.",
+        "Although": "После Although нужно целое предложение с глаголом, а не просто the snow.",
+        "However": "However не соединяет именную группу the snow с главной частью."
+      }
+    },
+    {
+      "id": "rl-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-although"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди лишний союз контраста в одном предложении (although + but).",
+      "hintRu": "Если предложение уже начинается с Although, второй союз but лишний.",
+      "explanationRu": "В английском нельзя ставить одновременно Although и but — достаточно одного союза контраста.",
+      "tokens": [
+        "Although",
+        "the",
+        "hotel",
+        "was",
+        "noisy,",
+        "but",
+        "we",
+        "slept",
+        "well."
+      ],
+      "errorIndex": 5,
+      "errorEndIndex": 6,
+      "correctionOptions": [
+        "we",
+        "so we",
+        "yet we"
+      ],
+      "correctCorrection": "we",
+      "correctionExplanations": {
+        "we": "После придаточной части с Although главная часть начинается сразу с подлежащего we (без but).",
+        "so we": "So выражает следствие, а не контраст, и конфликтует с Although.",
+        "yet we": "Сочетание Although ... yet в современном нейтральном английском избыточно."
+      }
+    },
+    {
+      "id": "rl-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-in-order-to"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку: для выражения цели вместо to / in order to поставили for + V1.",
+      "hintRu": "Перед инфинитивом цели («чтобы сэкономить») используется to / in order to, а не for.",
+      "explanationRu": "Цель с глаголом выражается через to / in order to (to save time), а for ставится перед существительным или V-ing для назначения предмета.",
+      "tokens": [
+        "I",
+        "took",
+        "the",
+        "express",
+        "train",
+        "for",
+        "save",
+        "thirty",
+        "minutes."
+      ],
+      "errorIndex": 5,
+      "correctionOptions": [
+        "to",
+        "so",
+        "during"
+      ],
+      "correctCorrection": "to",
+      "correctionExplanations": {
+        "to": "Для выражения цели действия перед инфинитивом используется to (или in order to): to save.",
+        "so": "После so требуется подлежащее и глагол (so I could save), а не просто save.",
+        "during": "During относится ко времени и не выражает цель."
+      }
+    },
+    {
+      "id": "rl-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-whose"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи с помощью относительного местоимения whose.",
+      "hintRu": "That is the colleague whose idea won.",
+      "explanationRu": "Принадлежность в придаточном определительном передаётся через whose: That is the colleague whose idea won.",
+      "sourceRu": "Это коллега, чья идея победила.",
+      "canonicalAnswer": "That is the colleague whose idea won.",
+      "acceptedAnswers": [
+        "That is the colleague whose idea won.",
+        "That's the colleague whose idea won.",
+        "This is the colleague whose idea won."
+      ]
+    },
+    {
+      "id": "rl-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-venue"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи предложение о месте с помощью where.",
+      "hintRu": "This is the town where I grew up.",
+      "explanationRu": "Определение места действия вводится через where: This is the town where I grew up.",
+      "sourceRu": "Это город, в котором я вырос.",
+      "canonicalAnswer": "This is the town where I grew up.",
+      "acceptedAnswers": [
+        "This is the town where I grew up.",
+        "This is the city where I grew up.",
+        "That is the town where I grew up.",
+        "That is the city where I grew up."
+      ]
+    },
+    {
+      "id": "rl-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_relative_clauses",
+      "lexemeIds": [
+        "rl-lex-reliable"
+      ],
+      "difficulty": 3,
+      "promptRu": "Переведи Non-defining-предложение (не используй that после запятой!).",
+      "hintRu": "My sister, who lives in Rome, speaks three languages.",
+      "explanationRu": "В Non-defining-придаточном о человеке используется who в запятых.",
+      "sourceRu": "Моя сестра, которая живёт в Риме, говорит на трёх языках.",
+      "canonicalAnswer": "My sister, who lives in Rome, speaks three languages.",
+      "acceptedAnswers": [
+        "My sister, who lives in Rome, speaks three languages."
+      ]
+    },
+    {
+      "id": "rl-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-despite",
+        "rl-lex-delay"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи с помощью Despite (без of!).",
+      "hintRu": "Despite the rain, we enjoyed the walk.",
+      "explanationRu": "Перед существительным (the rain) ставится Despite без предлога of.",
+      "sourceRu": "Несмотря на дождь, нам понравилась прогулка.",
+      "canonicalAnswer": "Despite the rain, we enjoyed the walk.",
+      "acceptedAnswers": [
+        "Despite the rain, we enjoyed the walk.",
+        "In spite of the rain, we enjoyed the walk."
+      ]
+    },
+    {
+      "id": "rl-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-although"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи через Although (не добавляй лишнее but!).",
+      "hintRu": "Although it was late, he kept working.",
+      "explanationRu": "Although соединяет две части самостоятельно, без слова but.",
+      "sourceRu": "Хотя было поздно, он продолжил работать.",
+      "canonicalAnswer": "Although it was late, he continued working.",
+      "acceptedAnswers": [
+        "Although it was late, he continued working.",
+        "Although it was late, he kept working.",
+        "Although it was late, he continued to work.",
+        "Even though it was late, he kept working.",
+        "Even though it was late, he continued working."
+      ]
+    },
+    {
+      "id": "rl-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_b2_contrast_purpose_linkers",
+      "lexemeIds": [
+        "rl-lex-so-that"
+      ],
+      "difficulty": 3,
+      "promptRu": "Переведи предложение цели с новым подлежащим через so that.",
+      "hintRu": "Speak slowly so that everyone can understand.",
+      "explanationRu": "Когда в придаточном цели появляется новое подлежащее (everyone), используется so that + modal.",
+      "sourceRu": "Говори медленно, чтобы все могли понять.",
+      "canonicalAnswer": "Speak slowly so that everyone can understand.",
+      "acceptedAnswers": [
+        "Speak slowly so that everyone can understand.",
+        "Speak slowly so everyone can understand.",
+        "Speak slowly so that everyone can understand you."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-rl-conference",
+      "title": "Выбор площадки для конференции",
+      "contextRu": "Организаторы обсуждают площадку, спикера и бюджет, используя Relative Clauses и связки контраста.",
+      "grammarNodeIds": [
+        "gram_b1_b2_relative_clauses",
+        "gram_b1_b2_contrast_purpose_linkers"
+      ],
+      "lexemeIds": [
+        "rl-lex-venue",
+        "rl-lex-founder",
+        "rl-lex-budget"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Marina",
+          "textEn": "I visited the Riverside Hall, ___ hosted last year’s tech fair. The lighting is fantastic!",
+          "textRu": "Я побывала в зале Риверсайд, который принимал прошлогоднюю тех-ярмарку. Освещение там отличное!",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "После запятой (Non-defining) для неодушевлённого объекта.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "which",
+                "isCorrect": true,
+                "feedbackRu": "В Non-defining-придаточном после запятой используется which (не that)."
+              },
+              {
+                "id": "o2",
+                "text": "that",
+                "isCorrect": false,
+                "feedbackRu": "После запятой слово that использовать нельзя."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Denis",
+          "textEn": "Nice! ___ our tight budget, can we still afford the main auditorium?",
+          "textRu": "Круто! Несмотря на наш скромный бюджет, мы всё ещё можем позволить себе главный зал?",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "Despite",
+            "acceptedAnswers": [
+              "Despite",
+              "In spite of"
+            ],
+            "hintRu": "Перед именной группой our tight budget (без глагола) — «несмотря на».",
+            "explanationRu": "Перед существительным без глагола ставится Despite (без of) или In spite of."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Marina",
+          "textEn": "Yes! And I emailed the founder ___ talk went viral last month — she agreed to join us.",
+          "textRu": "Да! И я написала основателю, чьё выступление стало вирусным в прошлом месяце — она согласилась выступить.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Притяжательная связка («чьё выступление»).",
+            "options": [
+              {
+                "id": "o1",
+                "text": "whose",
+                "isCorrect": true,
+                "feedbackRu": "Whose выражает принадлежность перед существительным talk."
+              },
+              {
+                "id": "o2",
+                "text": "who's",
+                "isCorrect": false,
+                "feedbackRu": "Who’s означает who is / who has, а не «чьё»."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Denis",
+          "textEn": "Let’s publish the agenda today so that attendees can plan their travel early.",
+          "textRu": "Давай опубликуем программу сегодня, чтобы участники могли заранее спланировать поездку."
+        }
+      ]
+    },
+    {
+      "id": "dlg-rl-product-review",
+      "title": "Отзыв после обновления приложения",
+      "contextRu": "Дизайнер и продакт обсуждают новую офлайн-функцию и обратную связь.",
+      "grammarNodeIds": [
+        "gram_b1_b2_contrast_purpose_linkers",
+        "gram_b1_b2_relative_clauses"
+      ],
+      "lexemeIds": [
+        "rl-lex-although",
+        "rl-lex-feature",
+        "rl-lex-in-order-to"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Lina",
+          "textEn": "___ the release took two extra days, users love the new offline mode.",
+          "textRu": "Хотя релиз занял два лишних дня, пользователям очень нравится новый офлайн-режим.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Дальше идёт полное предложение (the release took...).",
+            "options": [
+              {
+                "id": "o1",
+                "text": "Although",
+                "isCorrect": true,
+                "feedbackRu": "Перед подлежащим и глаголом (the release took) нужен союз Although."
+              },
+              {
+                "id": "o2",
+                "text": "Despite",
+                "isCorrect": false,
+                "feedbackRu": "Despite требует существительного или герундия, а не полноценного предложения."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Pavel",
+          "textEn": "True! We also simplified the settings menu in order ___ confuse new users.",
+          "textRu": "Правда! Мы также упростили меню настроек, чтобы не путать новых пользователей.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "not to",
+            "acceptedAnswers": [
+              "not to"
+            ],
+            "hintRu": "Отрицательная цель: in order ___ + V1.",
+            "explanationRu": "В отрицательной конструкции цели not ставится перед to: in order not to confuse."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Lina",
+          "textEn": "Support tickets dropped by forty percent, ___ surprised the whole team.",
+          "textRu": "Число обращений в поддержку упало на сорок процентов, что удивило всю команду.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Оценка всего предыдущего факта после запятой.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "which",
+                "isCorrect": true,
+                "feedbackRu": "Для отсылки ко всему предыдущему высказыванию ставится , which."
+              },
+              {
+                "id": "o2",
+                "text": "what",
+                "isCorrect": false,
+                "feedbackRu": "Слово what здесь ошибочная калька с русского «что»."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Pavel",
+          "textEn": "That proves clear UX is always worth the extra polish!",
+          "textRu": "Это доказывает, что понятный UX всегда стоит дополнительной полировки!"
+        }
+      ]
+    }
+  ]
+}

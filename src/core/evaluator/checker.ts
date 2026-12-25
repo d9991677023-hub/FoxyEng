@@ -1,4 +1,4 @@
-import type { DrillTemplate } from '../../content/schemas';
+import type { DrillTemplate, ErrorSpottingDrill } from '../../content/schemas';
 import {
   areAnswersEquivalent,
   findMissingApostropheHint,
@@ -19,8 +19,24 @@ export type DrillAnswer =
   | { type: 'contrast_cloze'; optionId: string }
   | { type: 'morph_drill'; text: string }
   | { type: 'tile_builder'; tokens: string[] }
-  | { type: 'error_spotting'; tokenIndex: number; correction: string }
+  | { type: 'error_spotting'; tokenIndex: number; tokenEndIndex?: number; correction: string }
   | { type: 'micro_translate'; text: string };
+
+/**
+ * Собирает корректное английское предложение для error_spotting,
+ * заменяя весь ошибочный диапазон [errorIndex..errorEndIndex] на correctCorrection.
+ */
+export function resolveErrorSpottingSentence(drill: ErrorSpottingDrill): string {
+  const endIndex = drill.errorEndIndex ?? drill.errorIndex;
+  return [
+    ...drill.tokens.slice(0, drill.errorIndex),
+    drill.correctCorrection,
+    ...drill.tokens.slice(endIndex + 1),
+  ]
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export interface CheckResult {
   isCorrect: boolean;
@@ -632,29 +648,52 @@ export function checkDrillAnswer(drill: DrillTemplate, answer: DrillAnswer): Che
 
     case 'error_spotting': {
       const errAnswer = answer as Extract<DrillAnswer, { type: 'error_spotting' }>;
-      const wrongToken = drill.tokens[drill.errorIndex] ?? '';
-      const indexMatches = errAnswer.tokenIndex === drill.errorIndex;
+      const expectedStart = drill.errorIndex;
+      const expectedEnd = drill.errorEndIndex ?? drill.errorIndex;
+      const actualStart = Math.min(errAnswer.tokenIndex, errAnswer.tokenEndIndex ?? errAnswer.tokenIndex);
+      const actualEnd = Math.max(errAnswer.tokenIndex, errAnswer.tokenEndIndex ?? errAnswer.tokenIndex);
+
+      const expectedSpan = drill.tokens.slice(expectedStart, expectedEnd + 1).join(' ');
+      const actualSpan = drill.tokens.slice(actualStart, actualEnd + 1).join(' ') || '—';
+      const isMultiWord = expectedEnd > expectedStart;
+
+      const exactSpanMatch = actualStart === expectedStart && actualEnd === expectedEnd;
+      const partialInsideSpan =
+        isMultiWord &&
+        !exactSpanMatch &&
+        actualStart >= expectedStart &&
+        actualEnd <= expectedEnd;
+      const spanMatches = exactSpanMatch || partialInsideSpan;
+
       const correctionMatches = areAnswersEquivalent(
         errAnswer.correction,
         drill.correctCorrection
       );
-      const isCorrect = indexMatches && correctionMatches;
+      const isCorrect = spanMatches && correctionMatches;
 
       let feedbackRu = drill.explanationRu;
-      if (!indexMatches) {
-        feedbackRu = `Ошибка была в слове «${wrongToken}». ${drill.explanationRu}`;
+      let softWarningRu: string | undefined;
+
+      if (!spanMatches) {
+        feedbackRu = isMultiWord
+          ? `Ошибка была в конструкции «${expectedSpan}». ${drill.explanationRu}`
+          : `Ошибка была в слове «${expectedSpan}». ${drill.explanationRu}`;
       } else if (!correctionMatches) {
         const optionReason = drill.correctionExplanations?.[errAnswer.correction];
+        const foundLabel = isMultiWord ? 'Конструкция найдена верно' : 'Слово найдено верно';
         feedbackRu = optionReason
-          ? `Слово найдено верно («${wrongToken}»). ${optionReason} Правильно: «${drill.correctCorrection}».`
-          : `Слово найдено верно («${wrongToken}»), но нужное исправление — «${drill.correctCorrection}». ${drill.explanationRu}`;
+          ? `${foundLabel} («${expectedSpan}»). ${optionReason} Правильно: «${drill.correctCorrection}».`
+          : `${foundLabel} («${expectedSpan}»), но нужное исправление — «${drill.correctCorrection}». ${drill.explanationRu}`;
+      } else if (partialInsideSpan) {
+        softWarningRu = `Засчитано! Здесь заменяется вся конструкция целиком: «${expectedSpan}» → «${drill.correctCorrection}».`;
       }
 
       return {
         isCorrect,
-        expectedDisplay: `${wrongToken} → ${drill.correctCorrection}`,
-        userDisplay: `${drill.tokens[errAnswer.tokenIndex] ?? '—'} → ${errAnswer.correction || '—'}`,
+        expectedDisplay: `${expectedSpan} → ${drill.correctCorrection}`,
+        userDisplay: `${actualSpan} → ${errAnswer.correction || '—'}`,
         feedbackRu,
+        softWarningRu,
       };
     }
 

@@ -159,13 +159,19 @@ export function selectSessionDialogue(
   const ranked = [...dialogues].sort((a, b) => {
     const overlapA = a.grammarNodeIds.filter((id) => preferredGrammarIds.has(id)).length;
     const overlapB = b.grammarNodeIds.filter((id) => preferredGrammarIds.has(id)).length;
-    if (overlapA !== overlapB) {
-      return overlapB - overlapA;
+    const matchesA = overlapA > 0 ? 1 : 0;
+    const matchesB = overlapB > 0 ? 1 : 0;
+    if (matchesA !== matchesB) {
+      return matchesB - matchesA;
     }
 
     const seenA = lastSeenMap[a.id] ? Date.parse(lastSeenMap[a.id]!) : 0;
     const seenB = lastSeenMap[b.id] ? Date.parse(lastSeenMap[b.id]!) : 0;
-    return seenA - seenB;
+    if (seenA !== seenB) {
+      return seenA - seenB;
+    }
+
+    return overlapB - overlapA;
   });
 
   return ranked[0] ?? null;

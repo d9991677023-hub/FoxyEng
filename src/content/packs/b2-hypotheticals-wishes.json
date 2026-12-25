@@ -1,0 +1,1578 @@
+{
+  "id": "b2-hypotheticals-wishes",
+  "version": "1.0.0",
+  "title": "Нереальное прошлое и сожаления (B2)",
+  "descriptionRu": "Условия о прошлом и их влияние на настоящее (Third & Mixed Conditionals), а также выражение сожалений и пожеланий через I wish / If only.",
+  "level": "B2",
+  "grammarNodes": [
+    {
+      "id": "gram_b2_third_mixed_conditionals",
+      "title": "Third Conditional и Mixed Conditionals",
+      "cefr": "B2",
+      "summaryRu": "Third Conditional описывает альтернативный исход в прошлом (If + had V3, would have V3). Mixed Conditional связывает нереальное прошлое с результатом прямо сейчас (If + had V3, would V1 now).",
+      "formula": "3rd: If + had + V3, would have + V3  |  Mixed: If + had + V3, would + V1 (now)",
+      "markers": [
+        "if I had known",
+        "would have + V3",
+        "would + V1 now",
+        "hadn’t missed",
+        "otherwise"
+      ],
+      "ruTrap": "Две главные ловушки: 1) ставить would have внутрь if-части («If I would have known» → строго неверно, нужно If I had known); 2) забывать про Mixed Conditional, когда прошлое решение влияет на настоящее (слово now/today требует would + V1, а не would have + V3).",
+      "contrast": {
+        "left": {
+          "label": "Third Conditional (прошлое → прошлое)",
+          "formula": "If + had + V3, would/could have + V3",
+          "usageRu": "И условие, и его последствие остались в прошлом — изменить уже ничего нельзя.",
+          "exampleEn": "If we had left ten minutes earlier, we would have caught the train.",
+          "exampleRu": "Если бы мы вышли на десять минут раньше, мы бы успели на поезд (тогда)."
+        },
+        "right": {
+          "label": "Mixed Conditional (прошлое → настоящее)",
+          "formula": "If + had + V3, would + V1 (now / today)",
+          "usageRu": "Условие было в прошлом (had + V3), а его результат ощущается прямо сейчас (would + V1).",
+          "exampleEn": "If I had taken that job in Lisbon, I would live by the ocean now.",
+          "exampleRu": "Если бы я принял ту работу в Лиссабоне, я бы сейчас жил у океана."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "yesterday",
+          "last year",
+          "back then",
+          "would have + V3"
+        ],
+        "right": [
+          "now",
+          "today",
+          "right now",
+          "still",
+          "would + V1"
+        ]
+      },
+      "ruleStepsRu": [
+        "Внутри if-части для нереального прошлого ВСЕГДА ставь Past Perfect (had + V3) — без would!",
+        "Определи время результата: если последствие осталось в прошлом → would have + V3; если оно видно прямо сейчас (now/today) → would + V1.",
+        "В разговорной речи ’d может означать и had (в if-части), и would (в главной): If I’d known, I’d have called."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "If I would have seen your text, I would have replied.",
+          "right": "If I had seen your text, I would have replied.",
+          "noteRu": "Внутри if-части никогда не ставится would have — только had + V3."
+        },
+        {
+          "wrong": "If she had slept earlier, she would not have been tired now.",
+          "right": "If she had slept earlier, she would not be tired now.",
+          "noteRu": "Слово now указывает на результат в настоящем → Mixed Conditional: would not be."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Third Conditional — это «машина времени» для прошлого: событие уже случилось, и мы рассуждаем «что было бы ТОГДА, если бы тогда всё пошло иначе» (If had V3, would have V3). А Mixed Conditional — это «эффект бабочки»: прошлое решение (If had V3) влияет на то, где ты находишься ПРЯМО СЕЙЧАС (would V1 now)!",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Third Conditional (прошлое → прошлое)",
+            "pattern": "If + S + had + V3, S + would have + V3",
+            "exampleEn": "If I had left ten minutes earlier, I would have caught the train.",
+            "exampleRu": "Если бы я вышел на десять минут раньше, я бы успел на поезд."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Mixed Conditional (прошлое → сейчас)",
+            "pattern": "If + S + had + V3, S + would + V1 (now / today)",
+            "exampleEn": "If we had relocated to Lisbon, we would live by the sea now.",
+            "exampleRu": "Если бы мы переехали в Лиссабон, мы бы сейчас жили у моря."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Отрицание",
+            "pattern": "If + hadn't + V3, S + wouldn't have V3 / wouldn't V1",
+            "exampleEn": "If I hadn't overslept, I wouldn't have missed the briefing.",
+            "exampleRu": "Если бы я не проспал, я бы не пропустил брифинг."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Сокращения (’d = had и would)",
+            "pattern": "If I'd known, I'd have called / I wouldn't be tired now.",
+            "exampleEn": "If I'd slept more, I wouldn't feel worn out right now.",
+            "exampleRu": "Если бы я больше поспал, я бы не чувствовал себя разбитым прямо сейчас."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "If I had eaten breakfast, I wouldn't have been hungry during the meeting.",
+            "leftRu": "Если бы я позавтракал, я бы не был голоден на встрече (всё в прошлом).",
+            "rightEn": "If I had eaten breakfast, I wouldn't be hungry right now.",
+            "rightRu": "Если бы я позавтракал, я бы прямо сейчас не был голоден (Mixed → сейчас).",
+            "diffRu": "Одно слово right now меняет главную часть: вместо wouldn’t have been (прошлое) ставится wouldn’t be (настоящее)."
+          },
+          {
+            "leftEn": "If I knew his number, I would call him.",
+            "leftRu": "Если бы я знал его номер (сейчас), я бы позвонил (Second Conditional).",
+            "rightEn": "If I had known his number, I would have called him.",
+            "rightRu": "Если бы я знал его номер (тогда), я бы ему позвонил (Third Conditional).",
+            "diffRu": "Second — про нереальное настоящее; Third — про нереальное прошлое, которое уже не исправить."
+          },
+          {
+            "leftEn": "If she had applied in March, she could have won the scholarship.",
+            "leftRu": "Если бы она подала заявку в марте, она могла бы выиграть стипендию (шанс тогда).",
+            "rightEn": "If she had applied in March, she could be studying in Berlin today.",
+            "rightRu": "Если бы она подала заявку в марте, сегодня она могла бы учиться в Берлине (шанс сейчас).",
+            "diffRu": "Вместо would в обоих типах можно ставить could/might для оттенка «могла бы»."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Без would в if",
+            "sentenceEn": "If he had double-checked the address, the parcel would have arrived on time.",
+            "translationRu": "Если бы он перепроверил адрес, посылка дошла бы вовремя.",
+            "highlight": "If he had double-checked",
+            "whyRu": "Внутри if-части всегда Past Perfect (had + V3), никогда «If he would have...»."
+          },
+          {
+            "contextTag": "Эффект бабочки",
+            "sentenceEn": "If we had checked the forecast, we wouldn't be soaking wet now.",
+            "translationRu": "Если бы мы проверили прогноз, мы бы сейчас не промокли до нитки.",
+            "highlight": "wouldn't be soaking wet now",
+            "whyRu": "Условие в прошлом (had checked) даёт результат в настоящем (now) → Mixed Conditional."
+          },
+          {
+            "contextTag": "V3 после would have",
+            "sentenceEn": "Without your reminder, I would have forgotten the dentist appointment.",
+            "translationRu": "Без твоего напоминания я бы забыл о записи к стоматологу.",
+            "highlight": "would have forgotten",
+            "whyRu": "После would have обязательна третья форма V3 (forgotten, а не forgot)."
+          },
+          {
+            "contextTag": "Финансы",
+            "sentenceEn": "If they had invested earlier, they would be debt-free today.",
+            "translationRu": "Если бы они инвестировали раньше, сегодня у них не было бы долгов.",
+            "highlight": "would be debt-free today",
+            "whyRu": "Слово today привязывает результат к настоящему → would + V1."
+          },
+          {
+            "contextTag": "Отрицательное условие",
+            "sentenceEn": "If we hadn't taken that wrong turn, we would have reached the hotel before dark.",
+            "translationRu": "Если бы мы не свернули не туда, мы бы добрались до отеля до темноты.",
+            "highlight": "hadn't taken",
+            "whyRu": "Оба события остались в прошлом → классический Third Conditional."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram_b2_wishes_regrets",
+      "title": "I wish / If only (сожаления о настоящем и прошлом)",
+      "cefr": "B2",
+      "summaryRu": "После I wish и If only время сдвигается на шаг назад: Past Simple / were — мечта о настоящем, Past Perfect (had + V3) — сожаление о прошлом, would + V1 — раздражение от чужих привычек.",
+      "formula": "О настоящем: I wish + Past Simple / were | О прошлом: I wish + had + V3 | О чужой привычке: I wish + sb + would + V1",
+      "markers": [
+        "I wish",
+        "If only",
+        "wish I had + V3",
+        "wish I were",
+        "wish you would stop"
+      ],
+      "ruTrap": "Три частые ошибки: 1) ставить Present Simple после I wish («I wish I have more time» → нужно I wish I had); 2) использовать I wish I would для себя (для себя используют could / Past Simple: I wish I could fly); 3) путать прошлое сожаление с настоящим (забыть had + V3).",
+      "contrast": {
+        "left": {
+          "label": "Сожаление о настоящем (Past Simple / could)",
+          "formula": "I wish / If only + V2 / were / could + V1",
+          "usageRu": "Хочется, чтобы прямо сейчас реальность была иной («жаль, что я не...»).",
+          "exampleEn": "I wish I spoke Japanese fluently.",
+          "exampleRu": "Жаль, что я не говорю свободно по-японски (сейчас)."
+        },
+        "right": {
+          "label": "Сожаление о прошлом (Past Perfect)",
+          "formula": "I wish / If only + had / hadn’t + V3",
+          "usageRu": "Сожаление о том, что уже случилось или не случилось в прошлом.",
+          "exampleEn": "If only I had backed up my photos before the phone broke!",
+          "exampleRu": "Если бы только я сохранил резервную копию фото до поломки телефона!"
+        }
+      },
+      "signalWords": {
+        "left": [
+          "now",
+          "right now",
+          "at the moment",
+          "wish I could"
+        ],
+        "right": [
+          "yesterday",
+          "earlier",
+          "last year",
+          "wish I had + V3"
+        ]
+      },
+      "ruleStepsRu": [
+        "Сожалеешь о том, что происходит СЕЙЧАС → ставь Past Simple или could (I wish I had more time / I wish I were taller).",
+        "Сожалеешь о совершённой ошибке в ПРОШЛОМ → ставь Past Perfect (I wish I hadn’t said that).",
+        "Хочешь, чтобы КТО-ТО ДРУГОЙ изменил раздражающее поведение → I wish + другой человек + would + V1 (I wish he would stop interrupting)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I wish I have a bigger desk.",
+          "right": "I wish I had a bigger desk.",
+          "noteRu": "После I wish для настоящего времени нужен сдвиг в Past Simple (had)."
+        },
+        {
+          "wrong": "I wish I studied harder for yesterday’s exam.",
+          "right": "I wish I had studied harder for yesterday’s exam.",
+          "noteRu": "Для сожаления о прошлом (yesterday’s exam) нужен Past Perfect: had studied."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Конструкции I wish и If only («жаль, что не... / если бы только...») работают как «сдвиг времени назад» — ровно как в условных предложениях. Хочешь изменить НАСТОЯЩЕЕ → сдвигай глагол в Past Simple (или could). Жалеешь о ПРОШЛОМ → сдвигай в Past Perfect (had + V3). Бесит чужая привычка → добавляй would.",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Желание о настоящем",
+            "pattern": "I wish / If only + Past Simple / were / could",
+            "exampleEn": "I wish I spoke Japanese fluently and had more free time.",
+            "exampleRu": "Жаль, что я не говорю свободно по-японски и у меня мало свободного времени."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Сожаление о прошлом",
+            "pattern": "I wish / If only + had / hadn't + V3",
+            "exampleEn": "I wish I had backed up my files. / I wish I hadn't said that.",
+            "exampleRu": "Жаль, что я не сделал бэкап файлов. / Жаль, что я это сказал."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Раздражение (чужие действия / погода)",
+            "pattern": "I wish + другой субъект + would + V1",
+            "exampleEn": "I wish the neighbours would turn down their music.",
+            "exampleRu": "Хоть бы соседи убавили свою музыку."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Эмоциональное усиление",
+            "pattern": "If only + Past Simple / Past Perfect!",
+            "exampleEn": "If only we had taken the shortcut!",
+            "exampleRu": "Если бы только мы поехали коротким путём!"
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "I wish I lived closer to the park.",
+            "leftRu": "Жаль, что я сейчас не живу ближе к парку (настоящее → Past Simple).",
+            "rightEn": "I wish I had bought that flat near the park.",
+            "rightRu": "Жаль, что я тогда не купил ту квартиру у парка (прошлое → Past Perfect).",
+            "diffRu": "Настоящее желание требует Past Simple (lived), а сожаление о прошлом решении — Past Perfect (had bought)."
+          },
+          {
+            "leftEn": "I wish I could play the piano.",
+            "leftRu": "Жаль, что я не умею играть на пианино (о себе → could!).",
+            "rightEn": "I wish he would stop playing so loudly.",
+            "rightRu": "Хоть бы он перестал играть так громко (о другом человеке → would).",
+            "diffRu": "После I wish для самого себя («I wish I...») НЕ ставят would — используют could или Past Simple."
+          },
+          {
+            "leftEn": "I hope it stops raining soon.",
+            "leftRu": "Надеюсь, дождь скоро прекратится (реальная надежда → Present Simple / will).",
+            "rightEn": "I wish it would stop raining!",
+            "rightRu": "Хоть бы уже этот дождь закончился! (раздражение, кажется бесконечным → would).",
+            "diffRu": "Для реальных надежд на будущее используй hope + Present/will, а wish — только для нереального или досадного."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Сожаление о прошлом",
+            "sentenceEn": "I wish I had backed up my photos before the phone broke.",
+            "translationRu": "Жаль, что я не сохранил резервную копию фото до поломки телефона.",
+            "highlight": "had backed up",
+            "whyRu": "Событие уже в прошлом (before the phone broke) → после I wish нужен Past Perfect."
+          },
+          {
+            "contextTag": "Желание о настоящем",
+            "sentenceEn": "I wish I were at the beach right now instead of in traffic.",
+            "translationRu": "Эх, был бы я сейчас на пляже, а не в пробке.",
+            "highlight": "I wish I were",
+            "whyRu": "Для нереального состояния в настоящем после I wish используют were (формально) или was."
+          },
+          {
+            "contextTag": "Чужая привычка",
+            "sentenceEn": "I wish he would stop complaining about every small delay.",
+            "translationRu": "Хоть бы он перестал жаловаться на каждую мелкую задержку.",
+            "highlight": "would stop complaining",
+            "whyRu": "Когда субъекты разные (I wish + he...) и речь о раздражающей привычке, ставится would + V1."
+          },
+          {
+            "contextTag": "Отрицание в прошлом",
+            "sentenceEn": "I really wish we hadn't missed that opportunity last spring.",
+            "translationRu": "Мне правда жаль, что мы упустили ту возможность прошлой весной.",
+            "highlight": "hadn't missed",
+            "whyRu": "Сожаление о том, что мы сделали/упустили в прошлом → hadn’t + V3."
+          },
+          {
+            "contextTag": "Своя способность",
+            "sentenceEn": "If only I could speak Spanish as effortlessly as she does!",
+            "translationRu": "Если бы только я умел говорить по-испански так же легко, как она!",
+            "highlight": "could speak",
+            "whyRu": "Для желания о собственной способности сейчас используется could + V1 (а не would)."
+          }
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "hw-lex-backup",
+      "lemma": "back up",
+      "pos": "phrase",
+      "translationRu": "делать резервную копию",
+      "ipa": "/bæk ʌp/",
+      "exampleEn": "I wish I had backed up my files before the crash.",
+      "exampleRu": "Жаль, что я не сделал резервную копию файлов до сбоя.",
+      "cefr": "B2",
+      "tags": [
+        "wishes",
+        "tech"
+      ]
+    },
+    {
+      "id": "hw-lex-oversleep",
+      "lemma": "oversleep",
+      "pos": "verb",
+      "translationRu": "проспать",
+      "ipa": "/ˌəʊ.vəˈsliːp/",
+      "forms": {
+        "past": "overslept",
+        "pastParticiple": "overslept",
+        "presentParticiple": "oversleeping",
+        "thirdPerson": "oversleeps"
+      },
+      "exampleEn": "If I hadn’t overslept, I would have caught the early bus.",
+      "exampleRu": "Если бы я не проспал, я бы успел на ранний автобус.",
+      "cefr": "B2",
+      "tags": [
+        "conditionals",
+        "daily"
+      ]
+    },
+    {
+      "id": "hw-lex-regret",
+      "lemma": "regret",
+      "pos": "verb",
+      "translationRu": "сожалеть",
+      "ipa": "/rɪˈɡret/",
+      "forms": {
+        "past": "regretted",
+        "pastParticiple": "regretted",
+        "presentParticiple": "regretting",
+        "thirdPerson": "regrets"
+      },
+      "exampleEn": "If only I had listened to her advice — I really regret ignoring it.",
+      "exampleRu": "Если бы только я прислушался к её совету — я очень жалею, что проигнорировал его.",
+      "cefr": "B2",
+      "tags": [
+        "wishes",
+        "feelings"
+      ]
+    },
+    {
+      "id": "hw-lex-fluent",
+      "lemma": "fluently",
+      "pos": "adv",
+      "translationRu": "свободно, бегло (на языке)",
+      "ipa": "/ˈfluː.ənt.li/",
+      "exampleEn": "I wish I spoke Spanish fluently.",
+      "exampleRu": "Жаль, что я не говорю свободно по-испански.",
+      "cefr": "B1",
+      "tags": [
+        "wishes",
+        "language"
+      ]
+    },
+    {
+      "id": "hw-lex-investment",
+      "lemma": "invest",
+      "pos": "verb",
+      "translationRu": "инвестировать, вкладывать",
+      "ipa": "/ɪnˈvest/",
+      "forms": {
+        "past": "invested",
+        "pastParticiple": "invested",
+        "presentParticiple": "investing",
+        "thirdPerson": "invests"
+      },
+      "exampleEn": "If we had invested earlier, we would be debt-free today.",
+      "exampleRu": "Если бы мы вложились раньше, сегодня у нас не было бы долгов.",
+      "cefr": "B2",
+      "tags": [
+        "mixed",
+        "finance"
+      ]
+    },
+    {
+      "id": "hw-lex-double-check",
+      "lemma": "double-check",
+      "pos": "verb",
+      "translationRu": "перепроверять",
+      "ipa": "/ˌdʌb.əlˈtʃek/",
+      "forms": {
+        "past": "double-checked",
+        "pastParticiple": "double-checked",
+        "presentParticiple": "double-checking",
+        "thirdPerson": "double-checks"
+      },
+      "exampleEn": "If he had double-checked the address, the parcel would have arrived.",
+      "exampleRu": "Если бы он перепроверил адрес, посылка бы дошла.",
+      "cefr": "B2",
+      "tags": [
+        "conditionals",
+        "work"
+      ]
+    },
+    {
+      "id": "hw-lex-exhausted",
+      "lemma": "worn out",
+      "pos": "phrase",
+      "translationRu": "вымотанный, без сил",
+      "ipa": "/wɔːn aʊt/",
+      "exampleEn": "If I had gone to bed earlier, I wouldn’t feel worn out now.",
+      "exampleRu": "Если бы я лёг спать раньше, я бы сейчас не чувствовал себя вымотанным.",
+      "cefr": "B2",
+      "tags": [
+        "mixed",
+        "health"
+      ]
+    },
+    {
+      "id": "hw-lex-interrupt-habit",
+      "lemma": "complain",
+      "pos": "verb",
+      "translationRu": "жаловаться",
+      "ipa": "/kəmˈpleɪn/",
+      "forms": {
+        "past": "complained",
+        "pastParticiple": "complained",
+        "presentParticiple": "complaining",
+        "thirdPerson": "complains"
+      },
+      "exampleEn": "I wish he would stop complaining about the weather.",
+      "exampleRu": "Хоть бы он перестал жаловаться на погоду.",
+      "cefr": "B1",
+      "tags": [
+        "wishes",
+        "habits"
+      ]
+    },
+    {
+      "id": "hw-lex-scholarship",
+      "lemma": "scholarship",
+      "pos": "noun",
+      "translationRu": "стипендия, грант на обучение",
+      "ipa": "/ˈskɒl.ə.ʃɪp/",
+      "exampleEn": "If she had applied in March, she would have won the scholarship.",
+      "exampleRu": "Если бы она подала заявку в марте, она бы выиграла стипендию.",
+      "cefr": "B2",
+      "tags": [
+        "conditionals",
+        "study"
+      ]
+    },
+    {
+      "id": "hw-lex-opportunity",
+      "lemma": "opportunity",
+      "pos": "noun",
+      "translationRu": "возможность, шанс",
+      "ipa": "/ˌɒp.əˈtjuː.nə.ti/",
+      "exampleEn": "I wish we hadn’t missed that opportunity.",
+      "exampleRu": "Жаль, что мы упустили ту возможность.",
+      "cefr": "B1",
+      "tags": [
+        "wishes",
+        "career"
+      ]
+    },
+    {
+      "id": "hw-lex-forecast",
+      "lemma": "forecast",
+      "pos": "noun",
+      "translationRu": "прогноз (погоды)",
+      "ipa": "/ˈfɔː.kɑːst/",
+      "exampleEn": "If we had checked the forecast, we wouldn’t be soaking wet now.",
+      "exampleRu": "Если бы мы проверили прогноз, мы бы сейчас не промокли до нитки.",
+      "cefr": "B1",
+      "tags": [
+        "mixed",
+        "weather"
+      ]
+    },
+    {
+      "id": "hw-lex-traffic-jam",
+      "lemma": "shortcut",
+      "pos": "noun",
+      "translationRu": "короткий путь, срезка",
+      "ipa": "/ˈʃɔːt.kʌt/",
+      "exampleEn": "If only we had taken the shortcut!",
+      "exampleRu": "Если бы только мы поехали коротким путём!",
+      "cefr": "B2",
+      "tags": [
+        "wishes",
+        "travel"
+      ]
+    },
+    {
+      "id": "hw-lex-relocate",
+      "lemma": "relocate",
+      "pos": "verb",
+      "translationRu": "переезжать (в другой город/страну)",
+      "ipa": "/ˌriː.ləʊˈkeɪt/",
+      "forms": {
+        "past": "relocated",
+        "pastParticiple": "relocated",
+        "presentParticiple": "relocating",
+        "thirdPerson": "relocates"
+      },
+      "exampleEn": "If they had relocated to Lisbon, they would live near the ocean now.",
+      "exampleRu": "Если бы они переехали в Лиссабон, они бы сейчас жили у океана.",
+      "cefr": "B2",
+      "tags": [
+        "mixed",
+        "life"
+      ]
+    },
+    {
+      "id": "hw-lex-rehearse-pitch",
+      "lemma": "pitch",
+      "pos": "noun",
+      "translationRu": "презентация идеи (питч)",
+      "ipa": "/pɪtʃ/",
+      "exampleEn": "I wish we had practised the pitch one more time.",
+      "exampleRu": "Жаль, что мы не прорепетировали питч ещё раз.",
+      "cefr": "B2",
+      "tags": [
+        "wishes",
+        "business"
+      ]
+    },
+    {
+      "id": "hw-lex-loudly",
+      "lemma": "turn down",
+      "pos": "phrase",
+      "translationRu": "убавить (громкость)",
+      "ipa": "/tɜːn daʊn/",
+      "exampleEn": "I wish the neighbours would turn down their music.",
+      "exampleRu": "Хоть бы соседи убавили музыку.",
+      "cefr": "B1",
+      "tags": [
+        "wishes",
+        "home"
+      ]
+    },
+    {
+      "id": "hw-lex-receipt",
+      "lemma": "receipt",
+      "pos": "noun",
+      "translationRu": "чек",
+      "ipa": "/rɪˈsiːt/",
+      "exampleEn": "If you had kept the receipt, the shop would have refunded you.",
+      "exampleRu": "Если бы ты сохранил чек, магазин вернул бы тебе деньги.",
+      "cefr": "B1",
+      "tags": [
+        "conditionals",
+        "shopping"
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "hw-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-oversleep"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери верную форму для условия в Third Conditional (нереальное прошлое).",
+      "hintRu": "Внутри if-части для прошлого всегда используется Past Perfect (hadn’t overslept).",
+      "explanationRu": "В Third Conditional условие строится строго через had/hadn’t + V3, а would have идёт только в главной части.",
+      "sentenceBefore": "If I ",
+      "sentenceAfter": ", I would have caught the 7 am train.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "hadn't overslept",
+          "isCorrect": true,
+          "explanationRu": "В if-части Third Conditional используется Past Perfect (hadn’t overslept)."
+        },
+        {
+          "id": "o2",
+          "text": "wouldn't have overslept",
+          "isCorrect": false,
+          "explanationRu": "Внутри условия после if нельзя ставить would have."
+        },
+        {
+          "id": "o3",
+          "text": "didn't oversleep",
+          "isCorrect": false,
+          "explanationRu": "Past Simple относится к Second Conditional и не сочетается с would have caught."
+        }
+      ]
+    },
+    {
+      "id": "hw-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-exhausted"
+      ],
+      "difficulty": 3,
+      "promptRu": "Выбери главную часть для Mixed Conditional (прошлое действие → результат ПРЯМО СЕЙЧАС).",
+      "hintRu": "Маркер right now показывает, что результат в настоящем → wouldn’t feel.",
+      "explanationRu": "Mixed Conditional связывает прошлое условие (had gone) с настоящим состоянием (wouldn’t feel ... right now).",
+      "sentenceBefore": "If I had gone to bed before midnight, I ",
+      "sentenceAfter": " so worn out right now.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "wouldn't feel",
+          "isCorrect": true,
+          "explanationRu": "Результат в настоящем (right now) требует Mixed Conditional: wouldn’t + V1."
+        },
+        {
+          "id": "o2",
+          "text": "wouldn't have felt",
+          "isCorrect": false,
+          "explanationRu": "Would have felt относится к прошлому и противоречит маркеру right now."
+        },
+        {
+          "id": "o3",
+          "text": "won't feel",
+          "isCorrect": false,
+          "explanationRu": "Won’t используется для реального будущего (First Conditional), а не гипотетического настоящего."
+        }
+      ]
+    },
+    {
+      "id": "hw-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-receipt"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму результата в Third Conditional (оба события в прошлом).",
+      "hintRu": "Условие в прошлом (had kept) + результат в прошлом → would have refunded.",
+      "explanationRu": "Когда и условие, и последствие остались в прошлом, главная часть строится через would have + V3.",
+      "sentenceBefore": "If you had kept the receipt, the store ",
+      "sentenceAfter": " your money yesterday.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "would have refunded",
+          "isCorrect": true,
+          "explanationRu": "Завершённый альтернативный результат в прошлом (yesterday) — would have + V3."
+        },
+        {
+          "id": "o2",
+          "text": "would refund",
+          "isCorrect": false,
+          "explanationRu": "Would refund описывает настоящее/будущее, а здесь чёткий маркер прошлого yesterday."
+        },
+        {
+          "id": "o3",
+          "text": "had refunded",
+          "isCorrect": false,
+          "explanationRu": "В главной части условного предложения нужен would have + V3, а не Past Perfect."
+        }
+      ]
+    },
+    {
+      "id": "hw-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-backup"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму после I wish для сожаления о ПРОШЛОМ поступке.",
+      "hintRu": "Ноутбук уже сломался раньше — сожаление о прошлом требует had + V3.",
+      "explanationRu": "Сожаления о прошлом после I wish / If only всегда выражаются через Past Perfect (had backed up).",
+      "sentenceBefore": "I wish I ",
+      "sentenceAfter": " my photos before my phone stopped working.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "had backed up",
+          "isCorrect": true,
+          "explanationRu": "Для сожаления о прошлом событии после I wish нужен Past Perfect (had backed up)."
+        },
+        {
+          "id": "o2",
+          "text": "backed up",
+          "isCorrect": false,
+          "explanationRu": "Past Simple после I wish выражает сожаление о настоящем, а не о прошлом."
+        },
+        {
+          "id": "o3",
+          "text": "would back up",
+          "isCorrect": false,
+          "explanationRu": "Would не используется с тем же подлежащим (I wish I would) и не описывает прошлое."
+        }
+      ]
+    },
+    {
+      "id": "hw-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-fluent"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму после I wish для желания о НАСТОЯЩЕМ.",
+      "hintRu": "Мечта о навыке прямо сейчас → сдвиг в Past Simple (spoke).",
+      "explanationRu": "После I wish для нереальной ситуации в настоящем используется Past Simple: I wish I spoke French fluently.",
+      "sentenceBefore": "I live in Lyon now — I wish I ",
+      "sentenceAfter": " French more fluently.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "spoke",
+          "isCorrect": true,
+          "explanationRu": "Желание о настоящем после I wish требует сдвига в Past Simple (spoke)."
+        },
+        {
+          "id": "o2",
+          "text": "speak",
+          "isCorrect": false,
+          "explanationRu": "Present Simple после I wish не используется."
+        },
+        {
+          "id": "o3",
+          "text": "will speak",
+          "isCorrect": false,
+          "explanationRu": "Will после I wish не употребляется."
+        }
+      ]
+    },
+    {
+      "id": "hw-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-loudly"
+      ],
+      "difficulty": 3,
+      "promptRu": "Выбери форму после I wish для раздражения от чужого поведения прямо сейчас.",
+      "hintRu": "Когда хотим, чтобы КТО-ТО ДРУГОЙ изменил поведение → would + V1.",
+      "explanationRu": "Для просьбы/раздражения по поводу действий другого человека используется I wish + subject + would + V1.",
+      "sentenceBefore": "It is midnight! I wish the neighbours ",
+      "sentenceAfter": " their music.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "would turn down",
+          "isCorrect": true,
+          "explanationRu": "Would + V1 после I wish выражает желание, чтобы другой человек изменил раздражающее поведение."
+        },
+        {
+          "id": "o2",
+          "text": "will turn down",
+          "isCorrect": false,
+          "explanationRu": "После I wish используется would, но никогда will."
+        },
+        {
+          "id": "o3",
+          "text": "turn down",
+          "isCorrect": false,
+          "explanationRu": "Present Simple после I wish грамматически невозможен."
+        }
+      ]
+    },
+    {
+      "id": "hw-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-double-check"
+      ],
+      "difficulty": 3,
+      "promptRu": "Построй Third Conditional на основе реального факта в прошлом.",
+      "hintRu": "If he had double-checked the date, he wouldn’t have missed the flight.",
+      "explanationRu": "Оба события в прошлом: If + Past Perfect (had double-checked), wouldn’t have + V3 (missed).",
+      "sourceSentence": "He did not double-check the date, so he missed the flight.",
+      "instructionRu": "Перестрой в Third Conditional: If he had double-checked the date,...",
+      "canonicalAnswer": "If he had double-checked the date, he wouldn't have missed the flight.",
+      "acceptedAnswers": [
+        "If he had double-checked the date, he wouldn't have missed the flight.",
+        "If he had double-checked the date, he would not have missed the flight."
+      ]
+    },
+    {
+      "id": "hw-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-forecast"
+      ],
+      "difficulty": 3,
+      "promptRu": "Построй Mixed Conditional (условие в прошлом → результат сейчас).",
+      "hintRu": "If we had checked the forecast, we wouldn’t be wet now.",
+      "explanationRu": "Прошлое условие (had checked) + результат прямо сейчас (wouldn’t be wet now).",
+      "sourceSentence": "We did not check the forecast, so we are wet now.",
+      "instructionRu": "Перестрой в Mixed Conditional: If we had checked the forecast,...",
+      "canonicalAnswer": "If we had checked the forecast, we wouldn't be wet now.",
+      "acceptedAnswers": [
+        "If we had checked the forecast, we wouldn't be wet now.",
+        "If we had checked the forecast, we would not be wet now."
+      ]
+    },
+    {
+      "id": "hw-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-scholarship"
+      ],
+      "difficulty": 3,
+      "promptRu": "Перестрой факт в Third Conditional (утвердительный результат).",
+      "hintRu": "If she had applied earlier, she would have got the scholarship.",
+      "explanationRu": "Third Conditional: If + had applied, would have won/got.",
+      "sourceSentence": "She did not apply earlier, so she did not win the scholarship.",
+      "instructionRu": "Перестрой в Third Conditional: If she had applied earlier,...",
+      "canonicalAnswer": "If she had applied earlier, she would have won the scholarship.",
+      "acceptedAnswers": [
+        "If she had applied earlier, she would have won the scholarship.",
+        "If she had applied earlier, she'd have won the scholarship."
+      ]
+    },
+    {
+      "id": "hw-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-opportunity"
+      ],
+      "difficulty": 2,
+      "promptRu": "Вырази сожаление о прошлом поступке через I wish I hadn’t...",
+      "hintRu": "Прошлое сожаление → I wish I hadn’t missed that opportunity.",
+      "explanationRu": "Для сожаления о том, что случилось в прошлом, используется I wish + Past Perfect (hadn’t missed).",
+      "sourceSentence": "I regret that I missed that opportunity.",
+      "instructionRu": "Перефразируй через I wish...",
+      "canonicalAnswer": "I wish I hadn't missed that opportunity.",
+      "acceptedAnswers": [
+        "I wish I hadn't missed that opportunity.",
+        "I wish I had not missed that opportunity."
+      ]
+    },
+    {
+      "id": "hw-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-fluent"
+      ],
+      "difficulty": 2,
+      "promptRu": "Вырази сожаление о настоящем через I wish (сдвиг времени в Past Simple).",
+      "hintRu": "I don’t have → I wish I had.",
+      "explanationRu": "Сожаление о текущей нехватке времени: I wish I had more free time.",
+      "sourceSentence": "It's a pity I don't have more free time.",
+      "instructionRu": "Перефразируй через I wish...",
+      "canonicalAnswer": "I wish I had more free time.",
+      "acceptedAnswers": [
+        "I wish I had more free time."
+      ]
+    },
+    {
+      "id": "hw-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-interrupt-habit"
+      ],
+      "difficulty": 3,
+      "promptRu": "Перефразируй раздражение чужой привычкой через I wish + he would stop...",
+      "hintRu": "I wish he would stop complaining.",
+      "explanationRu": "Для раздражения чужим поведением используется I wish + подлежащее + would + V1.",
+      "sourceSentence": "It annoys me that he always complains.",
+      "instructionRu": "Перефразируй через I wish he would stop...",
+      "canonicalAnswer": "I wish he would stop complaining.",
+      "acceptedAnswers": [
+        "I wish he would stop complaining."
+      ]
+    },
+    {
+      "id": "hw-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-relocate"
+      ],
+      "difficulty": 3,
+      "promptRu": "Собери Mixed Conditional: «Если бы мы переехали в Лиссабон, мы бы сейчас жили у моря».",
+      "hintRu": "If we had relocated..., we would live by the sea now.",
+      "explanationRu": "Прошлое решение (had relocated) даёт результат в настоящем (would live ... now).",
+      "correctSequence": [
+        "If",
+        "we",
+        "had",
+        "relocated",
+        "to",
+        "Lisbon,",
+        "we",
+        "would",
+        "live",
+        "by",
+        "the",
+        "sea",
+        "now."
+      ],
+      "distractors": [
+        "have",
+        "lived"
+      ]
+    },
+    {
+      "id": "hw-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-investment"
+      ],
+      "difficulty": 3,
+      "promptRu": "Собери Third Conditional: «Если бы я знал раньше, я бы тебе помог».",
+      "hintRu": "If I had known earlier, I would have helped you.",
+      "explanationRu": "Классическая формула Third Conditional: If + had + V3, would have + V3.",
+      "correctSequence": [
+        "If",
+        "I",
+        "had",
+        "known",
+        "earlier,",
+        "I",
+        "would",
+        "have",
+        "helped",
+        "you."
+      ],
+      "distractors": [
+        "knew",
+        "will"
+      ]
+    },
+    {
+      "id": "hw-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-oversleep"
+      ],
+      "difficulty": 3,
+      "promptRu": "Собери Mixed Conditional: «Если бы он не потратил все деньги, он бы сегодня мог купить билет».",
+      "hintRu": "If he hadn’t spent all his money, he could buy a ticket today.",
+      "explanationRu": "В главной части Mixed Conditional вместо would можно использовать could + V1 для возможности сейчас.",
+      "correctSequence": [
+        "If",
+        "he",
+        "hadn't",
+        "spent",
+        "all",
+        "his",
+        "money,",
+        "he",
+        "could",
+        "buy",
+        "a",
+        "ticket",
+        "today."
+      ],
+      "distractors": [
+        "have",
+        "bought"
+      ]
+    },
+    {
+      "id": "hw-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-traffic-jam"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери восклицание о прошлом: «Если бы только мы поехали коротким путём!»",
+      "hintRu": "If only we had taken the shortcut!",
+      "explanationRu": "If only + Past Perfect выражает сильное сожаление о прошлом решении.",
+      "correctSequence": [
+        "If",
+        "only",
+        "we",
+        "had",
+        "taken",
+        "the",
+        "shortcut!"
+      ],
+      "distractors": [
+        "took",
+        "would"
+      ]
+    },
+    {
+      "id": "hw-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-rehearse-pitch"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери сожаление: «Жаль, что мы не прорепетировали презентацию ещё раз».",
+      "hintRu": "I wish we had practised the pitch one more time.",
+      "explanationRu": "Сожаление о прошлом событии строится через I wish + had + V3.",
+      "correctSequence": [
+        "I",
+        "wish",
+        "we",
+        "had",
+        "practised",
+        "the",
+        "pitch",
+        "one",
+        "more",
+        "time."
+      ],
+      "distractors": [
+        "have",
+        "would"
+      ]
+    },
+    {
+      "id": "hw-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-fluent"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери желание о настоящем: «Жаль, что я сейчас не на пляже».",
+      "hintRu": "I wish I were at the beach right now.",
+      "explanationRu": "Для нереального состояния в настоящем после I wish используется were (или разговорное was).",
+      "correctSequence": [
+        "I",
+        "wish",
+        "I",
+        "were",
+        "at",
+        "the",
+        "beach",
+        "right",
+        "now."
+      ],
+      "distractors": [
+        "am",
+        "would"
+      ]
+    },
+    {
+      "id": "hw-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-double-check"
+      ],
+      "difficulty": 3,
+      "promptRu": "Найди запрещённую конструкцию с would have внутри if-части.",
+      "hintRu": "Внутри условия после if вместо would have нужен had.",
+      "explanationRu": "В Third Conditional в if-части всегда стоит Past Perfect (had seen), а не would have seen.",
+      "tokens": [
+        "If",
+        "I",
+        "would",
+        "have",
+        "seen",
+        "your",
+        "message,",
+        "I",
+        "would",
+        "have",
+        "called."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "had",
+        "have",
+        "was"
+      ],
+      "correctCorrection": "had",
+      "correctionExplanations": {
+        "had": "Внутри if-части Third Conditional используется Past Perfect: If I had seen.",
+        "have": "Present Perfect (have seen) не подходит для нереального прошлого условия.",
+        "was": "Was seen превращает фразу в пассивный залог."
+      }
+    },
+    {
+      "id": "hw-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-exhausted"
+      ],
+      "difficulty": 3,
+      "promptRu": "Найди ошибку в Mixed Conditional: результат происходит СЕЙЧАС (now).",
+      "hintRu": "Со словом now в главной части нужно wouldn’t be, а не wouldn’t have been.",
+      "explanationRu": "Если результат виден в настоящем (now), главная часть стоит в форме would + V1 (wouldn’t be).",
+      "tokens": [
+        "If",
+        "he",
+        "had",
+        "eaten",
+        "breakfast,",
+        "he",
+        "wouldn't",
+        "have",
+        "been",
+        "hungry",
+        "now."
+      ],
+      "errorIndex": 7,
+      "errorEndIndex": 8,
+      "correctionOptions": [
+        "be",
+        "being",
+        "was"
+      ],
+      "correctCorrection": "be",
+      "correctionExplanations": {
+        "be": "В Mixed Conditional для результата в настоящем (now) используется wouldn’t + V1 (be).",
+        "being": "После wouldn’t не ставится форма с -ing напрямую.",
+        "was": "После wouldn’t нельзя ставить прошедшую форму was."
+      }
+    },
+    {
+      "id": "hw-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-receipt"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в форме третьего глагола после would have.",
+      "hintRu": "После would have всегда нужна третья форма (V3) — forgotten, а не forgot.",
+      "explanationRu": "В Third Conditional после would have ставится V3: would have forgotten (forget – forgot – forgotten).",
+      "tokens": [
+        "Without",
+        "your",
+        "note,",
+        "I",
+        "would",
+        "have",
+        "forgot",
+        "the",
+        "appointment."
+      ],
+      "errorIndex": 6,
+      "correctionOptions": [
+        "forgotten",
+        "forget",
+        "forgetting"
+      ],
+      "correctCorrection": "forgotten",
+      "correctionExplanations": {
+        "forgotten": "После would have обязательна третья форма глагола (V3) — forgotten.",
+        "forget": "После would have нельзя ставить первую форму глагола.",
+        "forgetting": "После would have не ставится причастие на -ing."
+      }
+    },
+    {
+      "id": "hw-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-fluent"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку во времени глагола после I wish (желание о настоящем).",
+      "hintRu": "После I wish настоящее время сдвигается в Past Simple (had).",
+      "explanationRu": "После I wish нельзя ставить Present Simple (have) — для нереального настоящего нужен Past Simple (had).",
+      "tokens": [
+        "I",
+        "wish",
+        "I",
+        "have",
+        "a",
+        "quiet",
+        "balcony",
+        "in",
+        "this",
+        "flat."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "had",
+        "will have",
+        "am having"
+      ],
+      "correctCorrection": "had",
+      "correctionExplanations": {
+        "had": "Для сожаления о настоящем после I wish используется Past Simple (had).",
+        "will have": "Will после I wish не употребляется.",
+        "am having": "Настоящее длительное не передаёт нереальное желание после I wish."
+      }
+    },
+    {
+      "id": "hw-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-backup"
+      ],
+      "difficulty": 3,
+      "promptRu": "Найди ошибку: речь о сожалении из ПРОШЛОГО (before the update), нужен Past Perfect.",
+      "hintRu": "Замени saved на had saved.",
+      "explanationRu": "Сожаление о прошлом событии (before the update) требует Past Perfect после I wish: had saved.",
+      "tokens": [
+        "I",
+        "wish",
+        "I",
+        "saved",
+        "a",
+        "copy",
+        "before",
+        "the",
+        "update."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "had saved",
+        "save",
+        "would save"
+      ],
+      "correctCorrection": "had saved",
+      "correctionExplanations": {
+        "had saved": "Сожаление о прошлом после I wish строится через Past Perfect (had saved).",
+        "save": "Present Simple после I wish не используется.",
+        "would save": "I wish I would не используется для самого себя и не относится к прошлому."
+      }
+    },
+    {
+      "id": "hw-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-loudly"
+      ],
+      "difficulty": 3,
+      "promptRu": "Найди ошибку: после I wish поставили will вместо would.",
+      "hintRu": "Для желания, чтобы погода или люди изменились, используется would, а не will.",
+      "explanationRu": "После I wish никогда не ставится will — для раздражающей ситуации нужен would (would stop).",
+      "tokens": [
+        "I",
+        "wish",
+        "it",
+        "will",
+        "stop",
+        "raining",
+        "soon."
+      ],
+      "errorIndex": 3,
+      "correctionOptions": [
+        "would",
+        "had",
+        "was"
+      ],
+      "correctCorrection": "would",
+      "correctionExplanations": {
+        "would": "Для пожелания перемены в ситуации/погоде после I wish используется would + V1.",
+        "had": "Had stop грамматически неверно.",
+        "was": "Was stop не образует корректной формы глагола."
+      }
+    },
+    {
+      "id": "hw-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-oversleep"
+      ],
+      "difficulty": 3,
+      "promptRu": "Переведи в Third Conditional (оба события в прошлом).",
+      "hintRu": "If I had known, I would have called you.",
+      "explanationRu": "Third Conditional: If I had known, I would have called you.",
+      "sourceRu": "Если бы я знал, я бы тебе позвонил.",
+      "canonicalAnswer": "If I had known, I would have called you.",
+      "acceptedAnswers": [
+        "If I had known, I would have called you.",
+        "If I'd known, I'd have called you.",
+        "If I had known, I'd have called you."
+      ]
+    },
+    {
+      "id": "hw-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-exhausted"
+      ],
+      "difficulty": 3,
+      "promptRu": "Переведи в Mixed Conditional (действие в прошлом → результат сейчас).",
+      "hintRu": "If I had slept more, I wouldn’t be tired now.",
+      "explanationRu": "Прошлое условие (had slept) + результат в настоящем (wouldn’t be tired now).",
+      "sourceRu": "Если бы я поспал больше, я бы сейчас не устал (не был уставшим).",
+      "canonicalAnswer": "If I had slept more, I wouldn't be tired now.",
+      "acceptedAnswers": [
+        "If I had slept more, I wouldn't be tired now.",
+        "If I had slept more, I would not be tired now.",
+        "If I'd slept more, I wouldn't be tired now."
+      ]
+    },
+    {
+      "id": "hw-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_third_mixed_conditionals",
+      "lexemeIds": [
+        "hw-lex-double-check"
+      ],
+      "difficulty": 3,
+      "promptRu": "Переведи в Third Conditional (отрицательное условие в прошлом).",
+      "hintRu": "If we hadn’t missed the bus, we would have arrived on time.",
+      "explanationRu": "Third Conditional: If we hadn’t missed the bus, we would have arrived on time.",
+      "sourceRu": "Если бы мы не опоздали на автобус, мы бы приехали вовремя.",
+      "canonicalAnswer": "If we hadn't missed the bus, we would have arrived on time.",
+      "acceptedAnswers": [
+        "If we hadn't missed the bus, we would have arrived on time.",
+        "If we had not missed the bus, we would have arrived on time.",
+        "If we hadn't missed the bus, we'd have arrived on time."
+      ]
+    },
+    {
+      "id": "hw-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-backup"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи сожаление о прошлом через I wish + Past Perfect.",
+      "hintRu": "I wish I had bought that ticket.",
+      "explanationRu": "Сожаление о прошлом строится через I wish + had + V3.",
+      "sourceRu": "Жаль, что я не купил тот билет.",
+      "canonicalAnswer": "I wish I had bought that ticket.",
+      "acceptedAnswers": [
+        "I wish I had bought that ticket.",
+        "I wish I'd bought that ticket.",
+        "If only I had bought that ticket."
+      ]
+    },
+    {
+      "id": "hw-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-fluent"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи желание о настоящем через I wish + could.",
+      "hintRu": "I wish I could speak Spanish.",
+      "explanationRu": "Для желания о собственной способности сейчас используется I wish I could + V1.",
+      "sourceRu": "Жаль, что я не умею говорить по-испански.",
+      "canonicalAnswer": "I wish I could speak Spanish.",
+      "acceptedAnswers": [
+        "I wish I could speak Spanish.",
+        "I wish I spoke Spanish."
+      ]
+    },
+    {
+      "id": "hw-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_wishes_regrets",
+      "lexemeIds": [
+        "hw-lex-regret"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи сожаление о сказанном в прошлом через I wish I hadn’t...",
+      "hintRu": "I wish I hadn’t said that.",
+      "explanationRu": "Сожаление о прошлом поступке: I wish I hadn’t said that.",
+      "sourceRu": "Жаль, что я это сказал.",
+      "canonicalAnswer": "I wish I hadn't said that.",
+      "acceptedAnswers": [
+        "I wish I hadn't said that.",
+        "I wish I had not said that."
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-hw-missed-flight",
+      "title": "Разбор полётов после пропущенного поезда",
+      "contextRu": "Друзья сидят на вокзале и обсуждают, что пошло не так утром (Third & Mixed Conditionals + I wish).",
+      "grammarNodeIds": [
+        "gram_b2_third_mixed_conditionals",
+        "gram_b2_wishes_regrets"
+      ],
+      "lexemeIds": [
+        "hw-lex-oversleep",
+        "hw-lex-traffic-jam",
+        "hw-lex-exhausted"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Artyom",
+          "textEn": "I cannot believe we missed the express! If only we ___ ten minutes earlier.",
+          "textRu": "Не могу поверить, что мы опоздали на экспресс! Если бы только мы вышли на десять минут раньше.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Сожаление о прошлом после If only требует Past Perfect.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "had left",
+                "isCorrect": true,
+                "feedbackRu": "После If only для сожаления о прошлом нужен Past Perfect (had left)."
+              },
+              {
+                "id": "o2",
+                "text": "left",
+                "isCorrect": false,
+                "feedbackRu": "Past Simple после If only относится к настоящему, а поезд уже ушёл."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Polina",
+          "textEn": "Yeah... if we ___ the shortcut, we would be drinking coffee in Bruges right now.",
+          "textRu": "Да уж... если бы мы поехали коротким путём, мы бы прямо сейчас пили кофе в Брюгге.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "had taken",
+            "acceptedAnswers": [
+              "had taken",
+              "'d taken"
+            ],
+            "hintRu": "Past Perfect от take в if-части Mixed Conditional.",
+            "explanationRu": "В if-части Mixed Conditional (прошлое условие → результат сейчас) стоит Past Perfect: had taken."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Artyom",
+          "textEn": "True! And if I hadn’t overslept, I ___ have forgotten my umbrella either.",
+          "textRu": "Точно! И если бы я не проспал, я бы ещё и зонт не забыл.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Главная часть Third Conditional в отрицании.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "wouldn't",
+                "isCorrect": true,
+                "feedbackRu": "Third Conditional: wouldn’t have + V3 (forgotten)."
+              },
+              {
+                "id": "o2",
+                "text": "hadn't",
+                "isCorrect": false,
+                "feedbackRu": "В главной части условия стоит would/wouldn’t, а не had."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Polina",
+          "textEn": "Well, the next train leaves in forty minutes — at least we have time for croissants here!",
+          "textRu": "Ну, следующий поезд через сорок минут — зато у нас есть время на круассаны здесь!"
+        }
+      ]
+    },
+    {
+      "id": "dlg-hw-pitch-retro",
+      "title": "После презентации стартапа",
+      "contextRu": "Двое сооснователей обсуждают питч и делают выводы на будущее.",
+      "grammarNodeIds": [
+        "gram_b2_wishes_regrets",
+        "gram_b2_third_mixed_conditionals"
+      ],
+      "lexemeIds": [
+        "hw-lex-rehearse-pitch",
+        "hw-lex-backup",
+        "hw-lex-opportunity"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Elena",
+          "textEn": "The Q&A went well, though I wish we ___ the demo one more time before going on stage.",
+          "textRu": "Вопросы прошли хорошо, хотя жаль, что мы не прорепетировали демо ещё раз перед выходом на сцену.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Сожаление о прошлом событии перед выходом на сцену.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "had practised",
+                "isCorrect": true,
+                "feedbackRu": "После I wish для сожаления о прошлом используется Past Perfect (had practised)."
+              },
+              {
+                "id": "o2",
+                "text": "practised",
+                "isCorrect": false,
+                "feedbackRu": "Past Simple после I wish относится к настоящему, а презентация уже прошла."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Mark",
+          "textEn": "Same! If we had backed up the slides on a USB drive, the Wi-Fi drop wouldn’t ___ caused that pause.",
+          "textRu": "Согласен! Если бы мы сохранили слайды на флешке, обрыв Wi-Fi не вызвал бы ту паузу.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "have",
+            "acceptedAnswers": [
+              "have"
+            ],
+            "hintRu": "Третий тип условия: wouldn’t ___ + V3 (caused).",
+            "explanationRu": "В Third Conditional главная часть всегда строится как would/wouldn’t + have + V3."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Elena",
+          "textEn": "Honestly, I just wish I ___ calmer under pressure right now — my hands are still shaking!",
+          "textRu": "Честно говоря, я просто хотела бы сейчас быть спокойнее под давлением — у меня до сих пор дрожат руки!",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Желание о собственном состоянии прямо сейчас (right now).",
+            "options": [
+              {
+                "id": "o1",
+                "text": "were",
+                "isCorrect": true,
+                "feedbackRu": "Для нереального состояния в настоящем после I wish используется were."
+              },
+              {
+                "id": "o2",
+                "text": "am",
+                "isCorrect": false,
+                "feedbackRu": "Present Simple (am) после I wish не употребляется."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Mark",
+          "textEn": "You handled it brilliantly — two investors already asked for a follow-up meeting!",
+          "textRu": "Ты справилась блестяще — двое инвесторов уже попросили о следующей встрече!"
+        }
+      ]
+    }
+  ]
+}

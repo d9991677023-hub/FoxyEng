@@ -54,7 +54,7 @@
 - Каждый `GrammarNode` обязан содержать `formula`, `markers` и `ruTrap`.
 - **Глобальная уникальность ID:** `id` у `grammarNodes`, `lexemes`, `drills` и `dialogues` обязаны быть уникальными между **всеми** паками (при добавлении JSON-пака регистрируй его в `src/content/registry.ts`).
 - У вариантов `contrast_cloze` не начинать `explanationRu` с `"Верно!"`.
-- **Актуальные 6 паков (A2 → B2):** `core-tenses-a2` (A2), `future-forms-a2-b1` (A2-B1), `irregular-verbs-core` (A2-B1), `b1-conditionals-passive` (B1), `b1-modals-articles` (B1), `b2-perfect-reported` (B2).
+- **Актуальные 10 паков (A2 → B2):** `core-tenses-a2` (A2), `future-forms-a2-b1` (A2-B1), `irregular-verbs-core` (A2-B1, 80 глаголов), `past-narrative-a2-b1` (A2-B1), `b1-conditionals-passive` (B1), `b1-modals-articles` (B1), `b1-gerund-infinitive-prepositions` (B1), `b1-b2-relative-linking` (B1-B2), `b2-perfect-reported` (B2), `b2-hypotheticals-wishes` (B2).
 
 ## 6. Правила тестирования, PWA и Definition of Done
 - **Любые изменения в `src/core/**` обязаны быть покрыты юнит-тестами в `tests/` (Vitest).**

@@ -39,9 +39,19 @@ export const PACK_REGISTRY: readonly PackRegistryEntry[] = [
     title: 'Неправильные глаголы',
     level: 'A2-B1',
     description:
-      '40 частотных неправильных глаголов по фонетическим паттернам A-A-A, A-B-B, A-B-C и i-a-u.',
-    topicsPreview: ['40 частотных глаголов', 'Паттерны A-A-A / A-B-B / A-B-C / i-a-u'],
+      '80 частотных неправильных глаголов по фонетическим паттернам A-A-A, A-B-B, A-B-C, i-a-u и A-B-A.',
+    topicsPreview: ['80 частотных глаголов', 'Паттерны A-A-A / A-B-B / A-B-C / i-a-u'],
     load: () => import('./packs/irregular-verbs-core.json'),
+  },
+  {
+    packId: 'past-narrative-a2-b1',
+    title: 'Рассказ о прошлом',
+    level: 'A2-B1',
+    description:
+      'Фоновые действия и внезапные события (Past Continuous vs Past Simple), прошлые привычки и состояния (used to / didn’t use to).',
+    topicsPreview: ['Past Continuous vs Past Simple', 'used to / didn’t use to'],
+    prerequisites: ['core-tenses-a2'],
+    load: () => import('./packs/past-narrative-a2-b1.json'),
   },
   {
     packId: 'b1-conditionals-passive',
@@ -64,6 +74,26 @@ export const PACK_REGISTRY: readonly PackRegistryEntry[] = [
     load: () => import('./packs/b1-modals-articles.json'),
   },
   {
+    packId: 'b1-gerund-infinitive-prepositions',
+    title: 'Герундий, инфинитив и предлоги',
+    level: 'B1',
+    description:
+      'Выбор V-ing vs to V1 (suggest, avoid, manage, stop/remember), предлоги времени (at/on/in, during vs while) и зависимые предлоги.',
+    topicsPreview: ['Gerund vs Infinitive', 'during/while & depend on / good at'],
+    prerequisites: ['core-tenses-a2'],
+    load: () => import('./packs/b1-gerund-infinitive-prepositions.json'),
+  },
+  {
+    packId: 'b1-b2-relative-linking',
+    title: 'Сложные предложения и связки',
+    level: 'B1-B2',
+    description:
+      'Придаточные определительные (who/which/that/whose/where, Defining vs Non-defining) и связки контраста/цели (although vs despite, so that).',
+    topicsPreview: ['Relative Clauses (Defining/Non-defining)', 'although vs despite & in order to'],
+    prerequisites: ['b1-modals-articles', 'b1-gerund-infinitive-prepositions'],
+    load: () => import('./packs/b1-b2-relative-linking.json'),
+  },
+  {
     packId: 'b2-perfect-reported',
     title: 'Perfect Continuous и косвенная речь',
     level: 'B2',
@@ -72,6 +102,16 @@ export const PACK_REGISTRY: readonly PackRegistryEntry[] = [
     topicsPreview: ['Perfect Simple vs Continuous & Past Perfect', 'Reported speech & indirect questions'],
     prerequisites: ['core-tenses-a2', 'b1-modals-articles'],
     load: () => import('./packs/b2-perfect-reported.json'),
+  },
+  {
+    packId: 'b2-hypotheticals-wishes',
+    title: 'Нереальное прошлое и сожаления',
+    level: 'B2',
+    description:
+      'Альтернативное прошлое и его влияние на настоящее (Third & Mixed Conditionals), сожаления и пожелания через I wish / If only.',
+    topicsPreview: ['Third & Mixed Conditionals', 'I wish / If only (настоящее и прошлое)'],
+    prerequisites: ['b1-conditionals-passive', 'b2-perfect-reported'],
+    load: () => import('./packs/b2-hypotheticals-wishes.json'),
   },
 ];
 

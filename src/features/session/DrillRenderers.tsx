@@ -459,10 +459,41 @@ function ErrorSpottingRenderer({
   hotkeyCommand?: HotkeyCommand | null;
   onSubmit: (answer: DrillAnswer) => void;
 }) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [selectedRange, setSelectedRange] = useState<{ start: number; end: number } | null>(null);
   const [selectedCorrection, setSelectedCorrection] = useState<string | null>(null);
   const lastHandledSeqRef = useRef<number>(0);
   const isWrong = Boolean(result && !result.isCorrect);
+
+  const expectedStart = drill.errorIndex;
+  const expectedEnd = drill.errorEndIndex ?? drill.errorIndex;
+  const selectedSpanText = selectedRange
+    ? drill.tokens.slice(selectedRange.start, selectedRange.end + 1).join(' ')
+    : '';
+
+  const handleTokenClick = (idx: number) => {
+    if (disabled) return;
+    setSelectedRange((prev) => {
+      if (!prev) {
+        return { start: idx, end: idx };
+      }
+      if (prev.start === idx && prev.end === idx) {
+        return null;
+      }
+      if (idx === prev.start - 1) {
+        return { start: idx, end: prev.end };
+      }
+      if (idx === prev.end + 1) {
+        return { start: prev.start, end: idx };
+      }
+      if (idx === prev.start && prev.end > prev.start) {
+        return { start: prev.start + 1, end: prev.end };
+      }
+      if (idx === prev.end && prev.end > prev.start) {
+        return { start: prev.start, end: prev.end - 1 };
+      }
+      return { start: idx, end: idx };
+    });
+  };
 
   useEffect(() => {
     if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
@@ -471,20 +502,21 @@ function ErrorSpottingRenderer({
     if (
       hotkeyCommand.kind === 'select_option' &&
       hotkeyCommand.optionNumber &&
-      selectedIndex !== null
+      selectedRange !== null
     ) {
       const option = drill.correctionOptions[hotkeyCommand.optionNumber - 1];
       if (option) {
         setSelectedCorrection(option);
       }
-    } else if (hotkeyCommand.kind === 'submit' && selectedIndex !== null && selectedCorrection) {
+    } else if (hotkeyCommand.kind === 'submit' && selectedRange !== null && selectedCorrection) {
       onSubmit({
         type: 'error_spotting',
-        tokenIndex: selectedIndex,
+        tokenIndex: selectedRange.start,
+        tokenEndIndex: selectedRange.end,
         correction: selectedCorrection,
       });
     }
-  }, [hotkeyCommand, disabled, selectedIndex, selectedCorrection, drill.correctionOptions, onSubmit]);
+  }, [hotkeyCommand, disabled, selectedRange, selectedCorrection, drill.correctionOptions, onSubmit]);
 
   return (
     <div className="space-y-5">
@@ -494,13 +526,19 @@ function ErrorSpottingRenderer({
           isWrong && 'animate-shake border-[var(--destructive-border)]'
         )}
       >
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Шаг 1 · нажми на фрагмент с ошибкой
-        </p>
+        <div className="mb-3 space-y-0.5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Шаг 1 · выбери слово или конструкцию с ошибкой
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            Нажми на соседнее слово, чтобы выделить сразу 2–3 слова подряд.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2">
           {drill.tokens.map((token, idx) => {
-            const isSelected = selectedIndex === idx;
-            const isActualError = idx === drill.errorIndex;
+            const isSelected =
+              selectedRange !== null && idx >= selectedRange.start && idx <= selectedRange.end;
+            const isActualError = idx >= expectedStart && idx <= expectedEnd;
             let stateClasses = 'border-[var(--border-strong)] bg-background text-foreground hover:border-primary';
             if (result) {
               if (isActualError) {
@@ -519,7 +557,8 @@ function ErrorSpottingRenderer({
                 key={`${token}-${idx}`}
                 type="button"
                 disabled={disabled}
-                onClick={() => setSelectedIndex(idx)}
+                aria-pressed={isSelected}
+                onClick={() => handleTokenClick(idx)}
                 className={cn(
                   'pressable min-h-11 min-w-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   stateClasses
@@ -532,10 +571,10 @@ function ErrorSpottingRenderer({
         </div>
       </Card>
 
-      {selectedIndex !== null && (
+      {selectedRange !== null && (
         <div className="animate-panel-in space-y-2.5">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Шаг 2 · замена для «{drill.tokens[selectedIndex]}»
+            Шаг 2 · замена для «{selectedSpanText}»
           </p>
           <div className="grid grid-cols-3 gap-2">
             {drill.correctionOptions.map((option, idx) => {
@@ -563,13 +602,14 @@ function ErrorSpottingRenderer({
           <Button
             type="button"
             size="xl"
-            disabled={selectedIndex === null || !selectedCorrection || disabled}
+            disabled={selectedRange === null || !selectedCorrection || disabled}
             onClick={() =>
-              selectedIndex !== null &&
+              selectedRange !== null &&
               selectedCorrection &&
               onSubmit({
                 type: 'error_spotting',
-                tokenIndex: selectedIndex,
+                tokenIndex: selectedRange.start,
+                tokenEndIndex: selectedRange.end,
                 correction: selectedCorrection,
               })
             }

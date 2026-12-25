@@ -47,7 +47,12 @@ import {
   type BackupReminderStatus,
   type ImportSummary,
 } from '../core/db/backup';
-import { checkDrillAnswer, type CheckResult, type DrillAnswer } from '../core/evaluator/checker';
+import {
+  checkDrillAnswer,
+  resolveErrorSpottingSentence,
+  type CheckResult,
+  type DrillAnswer,
+} from '../core/evaluator/checker';
 import {
   createNewStoredCard,
   deriveDefaultRating,
@@ -227,9 +232,7 @@ function getSpeakableReferenceText(drill: Extract<SessionItem, { drill: unknown 
     case 'tile_builder':
       return drill.correctSequence.join(' ');
     case 'error_spotting': {
-      return drill.tokens
-        .map((t, idx) => (idx === drill.errorIndex ? drill.correctCorrection : t))
-        .join(' ');
+      return resolveErrorSpottingSentence(drill);
     }
   }
 }

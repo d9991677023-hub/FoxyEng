@@ -1,0 +1,1586 @@
+{
+  "id": "past-narrative-a2-b1",
+  "version": "1.0.0",
+  "title": "Рассказ о прошлом: Past Continuous и used to",
+  "descriptionRu": "Фоновые процессы и внезапные события в прошлом (Past Continuous vs Past Simple), а также прошлые привычки и состояния через used to / didn’t use to.",
+  "level": "A2-B1",
+  "grammarNodes": [
+    {
+      "id": "gram_past_continuous_vs_simple",
+      "title": "Past Simple vs Past Continuous (фон и событие)",
+      "cefr": "A2",
+      "summaryRu": "Past Continuous описывает длительный фон в прошлом (что было в процессе), а Past Simple — короткое завершённое действие, которое этот фон прервало.",
+      "formula": "Фон: was/were + V-ing | Прерывающее действие: V2 (Past Simple)",
+      "markers": [
+        "while",
+        "when",
+        "at 8 pm yesterday",
+        "all evening",
+        "suddenly"
+      ],
+      "ruTrap": "В русском мы часто переводим фон простым прошедшим («Я шёл домой, когда пошёл дождь»). В английском для фона нужен Past Continuous: I was walking home when it started to rain.",
+      "contrast": {
+        "left": {
+          "label": "Past Continuous (фон / процесс)",
+          "formula": "was / were + V-ing",
+          "usageRu": "Длительное действие в конкретный момент прошлого или фон, на котором произошло событие.",
+          "exampleEn": "I was cooking dinner when the lights went out.",
+          "exampleRu": "Я готовил ужин (фон), когда погас свет."
+        },
+        "right": {
+          "label": "Past Simple (событие / цепочка)",
+          "formula": "V2 / did + V1",
+          "usageRu": "Короткое прерывающее событие или последовательность завершённых действий одно за другим.",
+          "exampleEn": "I opened the window, looked outside, and called a taxi.",
+          "exampleRu": "Я открыл окно, посмотрел наружу и вызвал такси."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "while",
+          "at 7 pm yesterday",
+          "all morning",
+          "as"
+        ],
+        "right": [
+          "when (внезапно)",
+          "suddenly",
+          "then",
+          "yesterday"
+        ]
+      },
+      "ruleStepsRu": [
+        "Определи роль действия в истории: это длительный фон (was/were + V-ing) или короткий «щелчок» события (V2)?",
+        "После while почти всегда идёт длительный процесс (Past Continuous); после when чаще стоит короткое прерывающее событие (Past Simple).",
+        "Если действия шли строго одно за другим («встал, оделся, вышел»), ставь все глаголы в Past Simple."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I cooked dinner when the phone was ringing.",
+          "right": "I was cooking dinner when the phone rang.",
+          "noteRu": "Готовка — длительный фон (was cooking), а звонок — короткое событие (rang)."
+        },
+        {
+          "wrong": "While I walked home, I met Anna.",
+          "right": "While I was walking home, I met Anna.",
+          "noteRu": "После while для фонового процесса нужен Past Continuous."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Представь сцену в кино. Past Continuous — это длинная декорация и музыка на фоне («шёл дождь, мы ужинали, я ехал в поезде»). Past Simple — это внезапное событие на переднем плане, которое прерывает сцену («вдруг погас свет, зазвонил телефон, поезд остановился»).",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Фон + Прерывание",
+            "pattern": "was/were + V-ing + when + V2",
+            "exampleEn": "I was making tea when the doorbell rang.",
+            "exampleRu": "Я заваривал чай, когда позвонили в дверь."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Отрицание фона",
+            "pattern": "wasn't / weren't + V-ing",
+            "exampleEn": "We weren't recording the call when he joined.",
+            "exampleRu": "Мы не записывали звонок, когда он подключился."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вопрос о моменте в прошлом",
+            "pattern": "Was/Were + S + V-ing?",
+            "exampleEn": "What were you doing at 8 pm yesterday?",
+            "exampleRu": "Чем ты занимался вчера в 8 вечера?"
+          },
+          {
+            "kind": "short",
+            "labelRu": "Два фона одновременно",
+            "pattern": "While + S + was/were V-ing, S + was/were V-ing",
+            "exampleEn": "While I was cooking, my brother was setting the table.",
+            "exampleRu": "Пока я готовил, мой брат накрывал на стол."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "When the phone rang, I made coffee.",
+            "leftRu": "Когда зазвонил телефон, я пошёл делать кофе (сначала звонок, потом кофе).",
+            "rightEn": "When the phone rang, I was making coffee.",
+            "rightRu": "Когда зазвонил телефон, я уже делал кофе (звонок застал меня в процессе).",
+            "diffRu": "Два Past Simple означают действия одно за другим. Past Continuous + Past Simple означает, что одно действие происходило ВНУТРИ другого."
+          },
+          {
+            "leftEn": "Yesterday I read a book.",
+            "leftRu": "Вчера я прочитал/почитал книгу (общий факт дня).",
+            "rightEn": "At 9 pm yesterday I was reading a book.",
+            "rightRu": "Вчера ровно в 9 вечера я читал книгу (процесс в конкретную минуту).",
+            "diffRu": "Точный час вчера (at 9 pm yesterday) фокусируется на процессе в разгаре — нужен Past Continuous."
+          },
+          {
+            "leftEn": "She slipped and dropped the tray.",
+            "leftRu": "Она поскользнулась и уронила поднос (быстрая цепочка событий).",
+            "rightEn": "She slipped while she was carrying the tray.",
+            "rightRu": "Она поскользнулась, пока несла поднос (событие на фоне процесса).",
+            "diffRu": "Короткие последовательные действия идут в Past Simple; длительный фон после while — в Past Continuous."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Техника",
+            "sentenceEn": "My browser crashed while I was saving the final presentation.",
+            "translationRu": "Мой браузер вылетел, пока я сохранял финальную презентацию.",
+            "highlight": "was saving",
+            "whyRu": "Сохранение файла — длительный фон после while (was saving), а вылет браузера — мгновенное событие (crashed)."
+          },
+          {
+            "contextTag": "Точное время",
+            "sentenceEn": "At 7 am yesterday, she was jogging along the river.",
+            "translationRu": "Вчера в 7 утра она бегала вдоль реки.",
+            "highlight": "was jogging",
+            "whyRu": "Указан точный момент внутри процесса (at 7 am yesterday), поэтому нужен Past Continuous."
+          },
+          {
+            "contextTag": "Быт",
+            "sentenceEn": "We were having dinner when the lights suddenly went out.",
+            "translationRu": "Мы ужинали, когда внезапно погас свет.",
+            "highlight": "went out",
+            "whyRu": "Отключение света происходит мгновенно — прерывающее действие после when стоит в Past Simple."
+          },
+          {
+            "contextTag": "Цепочка событий",
+            "sentenceEn": "He stood up, grabbed his umbrella, and ran to the bus stop.",
+            "translationRu": "Он встал, схватил зонт и побежал к остановке.",
+            "highlight": "grabbed",
+            "whyRu": "Когда действия идут последовательно одно за другим, все глаголы ставятся в Past Simple."
+          },
+          {
+            "contextTag": "Вопрос",
+            "sentenceEn": "Were you sleeping when I texted you last night?",
+            "translationRu": "Ты спал, когда я написал тебе вчера вечером?",
+            "highlight": "Were you sleeping",
+            "whyRu": "С местоимением you в вопросе Past Continuous используется Were + you + V-ing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram_used_to_past_habits",
+      "title": "used to / didn’t use to (привычки прошлого)",
+      "cefr": "B1",
+      "summaryRu": "Конструкция used to + V1 описывает регулярные привычки и длительные состояния в прошлом, которые больше не актуальны сейчас.",
+      "formula": "Утв.: used to + V1 | Отр.: didn’t use to + V1 | Вопр.: Did ... use to + V1?",
+      "markers": [
+        "used to",
+        "didn't use to",
+        "when I was a child",
+        "years ago",
+        "not anymore"
+      ],
+      "ruTrap": "Две главные ошибки: 1) писать didn’t used to вместо didn’t use to (после did буква -d исчезает!); 2) использовать used to для настоящего времени («я обычно...» — это Present Simple + usually, а не use to).",
+      "contrast": {
+        "left": {
+          "label": "used to + V1 (было раньше, сейчас нет)",
+          "formula": "used to + V1 / didn’t use to + V1",
+          "usageRu": "Прошлые привычки и прошлые состояния (жить, любить, иметь), которые изменились.",
+          "exampleEn": "We used to live near the sea, but now we live in the city.",
+          "exampleRu": "Раньше мы жили у моря, но сейчас живём в городе."
+        },
+        "right": {
+          "label": "Past Simple / usually (разовый факт или сейчас)",
+          "formula": "V2 (1 раз в прошлом) / usually + V1 (сейчас)",
+          "usageRu": "Для разового события в прошлом нужен Past Simple; для нынешней привычки — Present Simple + usually.",
+          "exampleEn": "Last year I visited Madrid once. Now I usually travel by train.",
+          "exampleRu": "В прошлом году я один раз съездил в Мадрид. Сейчас я обычно езжу поездом."
+        }
+      },
+      "signalWords": {
+        "left": [
+          "used to",
+          "in the past",
+          "when I was a kid",
+          "not anymore"
+        ],
+        "right": [
+          "last Tuesday (1 раз)",
+          "twice in 2022",
+          "usually (сейчас)",
+          "nowadays"
+        ]
+      },
+      "ruleStepsRu": [
+        "Если действие было привычкой или состоянием в прошлом, но больше не происходит — используй used to + V1.",
+        "В вопросах и отрицаниях после did / didn’t пиши use to без -d: Did you use to play chess?",
+        "Для одиночного факта («вчера сходил») или привычки в настоящем («обычно бегаю») used to не подходит."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I didn't used to drink coffee.",
+          "right": "I didn't use to drink coffee.",
+          "noteRu": "После didn’t всегда идёт базовая форма use to без окончания -d."
+        },
+        {
+          "wrong": "I use to go to the gym every Monday now.",
+          "right": "I usually go to the gym every Monday.",
+          "noteRu": "Для привычек в настоящем используется usually + Present Simple, а не use to."
+        }
+      ],
+      "deepTheory": {
+        "intuitionRu": "Конструкция used to — это кнопка «Раньше было так, а сейчас уже нет». Она идеально подходит для прошлых привычек (раньше бегал по утрам) и прошлых состояний (раньше жил в маленьком городе, раньше боялся летать). Если ты делаешь это и сейчас — used to не подходит!",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Утверждение (было раньше)",
+            "pattern": "S + used to + V1",
+            "exampleEn": "We used to live near the sea when I was a child.",
+            "exampleRu": "Когда я был ребёнком, мы жили у моря."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Отрицание (раньше не делал)",
+            "pattern": "S + didn't use to + V1 (БЕЗ -d!)",
+            "exampleEn": "I didn't use to drink coffee, but now I love espresso.",
+            "exampleRu": "Раньше я не пил кофе, но сейчас обожаю эспрессо."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вопрос о прошлом",
+            "pattern": "Did + S + use to + V1? (БЕЗ -d!)",
+            "exampleEn": "Did you use to collect postcards at school?",
+            "exampleRu": "Ты собирал открытки в школе?"
+          },
+          {
+            "kind": "short",
+            "labelRu": "А как сказать про СЕЙЧАС?",
+            "pattern": "usually + Present Simple (НЕ use to!)",
+            "exampleEn": "Nowadays I usually work from home.",
+            "exampleRu": "Сейчас я обычно работаю из дома."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "He used to smoke a pack a day.",
+            "leftRu": "Раньше он выкуривал пачку в день (и бросил!).",
+            "rightEn": "He usually drinks green tea in the morning.",
+            "rightRu": "Обычно он пьёт зелёный чай по утрам (делает это сейчас).",
+            "diffRu": "Used to работает ТОЛЬКО для прошлого. Для настоящих привычек всегда используется Present Simple + usually."
+          },
+          {
+            "leftEn": "We used to ski in Austria every winter.",
+            "leftRu": "Раньше мы каждую зиму катались на лыжах в Австрии (привычка).",
+            "rightEn": "We skied in Austria once last winter.",
+            "rightRu": "Прошлой зимой мы один раз съездили покататься в Австрию (разовый факт).",
+            "diffRu": "С точным числом раз (once, twice, in 2021) used to не используется — ставь обычный Past Simple."
+          },
+          {
+            "leftEn": "There used to be a bakery here.",
+            "leftRu": "Раньше здесь была пекарня (прошлое состояние).",
+            "rightEn": "There is a pharmacy here now.",
+            "rightRu": "Сейчас здесь аптека.",
+            "diffRu": "Used to прекрасно работает со стативными глаголами (be, live, have, like) для контраста «раньше vs сейчас»."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Город",
+            "sentenceEn": "This neighbourhood used to be very quiet ten years ago.",
+            "translationRu": "Десять лет назад этот район был очень тихим.",
+            "highlight": "used to be",
+            "whyRu": "Прошлое состояние, которое заметно изменилось к настоящему моменту."
+          },
+          {
+            "contextTag": "Отрицание",
+            "sentenceEn": "She didn't use to enjoy public speaking, but now she leads workshops.",
+            "translationRu": "Раньше ей не нравились публичные выступления, а теперь она ведёт воркшопы.",
+            "highlight": "didn't use to",
+            "whyRu": "После didn’t окончание -d исчезает — пишем строго use to."
+          },
+          {
+            "contextTag": "Вопрос",
+            "sentenceEn": "Did your family use to spend summers at the lake?",
+            "translationRu": "Ваша семья раньше проводила лето на озере?",
+            "highlight": "Did your family use to",
+            "whyRu": "В вопросе вспомогательный Did берёт прошедшее время на себя, поэтому используется use to без -d."
+          },
+          {
+            "contextTag": "Работа",
+            "sentenceEn": "Before remote work, I used to commute two hours every day.",
+            "translationRu": "До удалённой работы я каждый день тратил два часа на дорогу.",
+            "highlight": "used to commute",
+            "whyRu": "Регулярная рутина в прошлом, которая больше не актуальна."
+          },
+          {
+            "contextTag": "Настоящее",
+            "sentenceEn": "I used to stay up until 2 am, but nowadays I usually sleep by eleven.",
+            "translationRu": "Раньше я не ложился до двух ночи, но сейчас обычно засыпаю к одиннадцати.",
+            "highlight": "usually sleep",
+            "whyRu": "Контраст двух частей: прошлое через used to, а нынешняя привычка — через usually + Present Simple."
+          }
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "pn-lex-commute",
+      "lemma": "commute",
+      "pos": "verb",
+      "translationRu": "ездить на работу и обратно",
+      "ipa": "/kəˈmjuːt/",
+      "forms": {
+        "past": "commuted",
+        "pastParticiple": "commuted",
+        "presentParticiple": "commuting",
+        "thirdPerson": "commutes"
+      },
+      "exampleEn": "I used to commute by train every morning.",
+      "exampleRu": "Раньше я каждое утро ездил на работу на поезде.",
+      "cefr": "B1",
+      "tags": [
+        "past-habits",
+        "work"
+      ]
+    },
+    {
+      "id": "pn-lex-interrupt",
+      "lemma": "interrupt",
+      "pos": "verb",
+      "translationRu": "перебивать, прерывать",
+      "ipa": "/ˌɪn.təˈrʌpt/",
+      "forms": {
+        "past": "interrupted",
+        "pastParticiple": "interrupted",
+        "presentParticiple": "interrupting",
+        "thirdPerson": "interrupts"
+      },
+      "exampleEn": "A loud alarm interrupted our meeting.",
+      "exampleRu": "Громкая сигнализация прервала нашу встречу.",
+      "cefr": "B1",
+      "tags": [
+        "narrative",
+        "work"
+      ]
+    },
+    {
+      "id": "pn-lex-notice",
+      "lemma": "notice",
+      "pos": "verb",
+      "translationRu": "замечать",
+      "ipa": "/ˈnəʊ.tɪs/",
+      "forms": {
+        "past": "noticed",
+        "pastParticiple": "noticed",
+        "presentParticiple": "noticing",
+        "thirdPerson": "notices"
+      },
+      "exampleEn": "While I was walking to the bus stop, I noticed a stray puppy.",
+      "exampleRu": "Пока я шёл к остановке, я заметил бездомного щенка.",
+      "cefr": "A2",
+      "tags": [
+        "narrative",
+        "daily"
+      ]
+    },
+    {
+      "id": "pn-lex-slip",
+      "lemma": "slip",
+      "pos": "verb",
+      "translationRu": "поскользнуться",
+      "ipa": "/slɪp/",
+      "forms": {
+        "past": "slipped",
+        "pastParticiple": "slipped",
+        "presentParticiple": "slipping",
+        "thirdPerson": "slips"
+      },
+      "exampleEn": "He slipped on the wet stairs while he was carrying groceries.",
+      "exampleRu": "Он поскользнулся на мокрых ступеньках, пока нёс продукты.",
+      "cefr": "B1",
+      "tags": [
+        "narrative",
+        "incident"
+      ]
+    },
+    {
+      "id": "pn-lex-power-outage",
+      "lemma": "power cut",
+      "pos": "noun",
+      "translationRu": "отключение электричества",
+      "ipa": "/ˈpaʊə kʌt/",
+      "exampleEn": "We were watching a movie when the power cut happened.",
+      "exampleRu": "Мы смотрели фильм, когда отключилось электричество.",
+      "cefr": "B1",
+      "tags": [
+        "narrative",
+        "home"
+      ]
+    },
+    {
+      "id": "pn-lex-neighbourhood",
+      "lemma": "neighbourhood",
+      "pos": "noun",
+      "translationRu": "район, окрестности",
+      "ipa": "/ˈneɪ.bə.hʊd/",
+      "exampleEn": "This neighbourhood used to be much quieter.",
+      "exampleRu": "Раньше этот район был намного тише.",
+      "cefr": "B1",
+      "tags": [
+        "past-habits",
+        "city"
+      ]
+    },
+    {
+      "id": "pn-lex-collect",
+      "lemma": "collect",
+      "pos": "verb",
+      "translationRu": "коллекционировать, собирать",
+      "ipa": "/kəˈlekt/",
+      "forms": {
+        "past": "collected",
+        "pastParticiple": "collected",
+        "presentParticiple": "collecting",
+        "thirdPerson": "collects"
+      },
+      "exampleEn": "Did you use to collect postcards as a child?",
+      "exampleRu": "Ты собирал открытки в детстве?",
+      "cefr": "A2",
+      "tags": [
+        "past-habits",
+        "hobby"
+      ]
+    },
+    {
+      "id": "pn-lex-jog",
+      "lemma": "jog",
+      "pos": "verb",
+      "translationRu": "бегать трусцой",
+      "ipa": "/dʒɒɡ/",
+      "forms": {
+        "past": "jogged",
+        "pastParticiple": "jogged",
+        "presentParticiple": "jogging",
+        "thirdPerson": "jogs"
+      },
+      "exampleEn": "She was jogging in the park at 7 am yesterday.",
+      "exampleRu": "Вчера в 7 утра она бегала в парке.",
+      "cefr": "A2",
+      "tags": [
+        "narrative",
+        "sport"
+      ]
+    },
+    {
+      "id": "pn-lex-drop",
+      "lemma": "drop",
+      "pos": "verb",
+      "translationRu": "ронять",
+      "ipa": "/drɒp/",
+      "forms": {
+        "past": "dropped",
+        "pastParticiple": "dropped",
+        "presentParticiple": "dropping",
+        "thirdPerson": "drops"
+      },
+      "exampleEn": "I dropped my phone while I was getting off the bus.",
+      "exampleRu": "Я уронил телефон, когда выходил из автобуса.",
+      "cefr": "A2",
+      "tags": [
+        "narrative",
+        "incident"
+      ]
+    },
+    {
+      "id": "pn-lex-bakery",
+      "lemma": "bakery",
+      "pos": "noun",
+      "translationRu": "пекарня",
+      "ipa": "/ˈbeɪ.kər.i/",
+      "exampleEn": "There used to be a tiny bakery on this corner.",
+      "exampleRu": "Раньше на этом углу была крошечная пекарня.",
+      "cefr": "A2",
+      "tags": [
+        "past-habits",
+        "city"
+      ]
+    },
+    {
+      "id": "pn-lex-crash",
+      "lemma": "crash",
+      "pos": "verb",
+      "translationRu": "падать (о программе), врезаться",
+      "ipa": "/kræʃ/",
+      "forms": {
+        "past": "crashed",
+        "pastParticiple": "crashed",
+        "presentParticiple": "crashing",
+        "thirdPerson": "crashes"
+      },
+      "exampleEn": "My browser crashed while I was saving the file.",
+      "exampleRu": "Мой браузер вылетел, пока я сохранял файл.",
+      "cefr": "B1",
+      "tags": [
+        "tech",
+        "narrative"
+      ]
+    },
+    {
+      "id": "pn-lex-ski",
+      "lemma": "ski",
+      "pos": "verb",
+      "translationRu": "кататься на лыжах",
+      "ipa": "/skiː/",
+      "forms": {
+        "past": "skied",
+        "pastParticiple": "skied",
+        "presentParticiple": "skiing",
+        "thirdPerson": "skis"
+      },
+      "exampleEn": "My family used to ski in Austria every winter.",
+      "exampleRu": "Раньше моя семья каждую зиму каталась на лыжах в Австрии.",
+      "cefr": "A2",
+      "tags": [
+        "past-habits",
+        "travel"
+      ]
+    },
+    {
+      "id": "pn-lex-chat",
+      "lemma": "chat",
+      "pos": "verb",
+      "translationRu": "болтать, общаться",
+      "ipa": "/tʃæt/",
+      "forms": {
+        "past": "chatted",
+        "pastParticiple": "chatted",
+        "presentParticiple": "chatting",
+        "thirdPerson": "chats"
+      },
+      "exampleEn": "They were chatting outside when the rain started.",
+      "exampleRu": "Они болтали на улице, когда начался дождь.",
+      "cefr": "A2",
+      "tags": [
+        "narrative",
+        "social"
+      ]
+    },
+    {
+      "id": "pn-lex-shy",
+      "lemma": "shy",
+      "pos": "adj",
+      "translationRu": "застенчивый, стеснительный",
+      "ipa": "/ʃaɪ/",
+      "exampleEn": "He used to be very shy at school.",
+      "exampleRu": "В школе он был очень застенчивым.",
+      "cefr": "A2",
+      "tags": [
+        "past-habits",
+        "personality"
+      ]
+    },
+    {
+      "id": "pn-lex-record",
+      "lemma": "record",
+      "pos": "verb",
+      "translationRu": "записывать (аудио/видео)",
+      "ipa": "/rɪˈkɔːd/",
+      "forms": {
+        "past": "recorded",
+        "pastParticiple": "recorded",
+        "presentParticiple": "recording",
+        "thirdPerson": "records"
+      },
+      "exampleEn": "We were recording a podcast when the dog started barking.",
+      "exampleRu": "Мы записывали подкаст, когда собака начала лаять.",
+      "cefr": "B1",
+      "tags": [
+        "narrative",
+        "media"
+      ]
+    },
+    {
+      "id": "pn-lex-afford-time",
+      "lemma": "stay up",
+      "pos": "phrase",
+      "translationRu": "не ложиться спать допоздна",
+      "ipa": "/steɪ ʌp/",
+      "exampleEn": "I used to stay up until 2 am in university.",
+      "exampleRu": "В университете я часто не ложился спать до двух ночи.",
+      "cefr": "B1",
+      "tags": [
+        "past-habits",
+        "daily"
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "pn-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-crash"
+      ],
+      "difficulty": 1,
+      "promptRu": "Выбери форму для фонового действия после while.",
+      "hintRu": "Сохранение файла — длительный процесс, который прервался сбоем браузера.",
+      "explanationRu": "Фоновый процесс после while ставится в Past Continuous (was saving), а прервавший его сбой — в Past Simple (crashed).",
+      "sentenceBefore": "My browser crashed while I ",
+      "sentenceAfter": " the final document.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "was saving",
+          "isCorrect": true,
+          "explanationRu": "Past Continuous передаёт процесс, в середине которого произошёл сбой."
+        },
+        {
+          "id": "o2",
+          "text": "saved",
+          "isCorrect": false,
+          "explanationRu": "Past Simple означало бы, что файл уже успел сохраниться до сбоя."
+        },
+        {
+          "id": "o3",
+          "text": "am saving",
+          "isCorrect": false,
+          "explanationRu": "Present Continuous относится к настоящему, а глагол crashed указывает на прошлое."
+        }
+      ]
+    },
+    {
+      "id": "pn-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-interrupt"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму для короткого внезапного события, прервавшего встречу.",
+      "hintRu": "Встреча шла (were presenting), и вдруг её прервала сигнализация.",
+      "explanationRu": "Внезапное короткое событие, прерывающее фон, всегда ставится в Past Simple (interrupted).",
+      "sentenceBefore": "We were presenting our roadmap when a fire alarm suddenly ",
+      "sentenceAfter": " the call.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "interrupted",
+          "isCorrect": true,
+          "explanationRu": "Короткое прерывающее действие после when стоит в Past Simple."
+        },
+        {
+          "id": "o2",
+          "text": "was interrupting",
+          "isCorrect": false,
+          "explanationRu": "Сигнализация внезапно прервала звонок — это короткое событие, а не фон."
+        },
+        {
+          "id": "o3",
+          "text": "interrupts",
+          "isCorrect": false,
+          "explanationRu": "Present Simple не согласуется с прошедшим were presenting."
+        }
+      ]
+    },
+    {
+      "id": "pn-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-jog"
+      ],
+      "difficulty": 1,
+      "promptRu": "Выбери форму для действия, которое было в процессе в точный час вчера.",
+      "hintRu": "At 7 am yesterday — точный момент внутри процесса.",
+      "explanationRu": "Конкретный момент в прошлом (at 7 am yesterday) требует Past Continuous (was jogging).",
+      "sentenceBefore": "At 7 am yesterday, she ",
+      "sentenceAfter": " along the river.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "was jogging",
+          "isCorrect": true,
+          "explanationRu": "Past Continuous показывает действие в разгаре в конкретный момент прошлого (at 7 am)."
+        },
+        {
+          "id": "o2",
+          "text": "jogged",
+          "isCorrect": false,
+          "explanationRu": "Past Simple описывает завершённый факт целиком, а не процесс ровно в 7 утра."
+        },
+        {
+          "id": "o3",
+          "text": "used to jog",
+          "isCorrect": false,
+          "explanationRu": "Used to описывает регулярную прошлую привычку, а не конкретное утро вчера."
+        }
+      ]
+    },
+    {
+      "id": "pn-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-bakery"
+      ],
+      "difficulty": 1,
+      "promptRu": "Выбери конструкцию для прошлого состояния, которого больше нет.",
+      "hintRu": "Раньше на этом углу была пекарня, а теперь там аптека.",
+      "explanationRu": "Для состояния в прошлом, которое изменилось к настоящему моменту, используется used to be.",
+      "sentenceBefore": "There ",
+      "sentenceAfter": " a cosy bakery on this corner, but now it is a pharmacy.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "used to be",
+          "isCorrect": true,
+          "explanationRu": "Used to be точно передаёт прошлое состояние, которого больше нет."
+        },
+        {
+          "id": "o2",
+          "text": "use to be",
+          "isCorrect": false,
+          "explanationRu": "В утвердительном предложении о прошлом нужна форма с -d: used to be."
+        },
+        {
+          "id": "o3",
+          "text": "was being",
+          "isCorrect": false,
+          "explanationRu": "Глагол be для описания существования объекта не ставится в Continuous."
+        }
+      ]
+    },
+    {
+      "id": "pn-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-commute"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери верное отрицание для привычки в прошлом.",
+      "hintRu": "После didn’t форма use to пишется без -d!",
+      "explanationRu": "В отрицании прошедшее время уже выражено через didn’t, поэтому пишем didn’t use to + V1.",
+      "sentenceBefore": "Before remote work, I ",
+      "sentenceAfter": " enjoy my daily commute.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "didn't use to",
+          "isCorrect": true,
+          "explanationRu": "После didn’t глагол use стоит в базовой форме без -d."
+        },
+        {
+          "id": "o2",
+          "text": "didn't used to",
+          "isCorrect": false,
+          "explanationRu": "Двойной маркер прошедшего времени (didn’t + used) — частая орфографическая ошибка."
+        },
+        {
+          "id": "o3",
+          "text": "don't use to",
+          "isCorrect": false,
+          "explanationRu": "Don’t относится к настоящему времени и не образует конструкцию used to."
+        }
+      ]
+    },
+    {
+      "id": "pn-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-ski"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери форму для разового события в прошлом (НЕ привычки!).",
+      "hintRu": "Once last winter = один раз, а не регулярная привычка.",
+      "explanationRu": "Конструкция used to не употребляется с точным числом раз или разовым фактом — нужен Past Simple (skied).",
+      "sentenceBefore": "We ",
+      "sentenceAfter": " in Zakopane just once last winter.",
+      "options": [
+        {
+          "id": "o1",
+          "text": "skied",
+          "isCorrect": true,
+          "explanationRu": "Для разового события (just once last winter) используется Past Simple."
+        },
+        {
+          "id": "o2",
+          "text": "used to ski",
+          "isCorrect": false,
+          "explanationRu": "Used to означает регулярную повторяющуюся привычку, а не один раз."
+        },
+        {
+          "id": "o3",
+          "text": "were skiing",
+          "isCorrect": false,
+          "explanationRu": "Past Continuous без контекста фона здесь неестественен для разового факта."
+        }
+      ]
+    },
+    {
+      "id": "pn-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-chat"
+      ],
+      "difficulty": 1,
+      "promptRu": "Сделай вопрос в Past Continuous про конкретный момент вчера вечером.",
+      "hintRu": "Вынеси Were перед they.",
+      "explanationRu": "Общий вопрос в Past Continuous строится через Was/Were + подлежащее + V-ing.",
+      "sourceSentence": "They were chatting in the kitchen at 9 pm.",
+      "instructionRu": "Преврати в общий вопрос в Past Continuous.",
+      "canonicalAnswer": "Were they chatting in the kitchen at 9 pm?",
+      "acceptedAnswers": [
+        "Were they chatting in the kitchen at 9 pm?"
+      ]
+    },
+    {
+      "id": "pn-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-record"
+      ],
+      "difficulty": 2,
+      "promptRu": "Сделай отрицание в Past Continuous.",
+      "hintRu": "Поставь weren’t перед recording.",
+      "explanationRu": "Отрицание в Past Continuous: We weren’t recording the call when he joined.",
+      "sourceSentence": "We were recording the call when he joined.",
+      "instructionRu": "Перестрой первую часть в отрицание (не записывали).",
+      "canonicalAnswer": "We weren't recording the call when he joined.",
+      "acceptedAnswers": [
+        "We weren't recording the call when he joined.",
+        "We were not recording the call when he joined."
+      ]
+    },
+    {
+      "id": "pn-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-drop"
+      ],
+      "difficulty": 2,
+      "promptRu": "Объедини фон и прерывающее событие через союз when.",
+      "hintRu": "Фон (was walking) + when + событие (dropped).",
+      "explanationRu": "Длительное действие остаётся в Past Continuous, а внезапное падение — в Past Simple: I was walking home when I dropped my keys.",
+      "sourceSentence": "I was walking home. Suddenly I dropped my keys.",
+      "instructionRu": "Соедини в одно предложение с союзом when (убери Suddenly).",
+      "canonicalAnswer": "I was walking home when I dropped my keys.",
+      "acceptedAnswers": [
+        "I was walking home when I dropped my keys."
+      ]
+    },
+    {
+      "id": "pn-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-collect"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой утверждение с used to в вопрос.",
+      "hintRu": "Did + you + use to (без -d!) + V1?",
+      "explanationRu": "В вопросе Did забирает форму прошедшего времени, поэтому пишем Did you use to collect coins?",
+      "sourceSentence": "You used to collect old coins.",
+      "instructionRu": "Сделай общий вопрос о привычке в прошлом.",
+      "canonicalAnswer": "Did you use to collect old coins?",
+      "acceptedAnswers": [
+        "Did you use to collect old coins?"
+      ]
+    },
+    {
+      "id": "pn-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-shy"
+      ],
+      "difficulty": 2,
+      "promptRu": "Сделай отрицание с used to (помни про отсутствие -d после didn’t).",
+      "hintRu": "She didn’t use to be shy.",
+      "explanationRu": "В отрицании используется didn’t use to + V1: She didn’t use to be shy.",
+      "sourceSentence": "She used to be shy.",
+      "instructionRu": "Перестрой в отрицание.",
+      "canonicalAnswer": "She didn't use to be shy.",
+      "acceptedAnswers": [
+        "She didn't use to be shy.",
+        "She did not use to be shy."
+      ]
+    },
+    {
+      "id": "pn-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-commute"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перепиши фразу через used to, чтобы подчеркнуть, что сейчас это уже не так.",
+      "hintRu": "Замени commuted на used to commute.",
+      "explanationRu": "Used to + V1 подчёркивает контраст между регулярной привычкой в прошлом и нынешним положением дел.",
+      "sourceSentence": "He commuted by bus every day in 2019.",
+      "instructionRu": "Перестрой с used to (убери in 2019).",
+      "canonicalAnswer": "He used to commute by bus every day.",
+      "acceptedAnswers": [
+        "He used to commute by bus every day."
+      ]
+    },
+    {
+      "id": "pn-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-notice"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери предложение: «Пока я ждал автобус, я заметил старого друга».",
+      "hintRu": "После While поставь Past Continuous (was waiting), затем Past Simple (noticed).",
+      "explanationRu": "While + Past Continuous задаёт фон, а Past Simple (noticed) передаёт событие.",
+      "correctSequence": [
+        "While",
+        "I",
+        "was",
+        "waiting",
+        "for",
+        "the",
+        "bus,",
+        "I",
+        "noticed",
+        "an",
+        "old",
+        "friend."
+      ],
+      "distractors": [
+        "waited",
+        "were"
+      ]
+    },
+    {
+      "id": "pn-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-power-outage"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери предложение: «Мы ужинали, когда погас свет».",
+      "hintRu": "Фон: We were having dinner + when + the lights went out.",
+      "explanationRu": "Ужин был в процессе (were having dinner), когда внезапно погас свет (went out).",
+      "correctSequence": [
+        "We",
+        "were",
+        "having",
+        "dinner",
+        "when",
+        "the",
+        "lights",
+        "went",
+        "out."
+      ],
+      "distractors": [
+        "had",
+        "was"
+      ]
+    },
+    {
+      "id": "pn-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-slip"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери вопрос: «Чем ты занимался, когда пошёл дождь?»",
+      "hintRu": "What were you doing when it started to rain?",
+      "explanationRu": "Для вопроса о фоновом действии в момент события используется What were you doing when...?",
+      "correctSequence": [
+        "What",
+        "were",
+        "you",
+        "doing",
+        "when",
+        "it",
+        "started",
+        "to",
+        "rain?"
+      ],
+      "distractors": [
+        "did",
+        "was"
+      ]
+    },
+    {
+      "id": "pn-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-neighbourhood"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Раньше этот район был очень тихим».",
+      "hintRu": "This neighbourhood used to be very quiet.",
+      "explanationRu": "Used to be описывает длительное состояние в прошлом, которое изменилось.",
+      "correctSequence": [
+        "This",
+        "neighbourhood",
+        "used",
+        "to",
+        "be",
+        "very",
+        "quiet."
+      ],
+      "distractors": [
+        "use",
+        "was"
+      ]
+    },
+    {
+      "id": "pn-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-afford-time"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Раньше я не ложился спать допоздна по выходным».",
+      "hintRu": "I used to stay up late on weekends.",
+      "explanationRu": "Прошлая привычка передаётся через used to + V1: I used to stay up late on weekends.",
+      "correctSequence": [
+        "I",
+        "used",
+        "to",
+        "stay",
+        "up",
+        "late",
+        "on",
+        "weekends."
+      ],
+      "distractors": [
+        "staying",
+        "use"
+      ]
+    },
+    {
+      "id": "pn-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-collect"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери вопрос: «Вы раньше жили возле парка?»",
+      "hintRu": "После Did пишем use to без -d.",
+      "explanationRu": "Вопрос о прошлом состоянии: Did you use to live near the park?",
+      "correctSequence": [
+        "Did",
+        "you",
+        "use",
+        "to",
+        "live",
+        "near",
+        "the",
+        "park?"
+      ],
+      "distractors": [
+        "used",
+        "lived"
+      ]
+    },
+    {
+      "id": "pn-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-drop"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в форме глагола после союза while.",
+      "hintRu": "После while для фонового действия нужен Past Continuous (was carrying).",
+      "explanationRu": "Чтобы показать фоновый процесс во время которого упала чашка, нужен Past Continuous: was carrying.",
+      "tokens": [
+        "She",
+        "dropped",
+        "her",
+        "cup",
+        "while",
+        "she",
+        "carried",
+        "the",
+        "tray."
+      ],
+      "errorIndex": 6,
+      "correctionOptions": [
+        "was carrying",
+        "carries",
+        "had carried"
+      ],
+      "correctCorrection": "was carrying",
+      "correctionExplanations": {
+        "was carrying": "После while фоновое действие ставится в Past Continuous (was carrying).",
+        "carries": "Present Simple не согласуется с прошедшим временем dropped.",
+        "had carried": "Past Perfect означало бы, что действие закончилось раньше падения чашки."
+      }
+    },
+    {
+      "id": "pn-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-slip"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди неверную форму глагола be в Past Continuous.",
+      "hintRu": "С подлежащим we нужен глагол were, а не was.",
+      "explanationRu": "Во множественном числе (we/you/they) в Past Continuous используется were: We were walking.",
+      "tokens": [
+        "We",
+        "was",
+        "walking",
+        "home",
+        "when",
+        "it",
+        "started",
+        "snowing."
+      ],
+      "errorIndex": 1,
+      "correctionOptions": [
+        "were",
+        "are",
+        "did"
+      ],
+      "correctCorrection": "were",
+      "correctionExplanations": {
+        "were": "С местоимением we в прошедшем времени используется were.",
+        "are": "Настоящее время are противоречит прошедшему started.",
+        "did": "С формой walking используется глагол be (were), а не did."
+      }
+    },
+    {
+      "id": "pn-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-interrupt"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку: короткое прерывающее событие ошибочно поставили в Continuous.",
+      "hintRu": "Внезапный стук в дверь — короткое событие, нужен Past Simple (knocked).",
+      "explanationRu": "Когда я читал (фон — was reading), кто-то внезапно постучал (короткое событие — knocked).",
+      "tokens": [
+        "I",
+        "was",
+        "reading",
+        "when",
+        "someone",
+        "was",
+        "knocking",
+        "on",
+        "the",
+        "door."
+      ],
+      "errorIndex": 5,
+      "errorEndIndex": 6,
+      "correctionOptions": [
+        "knocked",
+        "knocks",
+        "had knocked"
+      ],
+      "correctCorrection": "knocked",
+      "correctionExplanations": {
+        "knocked": "Прерывающее действие после when стоит в Past Simple (knocked).",
+        "knocks": "Present Simple не сочетается с прошлым фоном was reading.",
+        "had knocked": "Past Perfect смещает стук во время до начала чтения."
+      }
+    },
+    {
+      "id": "pn-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-commute"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди орфографическую ошибку в отрицании с used to.",
+      "hintRu": "После didn’t окончание -d у глагола use пропадает.",
+      "explanationRu": "В отрицании правильно писать didn’t use to (без -d), так как прошедшее время уже передано через didn’t.",
+      "tokens": [
+        "He",
+        "didn't",
+        "used",
+        "to",
+        "like",
+        "spicy",
+        "food."
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "use",
+        "using",
+        "uses"
+      ],
+      "correctCorrection": "use",
+      "correctionExplanations": {
+        "use": "После вспомогательного didn’t глагол стоит в начальной форме — use.",
+        "using": "После didn’t не ставится форма с -ing.",
+        "uses": "После didn’t не добавляется окончание -s."
+      }
+    },
+    {
+      "id": "pn-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-jog"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку: used to ошибочно применили к привычке в НАСТОЯЩЕМ времени.",
+      "hintRu": "Для привычек сейчас («обычно бегаю сейчас») нужно наречие usually, а не use to.",
+      "explanationRu": "Конструкция use to в настоящем времени не существует — для текущих привычек используют usually.",
+      "tokens": [
+        "Nowadays",
+        "I",
+        "use",
+        "to",
+        "jog",
+        "before",
+        "work."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 3,
+      "correctionOptions": [
+        "usually",
+        "used to",
+        "am using"
+      ],
+      "correctCorrection": "usually",
+      "correctionExplanations": {
+        "usually": "С маркером настоящего времени nowadays нужна форма Present Simple + usually.",
+        "used to": "Used to относится только к прошлому и противоречит слову nowadays.",
+        "am using": "I am using jog грамматически неверно."
+      }
+    },
+    {
+      "id": "pn-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-ski"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в вопросе с used to.",
+      "hintRu": "После Did нужна начальная форма use без -d.",
+      "explanationRu": "В вопросе Did already показывает прошлое время, поэтому правильно Did you use to ski?",
+      "tokens": [
+        "Did",
+        "you",
+        "used",
+        "to",
+        "ski",
+        "every",
+        "winter?"
+      ],
+      "errorIndex": 2,
+      "correctionOptions": [
+        "use",
+        "using",
+        "uses"
+      ],
+      "correctCorrection": "use",
+      "correctionExplanations": {
+        "use": "После Did всегда используется базовая форма глагола use без -d.",
+        "using": "После Did нельзя ставить форму с -ing.",
+        "uses": "После Did не ставится окончание -s."
+      }
+    },
+    {
+      "id": "pn-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-power-outage"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи, разделив длительный фон (Past Continuous) и короткое событие (Past Simple).",
+      "hintRu": "I was cooking when you called.",
+      "explanationRu": "Готовка — фон (was cooking), звонок — короткое событие (called).",
+      "sourceRu": "Я готовил ужин, когда ты позвонил.",
+      "canonicalAnswer": "I was cooking dinner when you called.",
+      "acceptedAnswers": [
+        "I was cooking dinner when you called.",
+        "I was making dinner when you called.",
+        "I was cooking when you called."
+      ]
+    },
+    {
+      "id": "pn-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-jog"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи фразу о процессе в точный момент прошлого.",
+      "hintRu": "At 8 pm yesterday, they were watching a film.",
+      "explanationRu": "Точный момент вчера вечером (at 8 pm yesterday) требует Past Continuous.",
+      "sourceRu": "Вчера в 8 вечера мы смотрели фильм.",
+      "canonicalAnswer": "At 8 pm yesterday, we were watching a movie.",
+      "acceptedAnswers": [
+        "At 8 pm yesterday, we were watching a movie.",
+        "We were watching a movie at 8 pm yesterday.",
+        "We were watching a film at 8 pm yesterday.",
+        "At 8 pm yesterday, we were watching a film.",
+        "Yesterday at 8 pm, we were watching a movie.",
+        "Yesterday at 8 pm, we were watching a film."
+      ]
+    },
+    {
+      "id": "pn-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_past_continuous_vs_simple",
+      "lexemeIds": [
+        "pn-lex-crash"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи предложение с союзом while.",
+      "hintRu": "My laptop crashed while I was working.",
+      "explanationRu": "Сбой — короткое событие (crashed), работа — фоновый процесс (was working).",
+      "sourceRu": "Мой ноутбук завис, пока я работал.",
+      "canonicalAnswer": "My laptop crashed while I was working.",
+      "acceptedAnswers": [
+        "My laptop crashed while I was working.",
+        "My laptop froze while I was working.",
+        "While I was working, my laptop crashed.",
+        "While I was working, my laptop froze."
+      ]
+    },
+    {
+      "id": "pn-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-bakery"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи предложение о прошлом состоянии с помощью used to.",
+      "hintRu": "We used to live in a small town.",
+      "explanationRu": "Длительное состояние в прошлом, которое изменилось, передаётся через used to live.",
+      "sourceRu": "Раньше мы жили в маленьком городе.",
+      "canonicalAnswer": "We used to live in a small town.",
+      "acceptedAnswers": [
+        "We used to live in a small town.",
+        "We used to live in a small city."
+      ]
+    },
+    {
+      "id": "pn-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-commute"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи отрицание о привычке в прошлом через didn’t use to.",
+      "hintRu": "I didn’t use to drink coffee.",
+      "explanationRu": "В отрицании пишем didn’t use to (без -d): I didn’t use to drink coffee.",
+      "sourceRu": "Раньше я не пил кофе.",
+      "canonicalAnswer": "I didn't use to drink coffee.",
+      "acceptedAnswers": [
+        "I didn't use to drink coffee.",
+        "I did not use to drink coffee."
+      ]
+    },
+    {
+      "id": "pn-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_used_to_past_habits",
+      "lexemeIds": [
+        "pn-lex-shy"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи вопрос о привычке в детстве через Did you use to...?",
+      "hintRu": "Did you use to play chess?",
+      "explanationRu": "В вопросе о прошлом с Did используется use to без -d: Did you use to play chess?",
+      "sourceRu": "Ты раньше играл в шахматы?",
+      "canonicalAnswer": "Did you use to play chess?",
+      "acceptedAnswers": [
+        "Did you use to play chess?"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-pn-blackout",
+      "title": "Внезапное отключение света вечером",
+      "contextRu": "Соседи рассказывают друг другу, кто чем был занят, когда в доме погас свет.",
+      "grammarNodeIds": [
+        "gram_past_continuous_vs_simple"
+      ],
+      "lexemeIds": [
+        "pn-lex-power-outage",
+        "pn-lex-crash",
+        "pn-lex-record"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Dan",
+          "textEn": "What a crazy evening yesterday! What ___ you doing when the power cut happened?",
+          "textRu": "Ну и сумасшедший вечер был вчера! Что ты делал, когда отключили свет?",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Вопрос о процессе в прошлом с местоимением you.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "were",
+                "isCorrect": true,
+                "feedbackRu": "С подлежащим you в Past Continuous используется were."
+              },
+              {
+                "id": "o2",
+                "text": "did",
+                "isCorrect": false,
+                "feedbackRu": "С формой doing нужен глагол be (were), а не did."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Mila",
+          "textEn": "I ___ a voice memo for work, and my router suddenly died!",
+          "textRu": "Я записывала голосовую заметку для работы, и мой роутер внезапно отключился!",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "was recording",
+            "acceptedAnswers": [
+              "was recording"
+            ],
+            "hintRu": "Фоновый процесс в Past Continuous от глагола record.",
+            "explanationRu": "Длительный фон (записывала заметку) оформляется через Past Continuous: was recording."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Dan",
+          "textEn": "Ouch! I was making pasta when the lights ___ out, so I finished dinner by candlelight.",
+          "textRu": "Ой! Я варил пасту, когда погас свет, так что доедал ужин при свечах.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Короткое прерывающее событие после when.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "went",
+                "isCorrect": true,
+                "feedbackRu": "Внезапное отключение света — короткое событие (Past Simple: went out)."
+              },
+              {
+                "id": "o2",
+                "text": "were going",
+                "isCorrect": false,
+                "feedbackRu": "Свет гаснет мгновенно — это событие, а не длительный фон."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Mila",
+          "textEn": "Actually, that sounds much more relaxing than staring at a dark screen!",
+          "textRu": "Вообще-то это звучит куда приятнее, чем смотреть в тёмный экран!"
+        }
+      ]
+    },
+    {
+      "id": "dlg-pn-old-town",
+      "title": "Прогулка по старому району",
+      "contextRu": "Двое старых друзей вспоминают, каким был их район десять лет назад.",
+      "grammarNodeIds": [
+        "gram_used_to_past_habits"
+      ],
+      "lexemeIds": [
+        "pn-lex-neighbourhood",
+        "pn-lex-bakery",
+        "pn-lex-commute"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Eva",
+          "textEn": "This street has changed so much! There ___ be a tiny bakery right here.",
+          "textRu": "Эта улица так изменилась! Прямо здесь раньше была крошечная пекарня.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Утверждение о прошлом состоянии, которого больше нет.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "used to",
+                "isCorrect": true,
+                "feedbackRu": "В утверждении о прошлом пишем used to (с буквой -d)."
+              },
+              {
+                "id": "o2",
+                "text": "use to",
+                "isCorrect": false,
+                "feedbackRu": "Форма без -d используется только после did / didn’t."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Oleg",
+          "textEn": "I remember! And we didn't ___ have a metro station nearby, so I commuted by bus.",
+          "textRu": "Помню! И у нас раньше не было станции метро рядом, поэтому я ездил на автобусе.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "use to",
+            "acceptedAnswers": [
+              "use to"
+            ],
+            "hintRu": "После didn’t пишется без -d: ...",
+            "explanationRu": "После вспомогательного didn’t ставится базовая форма use to."
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Eva",
+          "textEn": "True! Did you ___ walk past the river on your way home?",
+          "textRu": "Точно! Ты раньше ходил пешком мимо реки по дороге домой?",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Вопрос с Did о прошлой привычке.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "use to",
+                "isCorrect": true,
+                "feedbackRu": "После Did используется базовая форма use to (без -d)."
+              },
+              {
+                "id": "o2",
+                "text": "used to",
+                "isCorrect": false,
+                "feedbackRu": "С Did окончание -d у глагола use не пишется."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Oleg",
+          "textEn": "Every single afternoon. Nowadays I usually work from home, so I miss those walks.",
+          "textRu": "Каждый день. Сейчас я обычно работаю из дома, поэтому скучаю по тем прогулкам."
+        }
+      ]
+    }
+  ]
+}

@@ -63,24 +63,48 @@ function escapeHtml(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-function collectDeduplicatedLexemes(packs: ContentPack[]): Lexeme[] {
-  const byLemma = new Map<string, Lexeme>();
+interface DeduplicatedLexeme {
+  lexeme: Lexeme;
+  aliasIds: string[];
+}
+
+function collectDeduplicatedLexemes(packs: ContentPack[]): DeduplicatedLexeme[] {
+  const byLemma = new Map<string, DeduplicatedLexeme>();
   for (const pack of packs) {
     for (const lex of pack.lexemes) {
       const key = lex.lemma.toLowerCase();
       const prev = byLemma.get(key);
       if (!prev) {
-        byLemma.set(key, lex);
+        byLemma.set(key, { lexeme: lex, aliasIds: [lex.id] });
         continue;
       }
-      const prevScore = (prev.verbPattern ? 3 : 0) + (prev.collocations?.length ?? 0);
+      if (!prev.aliasIds.includes(lex.id)) {
+        prev.aliasIds.push(lex.id);
+      }
+      const prevScore =
+        (prev.lexeme.verbPattern ? 3 : 0) + (prev.lexeme.collocations?.length ?? 0);
       const nextScore = (lex.verbPattern ? 3 : 0) + (lex.collocations?.length ?? 0);
       if (nextScore > prevScore) {
-        byLemma.set(key, lex);
+        prev.lexeme = lex;
       }
     }
   }
-  return Array.from(byLemma.values()).sort((a, b) => a.lemma.localeCompare(b.lemma));
+  return Array.from(byLemma.values()).sort((a, b) => a.lexeme.lemma.localeCompare(b.lexeme.lemma));
+}
+
+function resolveCardForLexeme(
+  entry: DeduplicatedLexeme,
+  cardById: Map<string, StoredCard>
+): StoredCard | undefined {
+  let best: StoredCard | undefined;
+  for (const id of entry.aliasIds) {
+    const candidate = cardById.get(makeCardId('lexeme', id));
+    if (!candidate) continue;
+    if (!best || candidate.reps > best.reps || candidate.lapses > best.lapses) {
+      best = candidate;
+    }
+  }
+  return best;
 }
 
 function formatFsrsInfo(card: StoredCard | undefined, now: Date): string {
@@ -183,8 +207,9 @@ export function buildVocabularyExport(
   const cardById = new Map(cards.map((c) => [c.id, c]));
   const lexemes = collectDeduplicatedLexemes(packs);
 
-  const filteredLexemes = lexemes.filter((lex) => {
-    const card = cardById.get(makeCardId('lexeme', lex.id));
+  const filteredLexemes = lexemes.filter((entry) => {
+    const lex = entry.lexeme;
+    const card = resolveCardForLexeme(entry, cardById);
     switch (options.filter) {
       case 'all':
         return true;
@@ -202,8 +227,8 @@ export function buildVocabularyExport(
     }
   });
 
-  const rows: ExportRow[] = filteredLexemes.map((lex) =>
-    buildLexemeRow(lex, cardById.get(makeCardId('lexeme', lex.id)), includeAudioTags, isHtml, now)
+  const rows: ExportRow[] = filteredLexemes.map((entry) =>
+    buildLexemeRow(entry.lexeme, resolveCardForLexeme(entry, cardById), includeAudioTags, isHtml, now)
   );
 
   if (includeGrammarCards) {

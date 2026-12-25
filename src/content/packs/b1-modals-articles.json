@@ -11,7 +11,14 @@
       "cefr": "B1",
       "summaryRu": "В положительных фразах must и have to близки по смыслу, но в отрицании расходятся кардинально: mustn't = строгий запрет, don't have to = отсутствие необходимости. Для догадок о настоящем используем must be / can't be / might be.",
       "formula": "must / have to + V1 | mustn't (запрет) vs don't have to (необязательно) | must/can't/might be",
-      "markers": ["mustn't", "don't have to", "have to", "must be", "can't be", "might be"],
+      "markers": [
+        "mustn't",
+        "don't have to",
+        "have to",
+        "must be",
+        "can't be",
+        "might be"
+      ],
       "ruTrap": "Русское «не должен» часто переводят как mustn't там, где имеется в виду «необязательно» (You don't have to pay today). А уверенное отрицание-догадка «не может быть» по-английски — can't be, а НЕ mustn't be!",
       "contrast": {
         "left": {
@@ -30,8 +37,20 @@
         }
       },
       "signalWords": {
-        "left": ["forbidden", "rule", "strictly", "danger", "definitely"],
-        "right": ["optional", "free", "not necessary", "impossible", "no way"]
+        "left": [
+          "forbidden",
+          "rule",
+          "strictly",
+          "danger",
+          "definitely"
+        ],
+        "right": [
+          "optional",
+          "free",
+          "not necessary",
+          "impossible",
+          "no way"
+        ]
       },
       "ruleStepsRu": [
         "Спроси себя: это строгий запрет («нельзя») или просто «необязательно»?",
@@ -49,7 +68,100 @@
           "right": "That can't be Kate; she is in Rome this week.",
           "noteRu": "Для догадки «не может быть» используется can't, а не mustn't."
         }
-      ]
+      ],
+      "deepTheory": {
+        "intuitionRu": "У модальных глаголов две суперсилы: «правила» (должен / запрещено / необязательно) и «детективные догадки» (наверняка / не может быть / возможно). Главная ловушка в правилах: must и have to в утверждении очень похожи, а вот их отрицания полностью расходятся — mustn’t значит «строго НЕЛЬЗЯ», а don’t have to значит «НЕОБЯЗАТЕЛЬНО, хочешь — не делай».",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "Обязанность",
+            "pattern": "must + V1 (личное)  |  have/has to + V1 (внешнее)",
+            "exampleEn": "Every visitor has to wear a badge inside the lab.",
+            "exampleRu": "Каждый посетитель обязан носить бейдж внутри лаборатории."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Запрет vs Необязательно",
+            "pattern": "mustn't + V1 (запрет)  |  don't/doesn't have to + V1 (свобода)",
+            "exampleEn": "You mustn't block the exit, but you don't have to sign out.",
+            "exampleRu": "Нельзя загораживать выход, но отмечаться на выходе необязательно."
+          },
+          {
+            "kind": "?",
+            "labelRu": "Вопрос об обязанности",
+            "pattern": "Do/Does + S + have to + V1?",
+            "exampleEn": "Do we have to wear a tie on Fridays?",
+            "exampleRu": "Нам обязательно носить галстук по пятницам?"
+          },
+          {
+            "kind": "short",
+            "labelRu": "Догадки (детектив)",
+            "pattern": "must be (95% да) | might be (50%) | can't be (95% нет)",
+            "exampleEn": "The lights are off — they must be asleep; they can't be working now.",
+            "exampleRu": "Свет выключен — они, должно быть, спят; не может быть, что они сейчас работают."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "You mustn't pay in cash here.",
+            "leftRu": "Здесь строго запрещено платить наличными.",
+            "rightEn": "You don't have to pay in cash here.",
+            "rightRu": "Здесь необязательно платить наличными (можно и картой, и наличными).",
+            "diffRu": "Самый важный контраст уровня B1: mustn’t = запрет, don’t have to = отсутствие обязанности."
+          },
+          {
+            "leftEn": "He must be in the office — his coat is here.",
+            "leftRu": "Он точно в офисе — его пальто здесь (уверенная догадка «да»).",
+            "rightEn": "He can't be in the office — he flew to Tokyo yesterday.",
+            "rightRu": "Не может быть, что он в офисе — вчера он улетел в Токио (уверенная догадка «нет»).",
+            "diffRu": "Антоним к догадке must be — это всегда can’t be, а НЕ mustn’t be!"
+          },
+          {
+            "leftEn": "She might be stuck in traffic.",
+            "leftRu": "Она, возможно, застряла в пробке (предположение ~50%).",
+            "rightEn": "She must be exhausted after a 12-hour flight.",
+            "rightRu": "Она наверняка вымотана после 12-часового перелёта (почти 100% уверенность).",
+            "diffRu": "Выбор между might и must показывает степень вашей уверенности."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Запрет",
+            "sentenceEn": "You mustn't share your password with anyone, even support staff.",
+            "translationRu": "Вам категорически нельзя никому сообщать свой пароль, даже техподдержке.",
+            "highlight": "mustn't share",
+            "whyRu": "Строгий запрет безопасности передаётся через mustn’t + V1 (без частицы to)."
+          },
+          {
+            "contextTag": "Свобода выбора",
+            "sentenceEn": "The museum is free on Sundays, so we don't have to buy tickets.",
+            "translationRu": "По воскресеньям музей бесплатный, так что нам не нужно покупать билеты.",
+            "highlight": "don't have to buy",
+            "whyRu": "Покупать билеты не запрещено, просто в этом нет необходимости → don’t have to."
+          },
+          {
+            "contextTag": "Догадка «нет»",
+            "sentenceEn": "That can't be Mark at the door — he's still in Berlin.",
+            "translationRu": "Не может быть, что это Марк у двери — он всё ещё в Берлине.",
+            "highlight": "can't be",
+            "whyRu": "Для невозможной с точки зрения логики ситуации используется can’t be."
+          },
+          {
+            "contextTag": "Догадка «да»",
+            "sentenceEn": "You have been driving for eight hours — you must be exhausted!",
+            "translationRu": "Ты за рулём уже восемь часов — ты наверняка вымотан!",
+            "highlight": "must be",
+            "whyRu": "Логичный вывод на основе очевидных фактов — must be."
+          },
+          {
+            "contextTag": "Без частицы to",
+            "sentenceEn": "Every employee must update their security key before Monday.",
+            "translationRu": "Каждый сотрудник должен обновить ключ безопасности до понедельника.",
+            "highlight": "must update",
+            "whyRu": "После чистых модальных глаголов (must, can, might) частица to никогда не ставится."
+          }
+        ]
+      }
     },
     {
       "id": "gram_b1_articles_quantifiers",
@@ -57,7 +169,16 @@
       "cefr": "B1",
       "summaryRu": "Выбирай a/an для первого упоминания исчисляемого в единственном числе, the — для конкретного/известного объекта, нулевой артикль — для общих понятий. A few / a little означают «немного, но достаточно», а few / little без артикля — «мало, почти нет».",
       "formula": "a/an (любой один) | the (конкретный) | Ø (вообще) | a few / few + C, a little / little + U",
-      "markers": ["a/an", "the", "a few", "few", "a little", "little", "much", "many"],
+      "markers": [
+        "a/an",
+        "the",
+        "a few",
+        "few",
+        "a little",
+        "little",
+        "much",
+        "many"
+      ],
       "ruTrap": "В русском нет артиклей, поэтому забывают a/an перед профессией (She is a designer) и ставят лишний the перед общими понятиями (I love coffee — без the!). Также путают much/many и little/few.",
       "contrast": {
         "left": {
@@ -76,8 +197,19 @@
         }
       },
       "signalWords": {
-        "left": ["first mention", "job", "enough", "some"],
-        "right": ["already mentioned", "unique", "in general", "almost none", "hardly any"]
+        "left": [
+          "first mention",
+          "job",
+          "enough",
+          "some"
+        ],
+        "right": [
+          "already mentioned",
+          "unique",
+          "in general",
+          "almost none",
+          "hardly any"
+        ]
       },
       "ruleStepsRu": [
         "Проверь, исчисляемое ли существительное: с исчисляемыми → many / few / a few; с неисчисляемыми (time, advice, money, luggage) → much / little / a little.",
@@ -95,7 +227,100 @@
           "right": "We have very little time left.",
           "noteRu": "Со словом very («очень мало») используется little без артикля."
         }
-      ]
+      ],
+      "deepTheory": {
+        "intuitionRu": "Артикль — это указатель для собеседника: «я говорю про какой-то один объект впервые» (a/an), «мы оба точно знаем, какой именно» (the) или «я говорю про явление вообще» (без артикля Ø). А квантификаторы (many/few vs much/little) просто спрашивают: «можно ли это посчитать поштучно: 1, 2, 3?»",
+        "formsTable": [
+          {
+            "kind": "+",
+            "labelRu": "a / an vs the vs Ø",
+            "pattern": "a/an (один из) | the (конкретный) | Ø (вообще)",
+            "exampleEn": "She is an architect. The project she leads saves energy.",
+            "exampleRu": "Она архитектор. Проект, которым она руководит, экономит энергию."
+          },
+          {
+            "kind": "+",
+            "labelRu": "Исчисляемые (1, 2, 3...)",
+            "pattern": "many / a few (немного, хватит) / few (почти нет)",
+            "exampleEn": "We have a few minutes left, so I can answer two questions.",
+            "exampleRu": "У нас осталось несколько минут, так что я успею ответить на два вопроса."
+          },
+          {
+            "kind": "-",
+            "labelRu": "Неисчисляемые (нельзя считать)",
+            "pattern": "much / a little (немного, хватит) / little (почти нет)",
+            "exampleEn": "There isn't much luggage, and we still have a little time.",
+            "exampleRu": "Багажа немного, и у нас ещё есть чуть-чуть времени."
+          },
+          {
+            "kind": "short",
+            "labelRu": "Слова-ловушки (всегда ед. ч., без a/an)",
+            "pattern": "advice / information / luggage / furniture / news",
+            "exampleEn": "The news is good, and he gave me some useful advice.",
+            "exampleRu": "Новость хорошая, и он дал мне полезный совет."
+          }
+        ],
+        "minimalPairs": [
+          {
+            "leftEn": "I have a few close friends here.",
+            "leftRu": "У меня здесь есть несколько близких друзей (позитивно: хватает!).",
+            "rightEn": "I have few close friends here.",
+            "rightRu": "У меня здесь почти нет близких друзей (негативно: мало).",
+            "diffRu": "Артикль «a» в a few / a little полностью меняет настроение: с «a» = «немного, но достаточно», без «a» = «катастрофически мало»."
+          },
+          {
+            "leftEn": "Coffee keeps me awake.",
+            "leftRu": "Кофе (вообще как напиток) бодрит меня.",
+            "rightEn": "The coffee in this cafe is amazing.",
+            "rightRu": "Кофе именно в этом кафе потрясающий.",
+            "diffRu": "Для общих понятий во множественном числе или неисчисляемых артикль не нужен (Ø), а при конкретизации появляется the."
+          },
+          {
+            "leftEn": "How many bags are you taking?",
+            "leftRu": "Сколько сумок ты берёшь? (bags — исчисляемое)",
+            "rightEn": "How much luggage are you taking?",
+            "rightRu": "Сколько багажа ты берёшь? (luggage — неисчисляемое)",
+            "diffRu": "Смысл почти одинаковый, но слово luggage в английском неисчисляемое, поэтому требует much и не имеет формы luggages."
+          }
+        ],
+        "annotatedExamples": [
+          {
+            "contextTag": "Профессия",
+            "sentenceEn": "My sister is an engineer, and her husband is a chef.",
+            "translationRu": "Моя сестра — инженер, а её муж — шеф-повар.",
+            "highlight": "an engineer",
+            "whyRu": "Перед названием профессии в единственном числе артикль a/an обязателен (an — перед гласным звуком)."
+          },
+          {
+            "contextTag": "Неисчисляемое",
+            "sentenceEn": "Could you give me some practical advice before the briefing?",
+            "translationRu": "Не мог бы ты дать мне практический совет перед брифингом?",
+            "highlight": "some practical advice",
+            "whyRu": "Advice нельзя употребить с артиклем an — используют some advice или a piece of advice."
+          },
+          {
+            "contextTag": "Единственное число",
+            "sentenceEn": "The news about the new metro line is really encouraging.",
+            "translationRu": "Новость о новой ветке метро очень обнадёживающая.",
+            "highlight": "The news",
+            "whyRu": "Слово news оканчивается на -s, но грамматически оно всегда единственного числа (is, а не are)."
+          },
+          {
+            "contextTag": "Отрицательный оттенок",
+            "sentenceEn": "There is very little furniture in the flat, so it echoes.",
+            "translationRu": "В квартире очень мало мебели, поэтому в ней эхо.",
+            "highlight": "very little furniture",
+            "whyRu": "Furniture неисчисляемое; little без артикля подчёркивает нехватку."
+          },
+          {
+            "contextTag": "Позитивный оттенок",
+            "sentenceEn": "Don't worry, we still have a little patience and a few extra chairs.",
+            "translationRu": "Не переживай, у нас ещё есть немного терпения и несколько запасных стульев.",
+            "highlight": "a little patience",
+            "whyRu": "Оба выражения показывают «немного, но достаточно»: a little с неисчисляемым patience, a few с исчисляемым chairs."
+          }
+        ]
+      }
     }
   ],
   "lexemes": [
@@ -108,7 +333,10 @@
       "exampleEn": "Workers must wear a helmet on the site.",
       "exampleRu": "Рабочие обязаны носить каску на объекте.",
       "cefr": "B1",
-      "tags": ["safety", "modals"]
+      "tags": [
+        "safety",
+        "modals"
+      ]
     },
     {
       "id": "ma-lex-tie",
@@ -119,7 +347,10 @@
       "exampleEn": "You don't have to wear a tie here.",
       "exampleRu": "Здесь необязательно носить галстук.",
       "cefr": "B1",
-      "tags": ["clothes", "modals"]
+      "tags": [
+        "clothes",
+        "modals"
+      ]
     },
     {
       "id": "ma-lex-entrance",
@@ -130,7 +361,10 @@
       "exampleEn": "You mustn't block the emergency entrance.",
       "exampleRu": "Нельзя загораживать аварийный вход.",
       "cefr": "B1",
-      "tags": ["rules", "modals"]
+      "tags": [
+        "rules",
+        "modals"
+      ]
     },
     {
       "id": "ma-lex-badge",
@@ -141,7 +375,10 @@
       "exampleEn": "Everyone has to show a badge at the gate.",
       "exampleRu": "Все обязаны предъявлять пропуск на входе.",
       "cefr": "B1",
-      "tags": ["office", "modals"]
+      "tags": [
+        "office",
+        "modals"
+      ]
     },
     {
       "id": "ma-lex-exhausted",
@@ -152,7 +389,10 @@
       "exampleEn": "You must be exhausted after that flight.",
       "exampleRu": "Ты, должно быть, измотан после такого перелёта.",
       "cefr": "B1",
-      "tags": ["feelings", "deduction"]
+      "tags": [
+        "feelings",
+        "deduction"
+      ]
     },
     {
       "id": "ma-lex-password",
@@ -163,7 +403,10 @@
       "exampleEn": "You mustn't share your password with anyone.",
       "exampleRu": "Нельзя никому сообщать свой пароль.",
       "cefr": "B1",
-      "tags": ["security", "modals"]
+      "tags": [
+        "security",
+        "modals"
+      ]
     },
     {
       "id": "ma-lex-advice",
@@ -174,7 +417,10 @@
       "exampleEn": "She gave me useful advice about the trip.",
       "exampleRu": "Она дала мне полезный совет о поездке.",
       "cefr": "B1",
-      "tags": ["uncountable", "articles"]
+      "tags": [
+        "uncountable",
+        "articles"
+      ]
     },
     {
       "id": "ma-lex-luggage",
@@ -185,7 +431,10 @@
       "exampleEn": "We don't have much luggage this time.",
       "exampleRu": "В этот раз у нас немного багажа.",
       "cefr": "B1",
-      "tags": ["travel", "quantifiers"]
+      "tags": [
+        "travel",
+        "quantifiers"
+      ]
     },
     {
       "id": "ma-lex-patience",
@@ -196,7 +445,10 @@
       "exampleEn": "Teaching kids requires a lot of patience.",
       "exampleRu": "Обучение детей требует большого терпения.",
       "cefr": "B1",
-      "tags": ["uncountable", "quantifiers"]
+      "tags": [
+        "uncountable",
+        "quantifiers"
+      ]
     },
     {
       "id": "ma-lex-architect",
@@ -207,7 +459,10 @@
       "exampleEn": "Her brother is an architect in Berlin.",
       "exampleRu": "Её брат — архитектор в Берлине.",
       "cefr": "B1",
-      "tags": ["jobs", "articles"]
+      "tags": [
+        "jobs",
+        "articles"
+      ]
     },
     {
       "id": "ma-lex-briefing",
@@ -218,7 +473,108 @@
       "exampleEn": "Few people attended the early briefing.",
       "exampleRu": "Мало кто пришёл на ранний брифинг.",
       "cefr": "B1",
-      "tags": ["work", "quantifiers"]
+      "tags": [
+        "work",
+        "quantifiers"
+      ]
+    },
+    {
+      "id": "ma-lex-information",
+      "lemma": "information",
+      "pos": "noun",
+      "translationRu": "информация (неисчисл.)",
+      "ipa": "/ˌɪn.fəˈmeɪ.ʃən/",
+      "exampleEn": "We need more information before making a decision.",
+      "exampleRu": "Нам нужно больше информации, прежде чем принимать решение.",
+      "cefr": "B1",
+      "tags": [
+        "uncountable",
+        "articles"
+      ]
+    },
+    {
+      "id": "ma-lex-furniture",
+      "lemma": "furniture",
+      "pos": "noun",
+      "translationRu": "мебель (неисчисл.)",
+      "ipa": "/ˈfɜː.nɪ.tʃə/",
+      "exampleEn": "There is very little furniture in the new studio.",
+      "exampleRu": "В новой студии очень мало мебели.",
+      "cefr": "B1",
+      "tags": [
+        "uncountable",
+        "home"
+      ]
+    },
+    {
+      "id": "ma-lex-news",
+      "lemma": "news",
+      "pos": "noun",
+      "translationRu": "новости (неисчисл., ед. ч.)",
+      "ipa": "/njuːz/",
+      "exampleEn": "The news about the grant is very encouraging.",
+      "exampleRu": "Новость о гранте очень обнадёживающая.",
+      "cefr": "B1",
+      "tags": [
+        "uncountable",
+        "articles"
+      ]
+    },
+    {
+      "id": "ma-lex-engineer",
+      "lemma": "engineer",
+      "pos": "noun",
+      "translationRu": "инженер",
+      "ipa": "/ˌen.dʒɪˈnɪə/",
+      "exampleEn": "My sister is an engineer at a solar startup.",
+      "exampleRu": "Моя сестра — инженер в стартапе солнечной энергетики.",
+      "cefr": "A2",
+      "tags": [
+        "professions",
+        "articles"
+      ]
+    },
+    {
+      "id": "ma-lex-uniform",
+      "lemma": "uniform",
+      "pos": "noun",
+      "translationRu": "форма, униформа",
+      "ipa": "/ˈjuː.nɪ.fɔːm/",
+      "exampleEn": "Employees do not have to wear a uniform on Fridays.",
+      "exampleRu": "По пятницам сотрудникам необязательно носить форму.",
+      "cefr": "B1",
+      "tags": [
+        "modals",
+        "work"
+      ]
+    },
+    {
+      "id": "ma-lex-asleep",
+      "lemma": "asleep",
+      "pos": "adj",
+      "translationRu": "спящий",
+      "ipa": "/əˈsliːp/",
+      "exampleEn": "All the lights are off — they must be asleep already.",
+      "exampleRu": "Весь свет выключен — они, должно быть, уже спят.",
+      "cefr": "B1",
+      "tags": [
+        "deduction",
+        "modals"
+      ]
+    },
+    {
+      "id": "ma-lex-parking",
+      "lemma": "parking",
+      "pos": "noun",
+      "translationRu": "парковка",
+      "ipa": "/ˈpɑː.kɪŋ/",
+      "exampleEn": "You must not park in front of the emergency gate.",
+      "exampleRu": "Нельзя парковаться перед воротами аварийного выезда.",
+      "cefr": "B1",
+      "tags": [
+        "modals",
+        "rules"
+      ]
     }
   ],
   "drills": [
@@ -226,7 +582,9 @@
       "id": "ma-cloze-01",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-tie"],
+      "lexemeIds": [
+        "ma-lex-tie"
+      ],
       "difficulty": 1,
       "promptRu": "Выбери верную форму: в офисе нет дресс-кода по пятницам.",
       "sentenceBefore": "It's casual Friday, so you",
@@ -257,7 +615,9 @@
       "id": "ma-cloze-02",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-exhausted"],
+      "lexemeIds": [
+        "ma-lex-exhausted"
+      ],
       "difficulty": 2,
       "promptRu": "Выбери логическую догадку: подруга только что вернулась после 12-часового перелёта.",
       "sentenceBefore": "You worked all night and flew for twelve hours — you",
@@ -288,7 +648,9 @@
       "id": "ma-cloze-03",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-luggage"],
+      "lexemeIds": [
+        "ma-lex-luggage"
+      ],
       "difficulty": 1,
       "promptRu": "Выбери правильный квантификатор для неисчисляемого слова luggage.",
       "sentenceBefore": "We travel light, so we don't have",
@@ -319,7 +681,9 @@
       "id": "ma-cloze-04",
       "type": "contrast_cloze",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-briefing"],
+      "lexemeIds": [
+        "ma-lex-briefing"
+      ],
       "difficulty": 2,
       "promptRu": "Подчеркни нехватку: на ранний брифинг почти никто не пришёл.",
       "sentenceBefore": "Unfortunately,",
@@ -350,7 +714,9 @@
       "id": "ma-morph-01",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-password"],
+      "lexemeIds": [
+        "ma-lex-password"
+      ],
       "difficulty": 1,
       "promptRu": "Вырази строгий запрет через mustn't.",
       "hintRu": "Начни с You mustn't...",
@@ -367,7 +733,9 @@
       "id": "ma-morph-02",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-badge"],
+      "lexemeIds": [
+        "ma-lex-badge"
+      ],
       "difficulty": 2,
       "promptRu": "Сделай предложение отрицательным (по смыслу: «необязательно»).",
       "hintRu": "Используй don't have to.",
@@ -384,59 +752,119 @@
       "id": "ma-morph-03",
       "type": "morph_drill",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-architect"],
+      "lexemeIds": [
+        "ma-lex-architect"
+      ],
       "difficulty": 1,
       "promptRu": "Вставь нужный артикль перед профессией.",
       "hintRu": "Слово architect начинается с гласного звука.",
       "instructionRu": "Добавь артикль",
       "sourceSentence": "Her brother is ___ architect.",
       "canonicalAnswer": "Her brother is an architect.",
-      "acceptedAnswers": ["Her brother is an architect."],
+      "acceptedAnswers": [
+        "Her brother is an architect."
+      ],
       "explanationRu": "Перед названием профессии в единственном числе всегда нужен неопределённый артикль (an перед гласным звуком)."
     },
     {
       "id": "ma-tile-01",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-entrance"],
+      "lexemeIds": [
+        "ma-lex-entrance"
+      ],
       "difficulty": 1,
       "promptRu": "Собери фразу: «Нельзя парковаться у входа.»",
-      "correctSequence": ["You", "mustn't", "park", "near", "the", "entrance"],
-      "distractors": ["don't", "to", "a"],
+      "correctSequence": [
+        "You",
+        "mustn't",
+        "park",
+        "near",
+        "the",
+        "entrance"
+      ],
+      "distractors": [
+        "don't",
+        "to",
+        "a"
+      ],
       "explanationRu": "Запрет → mustn't + V1 без частицы to; конкретный вход → the entrance."
     },
     {
       "id": "ma-tile-02",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-helmet"],
+      "lexemeIds": [
+        "ma-lex-helmet"
+      ],
       "difficulty": 2,
       "promptRu": "Собери фразу: «Он точно не может быть на работе без каски.»",
-      "correctSequence": ["He", "can't", "be", "working", "without", "a", "helmet"],
-      "distractors": ["mustn't", "to", "the"],
+      "correctSequence": [
+        "He",
+        "can't",
+        "be",
+        "working",
+        "without",
+        "a",
+        "helmet"
+      ],
+      "distractors": [
+        "mustn't",
+        "to",
+        "the"
+      ],
       "explanationRu": "Уверенная отрицательная догадка («не может быть») передаётся через can't be."
     },
     {
       "id": "ma-tile-03",
       "type": "tile_builder",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-patience"],
+      "lexemeIds": [
+        "ma-lex-patience"
+      ],
       "difficulty": 2,
       "promptRu": "Собери фразу: «Эта работа требует много терпения.»",
-      "correctSequence": ["This", "job", "needs", "a", "lot", "of", "patience"],
-      "distractors": ["many", "few", "the"],
+      "correctSequence": [
+        "This",
+        "job",
+        "needs",
+        "a",
+        "lot",
+        "of",
+        "patience"
+      ],
+      "distractors": [
+        "many",
+        "few",
+        "the"
+      ],
       "explanationRu": "Patience — неисчисляемое существительное; a lot of универсально работает в утверждениях."
     },
     {
       "id": "ma-error-01",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-badge"],
+      "lexemeIds": [
+        "ma-lex-badge"
+      ],
       "difficulty": 2,
       "promptRu": "Найди ошибку в правиле с модальным глаголом.",
-      "tokens": ["That", "mustn't", "be", "Mark;", "he", "is", "in", "Tokyo."],
+      "tokens": [
+        "That",
+        "mustn't",
+        "be",
+        "Mark;",
+        "he",
+        "is",
+        "in",
+        "Tokyo."
+      ],
       "errorIndex": 1,
-      "correctionOptions": ["can't", "don't", "hasn't"],
+      "correctionOptions": [
+        "can't",
+        "don't",
+        "hasn't"
+      ],
       "correctCorrection": "can't",
       "correctionExplanations": {
         "don't": "don't не используется перед be для выражения догадки.",
@@ -448,12 +876,26 @@
       "id": "ma-error-02",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-advice"],
+      "lexemeIds": [
+        "ma-lex-advice"
+      ],
       "difficulty": 1,
       "promptRu": "Найди ошибку с артиклем.",
-      "tokens": ["He", "gave", "me", "an", "useful", "advice", "yesterday."],
+      "tokens": [
+        "He",
+        "gave",
+        "me",
+        "an",
+        "useful",
+        "advice",
+        "yesterday."
+      ],
       "errorIndex": 3,
-      "correctionOptions": ["some", "many", "few"],
+      "correctionOptions": [
+        "some",
+        "many",
+        "few"
+      ],
       "correctCorrection": "some",
       "correctionExplanations": {
         "many": "advice неисчисляемое, many с ним не употребляется.",
@@ -465,12 +907,26 @@
       "id": "ma-error-03",
       "type": "error_spotting",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-luggage"],
+      "lexemeIds": [
+        "ma-lex-luggage"
+      ],
       "difficulty": 2,
       "promptRu": "Найди неверный квантификатор.",
-      "tokens": ["How", "many", "luggage", "are", "you", "taking", "today?"],
+      "tokens": [
+        "How",
+        "many",
+        "luggage",
+        "are",
+        "you",
+        "taking",
+        "today?"
+      ],
       "errorIndex": 1,
-      "correctionOptions": ["much", "few", "several"],
+      "correctionOptions": [
+        "much",
+        "few",
+        "several"
+      ],
       "correctCorrection": "much",
       "correctionExplanations": {
         "few": "few используется только с исчисляемыми существительными.",
@@ -482,7 +938,9 @@
       "id": "ma-trans-01",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-tie"],
+      "lexemeIds": [
+        "ma-lex-tie"
+      ],
       "difficulty": 1,
       "promptRu": "Переведи на английский.",
       "hintRu": "«необязательно» = don't have to.",
@@ -498,27 +956,398 @@
       "id": "ma-trans-02",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_modals_obligation_deduction",
-      "lexemeIds": ["ma-lex-exhausted"],
+      "lexemeIds": [
+        "ma-lex-exhausted"
+      ],
       "difficulty": 2,
       "promptRu": "Переведи на английский (уверенная догадка).",
       "hintRu": "Используй must be.",
       "sourceRu": "Ты, должно быть, измотан.",
       "canonicalAnswer": "You must be exhausted.",
-      "acceptedAnswers": ["You must be exhausted."],
+      "acceptedAnswers": [
+        "You must be exhausted."
+      ],
       "explanationRu": "must be передаёт логическую уверенность в настоящем."
     },
     {
       "id": "ma-trans-03",
       "type": "micro_translate",
       "grammarNodeId": "gram_b1_articles_quantifiers",
-      "lexemeIds": ["ma-lex-advice"],
+      "lexemeIds": [
+        "ma-lex-advice"
+      ],
       "difficulty": 2,
       "promptRu": "Переведи на английский (без артикля a!).",
       "hintRu": "Используй some advice.",
       "sourceRu": "Мне нужно немного совета.",
       "canonicalAnswer": "I need some advice.",
-      "acceptedAnswers": ["I need some advice.", "I need a little advice."],
+      "acceptedAnswers": [
+        "I need some advice.",
+        "I need a little advice."
+      ],
       "explanationRu": "Advice неисчисляемое — ставим some или a little, но не a/an."
+    },
+    {
+      "id": "ma-cloze-05",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-asleep"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери модальный глагол для уверенной логической догадки (95% уверенности).",
+      "hintRu": "Свет везде выключен, машина у дома — логичный вывод «должно быть».",
+      "explanationRu": "Уверенная положительная догадка выражается через must be, а отрицательная («не может быть») — через can’t be.",
+      "sentenceBefore": "All the lights are off and the house is silent — they ",
+      "sentenceAfter": " asleep already.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "must be",
+          "isCorrect": true,
+          "explanationRu": "Must be выражает почти полную уверенность на основе фактов (выключенный свет и тишина)."
+        },
+        {
+          "id": "opt-2",
+          "text": "have to be",
+          "isCorrect": false,
+          "explanationRu": "Have to выражает обязанность, а для логической догадки используется must be."
+        },
+        {
+          "id": "opt-3",
+          "text": "mustn't be",
+          "isCorrect": false,
+          "explanationRu": "Mustn’t выражает запрет, а не догадку."
+        }
+      ]
+    },
+    {
+      "id": "ma-cloze-06",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-patience"
+      ],
+      "difficulty": 2,
+      "promptRu": "Выбери квантификатор со значением «немного, но достаточно» для неисчисляемого слова.",
+      "hintRu": "Time — неисчисляемое; нужен позитивный оттенок («ещё немного времени есть»).",
+      "explanationRu": "Для неисчисляемых существительных с позитивным значением («немного, хватит») используется a little, а little (без a) означает «почти нет».",
+      "sentenceBefore": "Don't rush! We still have ",
+      "sentenceAfter": " time before the train leaves.",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "a little",
+          "isCorrect": true,
+          "explanationRu": "A little ставится перед неисчисляемым time и передаёт оттенок «немного, но достаточно»."
+        },
+        {
+          "id": "opt-2",
+          "text": "a few",
+          "isCorrect": false,
+          "explanationRu": "A few используется только с исчисляемыми существительными во множественном числе (a few minutes)."
+        },
+        {
+          "id": "opt-3",
+          "text": "many",
+          "isCorrect": false,
+          "explanationRu": "Many не употребляется с неисчисляемым существительным time."
+        }
+      ]
+    },
+    {
+      "id": "ma-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-uniform"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перестрой в отрицание «необязательно» (отсутствие необходимости, а не запрет!).",
+      "hintRu": "Для «необязательно» используй don’t have to (а не mustn’t).",
+      "explanationRu": "Отсутствие обязанности передаётся через don’t have to: We don’t have to wear a uniform on Fridays.",
+      "sourceSentence": "We have to wear a uniform on Fridays.",
+      "instructionRu": "Сделай отрицание со значением «нам необязательно носить форму по пятницам».",
+      "canonicalAnswer": "We don't have to wear a uniform on Fridays.",
+      "acceptedAnswers": [
+        "We don't have to wear a uniform on Fridays.",
+        "We do not have to wear a uniform on Fridays."
+      ]
+    },
+    {
+      "id": "ma-morph-05",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-engineer"
+      ],
+      "difficulty": 1,
+      "promptRu": "Исправь и дополни фразу с профессией правильным артиклем.",
+      "hintRu": "Перед гласным звуком в engineer нужен артикль an.",
+      "explanationRu": "Перед названием профессии в единственном числе обязателен неопределённый артикль; engineer начинается с гласного звука → an engineer.",
+      "sourceSentence": "My brother is engineer.",
+      "instructionRu": "Добавь правильный артикль перед профессией.",
+      "canonicalAnswer": "My brother is an engineer.",
+      "acceptedAnswers": [
+        "My brother is an engineer."
+      ]
+    },
+    {
+      "id": "ma-morph-06",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-information"
+      ],
+      "difficulty": 2,
+      "promptRu": "Перепиши фразу так, чтобы исчисляемое слово details заменить на неисчисляемое information.",
+      "hintRu": "Вместо many details поставь much information.",
+      "explanationRu": "Information — неисчисляемое существительное, поэтому в отрицании вместо many нужен квантификатор much.",
+      "sourceSentence": "We don't have many details yet.",
+      "instructionRu": "Замени details на information и подбери правильный квантификатор.",
+      "canonicalAnswer": "We don't have much information yet.",
+      "acceptedAnswers": [
+        "We don't have much information yet.",
+        "We do not have much information yet."
+      ]
+    },
+    {
+      "id": "ma-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-parking"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери строгий запрет: «Вам нельзя парковаться у входа».",
+      "hintRu": "Строгий запрет выражается через mustn’t (а не don’t have to).",
+      "explanationRu": "Для строгого запрета используется mustn’t + V1: You mustn’t park near the entrance.",
+      "correctSequence": [
+        "You",
+        "mustn't",
+        "park",
+        "near",
+        "the",
+        "entrance."
+      ],
+      "distractors": [
+        "don't",
+        "to"
+      ]
+    },
+    {
+      "id": "ma-tile-05",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-furniture"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери предложение с неисчисляемым furniture: «В комнате очень мало мебели».",
+      "hintRu": "Furniture — неисчисляемое в единственном числе: There is very little furniture.",
+      "explanationRu": "С неисчисляемым furniture используется единственное число (is) и квантификатор little, а не few.",
+      "correctSequence": [
+        "There",
+        "is",
+        "very",
+        "little",
+        "furniture",
+        "in",
+        "the",
+        "room."
+      ],
+      "distractors": [
+        "are",
+        "few"
+      ]
+    },
+    {
+      "id": "ma-tile-06",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-news"
+      ],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Мне нужно несколько минут, чтобы прочитать новости».",
+      "hintRu": "Minutes — исчисляемое во множественном числе → a few minutes.",
+      "explanationRu": "Перед исчисляемым minutes ставится a few, а перед конкретными новостями — the news.",
+      "correctSequence": [
+        "I",
+        "need",
+        "a",
+        "few",
+        "minutes",
+        "to",
+        "read",
+        "the",
+        "news."
+      ],
+      "distractors": [
+        "little",
+        "an"
+      ]
+    },
+    {
+      "id": "ma-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-tie"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди смысловую ошибку: вход бесплатный, значит платить НЕОБЯЗАТЕЛЬНО (а не запрещено).",
+      "hintRu": "Mustn’t означает «строго запрещено», а «необязательно» — don’t have to.",
+      "explanationRu": "Классическая ловушка: «не нужно платить» переводится через don’t have to, а mustn’t означает строгий запрет.",
+      "tokens": [
+        "The",
+        "museum",
+        "is",
+        "free",
+        "today,",
+        "so",
+        "you",
+        "mustn't",
+        "pay."
+      ],
+      "errorIndex": 7,
+      "correctionOptions": [
+        "don't have to",
+        "can't",
+        "must"
+      ],
+      "correctCorrection": "don't have to",
+      "correctionExplanations": {
+        "don't have to": "Don’t have to точно передаёт отсутствие обязанности («необязательно платить»).",
+        "can't": "Can’t означает «не можешь / запрещено», что искажает смысл.",
+        "must": "Must означает прямо противоположное — обязанность заплатить."
+      }
+    },
+    {
+      "id": "ma-error-05",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-password"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди лишнее слово после модального глагола must.",
+      "hintRu": "После must никогда не ставится частица to.",
+      "explanationRu": "После модальных глаголов (must, can, might) глагол идёт без частицы to: must change.",
+      "tokens": [
+        "Every",
+        "user",
+        "must",
+        "to",
+        "change",
+        "their",
+        "password",
+        "today."
+      ],
+      "errorIndex": 2,
+      "errorEndIndex": 4,
+      "correctionOptions": [
+        "must change",
+        "has change",
+        "must changing"
+      ],
+      "correctCorrection": "must change",
+      "correctionExplanations": {
+        "must change": "После модального must всегда ставится чистый инфинитив без to.",
+        "has change": "С конструкцией have to частица to наоборот обязательна (has to change).",
+        "must changing": "После must нельзя ставить форму с -ing."
+      }
+    },
+    {
+      "id": "ma-error-06",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-news"
+      ],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в числе глагола при существительном news.",
+      "hintRu": "News в английском — неисчисляемое существительное единственного числа.",
+      "explanationRu": "Несмотря на букву -s на конце, news всегда согласуется с глаголом в единственном числе (is, а не are).",
+      "tokens": [
+        "The",
+        "news",
+        "about",
+        "the",
+        "project",
+        "are",
+        "really",
+        "good."
+      ],
+      "errorIndex": 5,
+      "correctionOptions": [
+        "is",
+        "were",
+        "be"
+      ],
+      "correctCorrection": "is",
+      "correctionExplanations": {
+        "is": "News — неисчисляемое существительное единственного числа, поэтому нужен глагол is.",
+        "were": "Were также относится ко множественному числу и не подходит к news.",
+        "be": "В предложении нужен спрягаемый глагол is, а не инфинитив be."
+      }
+    },
+    {
+      "id": "ma-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_modals_obligation_deduction",
+      "lexemeIds": [
+        "ma-lex-asleep"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи уверенную отрицательную догадку («Не может быть, что...»).",
+      "hintRu": "Для «не может быть» используй can’t be (а не mustn’t be).",
+      "explanationRu": "Отрицательная логическая догадка выражается только через can’t be: He can’t be asleep yet.",
+      "sourceRu": "Не может быть, что он уже спит.",
+      "canonicalAnswer": "He can't be asleep already.",
+      "acceptedAnswers": [
+        "He can't be asleep already.",
+        "He cannot be asleep already.",
+        "He can't be asleep yet.",
+        "He cannot be asleep yet."
+      ]
+    },
+    {
+      "id": "ma-trans-05",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-engineer"
+      ],
+      "difficulty": 1,
+      "promptRu": "Переведи фразу с профессией (не забудь артикль!).",
+      "hintRu": "Перед профессией в ед. ч. нужен артикль a/an.",
+      "explanationRu": "В английском перед профессией в единственном числе обязательно ставится a/an: She is an engineer.",
+      "sourceRu": "Она инженер.",
+      "canonicalAnswer": "She is an engineer.",
+      "acceptedAnswers": [
+        "She is an engineer.",
+        "She's an engineer."
+      ]
+    },
+    {
+      "id": "ma-trans-06",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b1_articles_quantifiers",
+      "lexemeIds": [
+        "ma-lex-information"
+      ],
+      "difficulty": 2,
+      "promptRu": "Переведи фразу с неисчисляемым словом information.",
+      "hintRu": "Не добавляй артикль an и не ставь many перед information.",
+      "explanationRu": "Information — неисчисляемое, поэтому используется some information (или без артикля), без окончания -s.",
+      "sourceRu": "Мне нужно немного информации.",
+      "canonicalAnswer": "I need some information.",
+      "acceptedAnswers": [
+        "I need some information.",
+        "I need a little information.",
+        "I need a bit of information."
+      ]
     }
   ],
   "dialogues": [
@@ -526,8 +1355,14 @@
       "id": "dlg-b1-office-rules",
       "title": "Первый день в новом офисе",
       "contextRu": "HR-менеджер объясняет новичку правила безопасности и дресс-кода.",
-      "grammarNodeIds": ["gram_b1_modals_obligation_deduction"],
-      "lexemeIds": ["ma-lex-badge", "ma-lex-tie", "ma-lex-password"],
+      "grammarNodeIds": [
+        "gram_b1_modals_obligation_deduction"
+      ],
+      "lexemeIds": [
+        "ma-lex-badge",
+        "ma-lex-tie",
+        "ma-lex-password"
+      ],
       "turns": [
         {
           "id": "t1",
@@ -577,7 +1412,10 @@
           "gap": {
             "mode": "input",
             "canonicalAnswer": "mustn't",
-            "acceptedAnswers": ["mustn't", "must not"],
+            "acceptedAnswers": [
+              "mustn't",
+              "must not"
+            ],
             "hintRu": "Строгий запрет = m...",
             "explanationRu": "Строгий запрет передаётся через mustn't (must not)."
           }
@@ -588,8 +1426,14 @@
       "id": "dlg-b1-packing-trip",
       "title": "Сборы в командировку",
       "contextRu": "Двое коллег проверяют багаж и время перед выездом в аэропорт.",
-      "grammarNodeIds": ["gram_b1_articles_quantifiers"],
-      "lexemeIds": ["ma-lex-luggage", "ma-lex-advice", "ma-lex-architect"],
+      "grammarNodeIds": [
+        "gram_b1_articles_quantifiers"
+      ],
+      "lexemeIds": [
+        "ma-lex-luggage",
+        "ma-lex-advice",
+        "ma-lex-architect"
+      ],
       "turns": [
         {
           "id": "t1",
@@ -625,7 +1469,9 @@
           "gap": {
             "mode": "input",
             "canonicalAnswer": "much",
-            "acceptedAnswers": ["much"],
+            "acceptedAnswers": [
+              "much"
+            ],
             "hintRu": "luggage — неисчисляемое существительное.",
             "explanationRu": "В отрицании с неисчисляемым luggage используем much."
           }
@@ -643,6 +1489,95 @@
           "speakerName": "Аня",
           "textEn": "Will do! Let's grab a coffee at the airport.",
           "textRu": "Сделаю! Давай возьмём кофе в аэропорту."
+        }
+      ]
+    },
+    {
+      "id": "dlg-b1-new-apartment",
+      "title": "Просмотр новой квартиры: правила и обстановка",
+      "contextRu": "Арендатор и агент осматривают квартиру, обсуждая правила дома и мебель.",
+      "grammarNodeIds": [
+        "gram_b1_modals_obligation_deduction",
+        "gram_b1_articles_quantifiers"
+      ],
+      "lexemeIds": [
+        "ma-lex-furniture",
+        "ma-lex-parking",
+        "ma-lex-information"
+      ],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Victor",
+          "textEn": "The living room is huge, though there is very ___ furniture right now.",
+          "textRu": "Гостиная огромная, хотя мебели сейчас совсем мало.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Furniture — неисчисляемое существительное.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "little",
+                "isCorrect": true,
+                "feedbackRu": "С неисчисляемым furniture используется little (а не few)."
+              },
+              {
+                "id": "o2",
+                "text": "few",
+                "isCorrect": false,
+                "feedbackRu": "Few ставится только перед исчисляемыми существительными во множественном числе."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Clara",
+          "textEn": "True, you ___ buy a sofa if you already have one — the owner is flexible.",
+          "textRu": "Верно, вам необязательно покупать диван, если у вас уже есть свой — владелец гибкий.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Смысл «необязательно» (отсутствие необходимости).",
+            "options": [
+              {
+                "id": "o1",
+                "text": "don't have to",
+                "isCorrect": true,
+                "feedbackRu": "Don’t have to выражает отсутствие обязанности («необязательно»)."
+              },
+              {
+                "id": "o2",
+                "text": "mustn't",
+                "isCorrect": false,
+                "feedbackRu": "Mustn’t означало бы строгий запрет на покупку дивана."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Victor",
+          "textEn": "And what about parking? Could you send me some ___ about the garage?",
+          "textRu": "А что насчёт парковки? Могли бы вы прислать мне информацию о гараже?",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "information",
+            "acceptedAnswers": [
+              "information"
+            ],
+            "hintRu": "Неисчисляемое существительное «информация» (без -s).",
+            "explanationRu": "Слово information неисчисляемое и никогда не имеет формы множественного числа informations."
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Clara",
+          "textEn": "Of course! Just remember tenants mustn't block the emergency gate.",
+          "textRu": "Конечно! Только помните, что жильцам строго запрещено перекрывать аварийный выезд."
         }
       ]
     }

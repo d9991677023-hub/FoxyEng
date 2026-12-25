@@ -20,6 +20,7 @@ import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
 import type { DrillTemplate, DrillType } from '@/content/schemas';
 import { audioService } from '@/core/audio/audioService';
+import { resolveErrorSpottingSentence } from '@/core/evaluator/checker';
 import {
   formatIntervalRu,
   RATING_LABELS_RU,
@@ -71,9 +72,7 @@ function getSpeakableText(drill: DrillTemplate): string {
     case 'tile_builder':
       return drill.correctSequence.join(' ');
     case 'error_spotting':
-      return drill.tokens
-        .map((t, idx) => (idx === drill.errorIndex ? drill.correctCorrection : t))
-        .join(' ');
+      return resolveErrorSpottingSentence(drill);
   }
 }
 
@@ -280,7 +279,7 @@ export function SessionView() {
       {currentItem.stage === 'micro_rule' ? (
         <div key={currentItem.uid} className="animate-item-in flex flex-1 flex-col gap-5">
           <div className="flex-1">
-            <GrammarRuleCard node={currentItem.grammarNode} />
+            <GrammarRuleCard node={currentItem.grammarNode} defaultMode="auto" />
           </div>
           <div className="sticky bottom-0 -mx-4 mt-auto border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
             <Button
@@ -533,7 +532,7 @@ export function SessionView() {
                   <SheetTitle className="text-base">Подсказка по правилу</SheetTitle>
                 </SheetHeader>
                 <SheetPanel className="px-4 pb-6 pt-2 sm:px-6">
-                  <GrammarRuleCard node={currentDrillGrammarNode} />
+                  <GrammarRuleCard node={currentDrillGrammarNode} defaultMode="compact" />
                 </SheetPanel>
               </SheetPopup>
             </Sheet>

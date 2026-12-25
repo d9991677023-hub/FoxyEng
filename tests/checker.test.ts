@@ -1,7 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadPacks } from '../src/content/loader';
 import type { DrillTemplate } from '../src/content/schemas';
-import { buildWordDiff, checkDrillAnswer } from '../src/core/evaluator/checker';
+import {
+  buildWordDiff,
+  checkDrillAnswer,
+  resolveErrorSpottingSentence,
+} from '../src/core/evaluator/checker';
 
 let coreDrills: DrillTemplate[] = [];
 
@@ -100,33 +104,83 @@ describe('checker for all 5 drill types', () => {
     expect(fail.diff?.length).toBeGreaterThan(0);
   });
 
-  it('checks error_spotting requiring both correct index and correction with per-option reason', () => {
-    const drill = getDrillByType('error_spotting');
+  it('checks error_spotting for both multi-word constructions and single-word errors', () => {
+    const multiDrill = coreDrills.find(
+      (d): d is Extract<DrillTemplate, { type: 'error_spotting' }> =>
+        d.type === 'error_spotting' && d.errorEndIndex !== undefined
+    );
+    expect(multiDrill).toBeDefined();
 
-    const ok = checkDrillAnswer(drill, {
+    // Exact multi-word span (e.g. "have gone" -> "went")
+    const exactOk = checkDrillAnswer(multiDrill!, {
       type: 'error_spotting',
-      tokenIndex: drill.errorIndex,
-      correction: drill.correctCorrection,
+      tokenIndex: multiDrill!.errorIndex,
+      tokenEndIndex: multiDrill!.errorEndIndex,
+      correction: multiDrill!.correctCorrection,
     });
-    expect(ok.isCorrect).toBe(true);
+    expect(exactOk.isCorrect).toBe(true);
+    expect(exactOk.softWarningRu).toBeUndefined();
+    expect(exactOk.expectedDisplay).toBe('have gone → went');
+    expect(resolveErrorSpottingSentence(multiDrill!)).toBe('We went to Berlin last year.');
 
-    const wrongIndex = checkDrillAnswer(drill, {
+    // Clicking one word inside the multi-word construction ("gone") + right correction -> accepted with softWarningRu
+    const partialOk = checkDrillAnswer(multiDrill!, {
       type: 'error_spotting',
-      tokenIndex: (drill.errorIndex + 1) % drill.tokens.length,
-      correction: drill.correctCorrection,
+      tokenIndex: multiDrill!.errorEndIndex!,
+      correction: multiDrill!.correctCorrection,
     });
-    expect(wrongIndex.isCorrect).toBe(false);
+    expect(partialOk.isCorrect).toBe(true);
+    expect(partialOk.softWarningRu).toContain('have gone');
 
-    const wrongChoice = drill.correctionOptions.find((o) => o !== drill.correctCorrection) ?? 'wrong';
-    const wrongCorrection = checkDrillAnswer(drill, {
+    // Selecting outside the span or too wide a span fails
+    const outOfSpan = checkDrillAnswer(multiDrill!, {
       type: 'error_spotting',
-      tokenIndex: drill.errorIndex,
+      tokenIndex: multiDrill!.errorEndIndex! + 1,
+      correction: multiDrill!.correctCorrection,
+    });
+    expect(outOfSpan.isCorrect).toBe(false);
+
+    const tooWide = checkDrillAnswer(multiDrill!, {
+      type: 'error_spotting',
+      tokenIndex: 0,
+      tokenEndIndex: multiDrill!.errorEndIndex,
+      correction: multiDrill!.correctCorrection,
+    });
+    expect(tooWide.isCorrect).toBe(false);
+
+    const wrongChoice =
+      multiDrill!.correctionOptions.find((o) => o !== multiDrill!.correctCorrection) ?? 'wrong';
+    const wrongCorrection = checkDrillAnswer(multiDrill!, {
+      type: 'error_spotting',
+      tokenIndex: multiDrill!.errorIndex,
+      tokenEndIndex: multiDrill!.errorEndIndex,
       correction: wrongChoice,
     });
     expect(wrongCorrection.isCorrect).toBe(false);
-    if (drill.correctionExplanations?.[wrongChoice]) {
-      expect(wrongCorrection.feedbackRu).toContain(drill.correctionExplanations[wrongChoice]);
+    if (multiDrill!.correctionExplanations?.[wrongChoice]) {
+      expect(wrongCorrection.feedbackRu).toContain(multiDrill!.correctionExplanations[wrongChoice]);
     }
+
+    // Single-word error_spotting still requires exact token index
+    const singleDrill = coreDrills.find(
+      (d): d is Extract<DrillTemplate, { type: 'error_spotting' }> =>
+        d.type === 'error_spotting' && d.errorEndIndex === undefined
+    );
+    expect(singleDrill).toBeDefined();
+    expect(
+      checkDrillAnswer(singleDrill!, {
+        type: 'error_spotting',
+        tokenIndex: singleDrill!.errorIndex,
+        correction: singleDrill!.correctCorrection,
+      }).isCorrect
+    ).toBe(true);
+    expect(
+      checkDrillAnswer(singleDrill!, {
+        type: 'error_spotting',
+        tokenIndex: (singleDrill!.errorIndex + 1) % singleDrill!.tokens.length,
+        correction: singleDrill!.correctCorrection,
+      }).isCorrect
+    ).toBe(false);
   });
 
   it('checks micro_translate accepting multiple valid translations and contractions', () => {
