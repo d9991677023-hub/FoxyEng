@@ -24,6 +24,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
 import { Progress, ProgressTrack, ProgressIndicator } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
+import { HapticOverlay } from '@/components/HapticOverlay';
 import { Mascot } from '@/components/Mascot';
 import { hapticsService } from '@/core/feedback/hapticsService';
 import { detectBrowserIosInstallEligible } from '@/core/pwa/iosInstall';
@@ -311,11 +312,15 @@ export function TodayView() {
         <Button
           size="xl"
           disabled={isSwitchingPacks || drillsCount === 0}
-          onClick={() => startSession()}
+          onClick={() => {
+            hapticsService.trigger('tap');
+            startSession();
+          }}
           className="pressable mt-5 h-auto min-h-13 w-full whitespace-normal rounded-2xl py-3 text-center text-[15px] font-semibold"
         >
           <Play className="h-4 w-4 fill-current" />
           <span>Начать сессию · ~{preset.shortLabelRu}</span>
+          <HapticOverlay disabled={isSwitchingPacks || drillsCount === 0} />
         </Button>
       </Card>
 

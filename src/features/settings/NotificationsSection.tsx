@@ -13,6 +13,7 @@ import {
   Vibrate,
   Volume2,
 } from 'lucide-react';
+import { HapticOverlay } from '@/components/HapticOverlay';
 import { Mascot } from '@/components/Mascot';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -245,23 +246,25 @@ export function NotificationsSection() {
             <AlertTitle className="text-xs font-semibold">
               Push-сервер ещё не подключён в этой сборке
             </AlertTitle>
-            <AlertDescription className="space-y-2 text-xs">
+            <AlertDescription className="min-w-0 space-y-2 text-xs">
               <p>
                 Приложение полностью работает офлайн. Пока можно добавить ежедневное напоминание
                 через системный Календарь (.ics).
               </p>
-              <div>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setIcsOpen(true)}
-                  className="pressable min-h-11 rounded-xl text-xs font-semibold"
-                >
-                  <CalendarPlus className="h-3.5 w-3.5" />
-                  Открыть напоминание через Календарь (.ics)
-                </Button>
-              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  hapticsService.trigger('tap');
+                  setIcsOpen(true);
+                }}
+                className="pressable h-auto min-h-11 w-full whitespace-normal rounded-xl px-3 py-2 text-center text-xs font-semibold leading-snug"
+              >
+                <CalendarPlus className="h-3.5 w-3.5 shrink-0" />
+                <span>Открыть Календарь (.ics)</span>
+                <HapticOverlay />
+              </Button>
             </AlertDescription>
           </Alert>
         )}
@@ -328,6 +331,7 @@ export function NotificationsSection() {
                       <span className="text-[11px] font-normal leading-tight opacity-80">
                         {opt.caption}
                       </span>
+                      <HapticOverlay />
                     </Button>
                   );
                 })}
@@ -409,6 +413,7 @@ export function NotificationsSection() {
                 <Send className="h-4 w-4" />
               )}
               Отправить тестовый пуш
+              <HapticOverlay disabled={isSendingTest} />
             </Button>
           </div>
         )}
@@ -423,7 +428,7 @@ export function NotificationsSection() {
               <div>
                 <div className="text-xs font-semibold text-foreground">Вибрация (Haptics)</div>
                 <div className="text-[11px] text-muted-foreground">
-                  Тактильный отклик на нажатия и ответы (Android и iOS 17.4+ Taptic Engine).
+                  Тактильный отклик на нажатия и ответы (Android и iOS Taptic Engine).
                 </div>
               </div>
             </div>
@@ -464,6 +469,7 @@ export function NotificationsSection() {
           >
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             {feedbackTested ? 'Отклик воспроизведён!' : 'Проверить отклик'}
+            <HapticOverlay />
           </Button>
         </div>
 

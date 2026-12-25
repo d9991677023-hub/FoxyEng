@@ -24,6 +24,7 @@ import {
 import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetHeader, SheetPanel, SheetPopup, SheetTitle } from '@/components/ui/sheet';
+import { HapticOverlay } from '@/components/HapticOverlay';
 import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
 import type { DrillTemplate, DrillType } from '@/content/schemas';
@@ -146,15 +147,20 @@ export function SessionView() {
       return;
     }
     if (!audioService.isSupported()) return;
+    // До проверки ответа не озвучиваем правильный вариант (разрешена только исходная фраза в morph_drill)
+    if (!session?.lastResult && currentItem.drill.type !== 'morph_drill') {
+      return;
+    }
     const text = session?.lastResult
       ? getSpeakableText(currentItem.drill)
       : currentItem.drill.type === 'morph_drill'
         ? currentItem.drill.sourceSentence
-        : getSpeakableText(currentItem.drill);
+        : '';
+    if (!text) return;
     audioService.speak(text, {
       accent: audioAccent,
       rate: audioRate,
-      audioKey: `drill-${currentItem.drill.id}`,
+      audioKey: session?.lastResult ? `drill-${currentItem.drill.id}` : undefined,
     });
   }, [currentItem, session?.lastResult, audioAccent, audioRate]);
 
@@ -549,6 +555,7 @@ export function SessionView() {
                           <span className="tabular-nums text-[11px] font-normal leading-tight opacity-85">
                             {intervalLabel}
                           </span>
+                          <HapticOverlay />
                         </Button>
                       );
                     })}
@@ -575,6 +582,7 @@ export function SessionView() {
                 <kbd className="hidden rounded border border-current/30 bg-black/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold sm:inline-flex">
                   Enter
                 </kbd>
+                <HapticOverlay disabled={session.isCommittingStep} />
               </Button>
               </div>
             </div>

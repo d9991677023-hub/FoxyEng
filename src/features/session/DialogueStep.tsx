@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, FastForward, Info, Lightbulb, MessageCircle, XCircle } from 'lucide-react';
+import { HapticOverlay } from '@/components/HapticOverlay';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -46,14 +47,18 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
     setResultsByTurn((prev) => ({ ...prev, [turn.id]: res }));
   };
 
-  const submitInput = (turn: DialogueTurn, event: FormEvent) => {
-    event.preventDefault();
+  const submitInputTurn = (turn: DialogueTurn) => {
     if (!turn.gap || turn.gap.mode !== 'input' || resultsByTurn[turn.id]) return;
     const text = (inputDrafts[turn.id] ?? '').trim();
     if (!text) return;
     const res = checkDialogueGap(turn.gap, { mode: 'input', text });
     hapticsService.trigger(res.isCorrect ? 'success' : 'error');
     setResultsByTurn((prev) => ({ ...prev, [turn.id]: res }));
+  };
+
+  const submitInput = (turn: DialogueTurn, event: FormEvent) => {
+    event.preventDefault();
+    submitInputTurn(turn);
   };
 
   const handleContinue = () => {
@@ -101,6 +106,8 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
             const result = resultsByTurn[turn.id];
             const [before = '', after = ''] = turn.textEn.split('___');
             const resolvedText = getResolvedTurnText(turn);
+            // Не спойлерим правильный ответ озвучкой, пока пользователь не заполнил пропуск!
+            const canSpeakTurn = !turn.gap || Boolean(result);
 
             return (
               <div
@@ -109,12 +116,14 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
               >
                 <div className="mb-0.5 flex items-center gap-1 px-1 text-xs font-medium text-muted-foreground">
                   <span>{turn.speakerName}</span>
-                  <SpeakButton
-                    text={resolvedText}
-                    audioKey={turn.audioKey ?? `dlg-${dialogue.id}-${turn.id}`}
-                    label={`Озвучить реплику ${turn.speakerName}`}
-                    compact
-                  />
+                  {canSpeakTurn && (
+                    <SpeakButton
+                      text={resolvedText}
+                      audioKey={turn.audioKey ?? `dlg-${dialogue.id}-${turn.id}`}
+                      label={`Озвучить реплику ${turn.speakerName}`}
+                      compact
+                    />
+                  )}
                 </div>
 
                 <div
@@ -193,6 +202,7 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
                               className="pressable min-h-11 rounded-xl px-3.5 text-sm font-semibold"
                             >
                               {opt.text}
+                              <HapticOverlay />
                             </Button>
                           ))}
                         </div>
@@ -211,11 +221,13 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
                             className="min-w-0 flex-1 rounded-xl bg-card [&_input]:min-h-11 [&_input]:text-sm"
                           />
                           <Button
-                            type="submit"
+                            type="button"
                             disabled={!(inputDrafts[turn.id] ?? '').trim()}
+                            onClick={() => submitInputTurn(turn)}
                             className="pressable min-h-11 shrink-0 rounded-xl px-4 text-sm font-semibold"
                           >
                             ОК
+                            <HapticOverlay disabled={!(inputDrafts[turn.id] ?? '').trim()} />
                           </Button>
                         </form>
                       )}
@@ -268,6 +280,7 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
         >
           <span>{allDone ? 'Завершить сессию' : 'Следующая реплика'}</span>
           <ArrowRight className="h-4 w-4" />
+          <HapticOverlay disabled={currentNeedsAnswer || isCommitting} />
         </Button>
       </div>
     </div>

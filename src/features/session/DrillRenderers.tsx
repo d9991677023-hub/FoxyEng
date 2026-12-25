@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { HapticOverlay } from '@/components/HapticOverlay';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -184,7 +185,7 @@ function ContrastClozeRenderer({
                 setSelectedId(option.id);
               }}
               className={cn(
-                'pressable flex min-h-13 w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                'pressable relative flex min-h-13 w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 classes
               )}
             >
@@ -199,6 +200,7 @@ function ContrastClozeRenderer({
                     : option.explanationRu}
                 </span>
               )}
+              <HapticOverlay disabled={disabled} />
             </button>
           );
         })}
@@ -214,6 +216,7 @@ function ContrastClozeRenderer({
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
+            <HapticOverlay disabled={!selectedId || disabled} />
           </Button>
         </div>
       )}
@@ -294,13 +297,15 @@ function MorphDrillRenderer({
       {!result && (
         <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
           <Button
-            type="submit"
+            type="button"
             size="xl"
             disabled={!text.trim() || disabled}
+            onClick={() => text.trim() && !disabled && onSubmit({ type: 'morph_drill', text })}
             className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
+            <HapticOverlay disabled={!text.trim() || disabled} />
           </Button>
         </div>
       )}
@@ -391,6 +396,7 @@ function TileBuilderRenderer({
                 className="pressable animate-tile-in min-h-11 min-w-11 rounded-xl px-3.5 text-[15px] font-semibold"
               >
                 {tile.text}
+                <HapticOverlay disabled={disabled} />
               </Button>
             ))}
           </div>
@@ -413,6 +419,7 @@ function TileBuilderRenderer({
               )}
             >
               {tile.text}
+              <HapticOverlay disabled={disabled || used} />
             </Button>
           );
         })}
@@ -425,10 +432,14 @@ function TileBuilderRenderer({
             variant="outline"
             size="xl"
             disabled={selectedKeys.length === 0 || disabled}
-            onClick={() => setSelectedKeys([])}
+            onClick={() => {
+              hapticsService.trigger('tap');
+              setSelectedKeys([]);
+            }}
             className="pressable min-h-13 rounded-2xl px-4 text-sm font-semibold"
           >
             Сброс
+            <HapticOverlay disabled={selectedKeys.length === 0 || disabled} />
           </Button>
           <Button
             type="button"
@@ -444,6 +455,7 @@ function TileBuilderRenderer({
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
+            <HapticOverlay disabled={selectedTiles.length === 0 || disabled} />
           </Button>
         </div>
       )}
@@ -566,11 +578,12 @@ function ErrorSpottingRenderer({
                 aria-pressed={isSelected}
                 onClick={() => handleTokenClick(idx)}
                 className={cn(
-                  'pressable min-h-11 min-w-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'pressable relative min-h-11 min-w-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   stateClasses
                 )}
               >
                 {token}
+                <HapticOverlay disabled={disabled} />
               </button>
             );
           })}
@@ -599,6 +612,7 @@ function ErrorSpottingRenderer({
                 >
                   <span className="truncate">{option}</span>
                   {!result && idx < 4 && <KeyHint label={String(idx + 1)} />}
+                  <HapticOverlay disabled={disabled} />
                 </Button>
               );
             })}
@@ -626,6 +640,7 @@ function ErrorSpottingRenderer({
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
+            <HapticOverlay disabled={selectedRange === null || !selectedCorrection || disabled} />
           </Button>
         </div>
       )}
@@ -706,13 +721,15 @@ function MicroTranslateRenderer({
       {!result && (
         <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
           <Button
-            type="submit"
+            type="button"
             size="xl"
             disabled={!text.trim() || disabled}
+            onClick={() => text.trim() && !disabled && onSubmit({ type: 'micro_translate', text })}
             className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
+            <HapticOverlay disabled={!text.trim() || disabled} />
           </Button>
         </div>
       )}

@@ -147,7 +147,7 @@ class HapticsService {
     const container = document.createElement('div');
     container.setAttribute('aria-hidden', 'true');
     container.style.cssText =
-      'position:fixed;top:0;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;';
+      'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
 
     const input = document.createElement('input');
     input.type = 'checkbox';
