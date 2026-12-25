@@ -320,7 +320,7 @@
           "id": "a",
           "text": "saw",
           "isCorrect": true,
-          "explanationRu": "Верно! Yesterday обозначает завершённое время в прошлом, поэтому нужен Past Simple."
+          "explanationRu": "Yesterday обозначает завершённое время в прошлом, поэтому нужен Past Simple."
         },
         {
           "id": "b",
@@ -358,7 +358,7 @@
           "id": "b",
           "text": "is working",
           "isCorrect": true,
-          "explanationRu": "Верно! At the moment и слово now указывают на процесс в момент речи — Present Continuous."
+          "explanationRu": "At the moment и слово now указывают на процесс в момент речи — Present Continuous."
         },
         {
           "id": "c",
@@ -396,7 +396,7 @@
           "id": "c",
           "text": "have you finished",
           "isCorrect": true,
-          "explanationRu": "Верно! Yet («уже» в вопросе) указывает на связь с настоящим моментом — Present Perfect."
+          "explanationRu": "Yet («уже» в вопросе) указывает на связь с настоящим моментом — Present Perfect."
         }
       ],
       "explanationRu": "Вопросы о результате с маркером yet строятся через Have/Has + подлежащее + V3."
@@ -416,7 +416,7 @@
           "id": "a",
           "text": "takes",
           "isCorrect": true,
-          "explanationRu": "Верно! Usually — маркер регулярности, а для she нужен глагол с окончанием -s."
+          "explanationRu": "Usually — маркер регулярности, а для she нужен глагол с окончанием -s."
         },
         {
           "id": "b",

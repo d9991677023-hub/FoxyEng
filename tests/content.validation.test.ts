@@ -51,6 +51,14 @@ describe('content packs validation & global ID uniqueness', () => {
         for (const lexId of drill.lexemeIds) {
           expect(lexemeIds.has(lexId)).toBe(true);
         }
+        if (drill.type === 'contrast_cloze') {
+          for (const opt of drill.options) {
+            expect(
+              /^Верно!/i.test(opt.explanationRu),
+              `Option explanation in ${drill.id} should not start with "Верно!"`
+            ).toBe(false);
+          }
+        }
       }
     }
   });

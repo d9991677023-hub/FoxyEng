@@ -132,7 +132,11 @@ function ContrastClozeRenderer({
             >
               <span className="font-semibold">{option.text}</span>
               {result && (isSelected || option.isCorrect) && (
-                <span className="mt-1 text-xs font-normal opacity-90">{option.explanationRu}</span>
+                <span className="mt-1 text-xs font-normal opacity-90">
+                  {option.isCorrect && !isSelected
+                    ? `Правильный вариант: ${option.explanationRu.replace(/^Верно!\s*/i, '')}`
+                    : option.explanationRu}
+                </span>
               )}
             </button>
           );

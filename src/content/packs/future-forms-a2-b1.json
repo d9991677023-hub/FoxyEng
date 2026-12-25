@@ -286,7 +286,7 @@
           "id": "a",
           "text": "is going to rain",
           "isCorrect": true,
-          "explanationRu": "Верно! Когда есть видимый признак прямо сейчас (чёрные тучи), используется be going to."
+          "explanationRu": "Когда есть видимый признак прямо сейчас (чёрные тучи), используется be going to."
         },
         {
           "id": "b",
@@ -324,7 +324,7 @@
           "id": "b",
           "text": "will help",
           "isCorrect": true,
-          "explanationRu": "Верно! Спонтанное решение и предложение помощи всегда передаём через will."
+          "explanationRu": "Спонтанное решение и предложение помощи всегда передаём через will."
         },
         {
           "id": "c",
@@ -356,7 +356,7 @@
           "id": "b",
           "text": "are flying",
           "isCorrect": true,
-          "explanationRu": "Верно! Фиксированная договорённость с билетами и датой выражается через Present Continuous."
+          "explanationRu": "Фиксированная договорённость с билетами и датой выражается через Present Continuous."
         },
         {
           "id": "c",
