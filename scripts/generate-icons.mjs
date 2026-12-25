@@ -1,75 +1,135 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const SOURCE_ICON = resolve(__dirname, '../assets-raw/mascot/icon-source.png');
 const OUTPUT_DIR = resolve(__dirname, '../public/icons');
 
 /**
- * Generates the FoxyEng fox logo SVG.
- * - rounded: adds rounded corners (false for apple-touch-icon & maskable)
- * - safeScale: scales the emblem inward to respect maskable icon safe zones (80% circle)
+ * Samples the average RGB color from the top-left and top-right corners so
+ * maskable/padded icons blend seamlessly with the portrait background.
  */
-function buildFoxSvg(size, { rounded = false, safeScale = 1 } = {}) {
-  const rx = rounded ? Math.round(size * 0.225) : 0;
-  const center = size / 2;
-  const innerTransform =
-    safeScale === 1
-      ? ''
-      : `transform="translate(${center} ${center}) scale(${safeScale}) translate(${-center} ${-center})"`;
-
-  const s = (n) => ((n / 512) * size).toFixed(2);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f97316" />
-      <stop offset="100%" stop-color="#c2410c" />
-    </linearGradient>
-    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff7ed" />
-      <stop offset="100%" stop-color="#ffedd5" />
-    </linearGradient>
-  </defs>
-  <rect width="${size}" height="${size}" rx="${rx}" ry="${rx}" fill="url(#bg)" />
-  <g ${innerTransform}>
-    <!-- Ears -->
-    <path d="M${s(128)} ${s(134)} L${s(208)} ${s(236)} L${s(118)} ${s(292)} Z" fill="url(#ear)" />
-    <path d="M${s(384)} ${s(134)} L${s(304)} ${s(236)} L${s(394)} ${s(292)} Z" fill="url(#ear)" />
-    <!-- Inner ear accents -->
-    <path d="M${s(146)} ${s(168)} L${s(188)} ${s(226)} L${s(140)} ${s(258)} Z" fill="#fdba74" />
-    <path d="M${s(366)} ${s(168)} L${s(324)} ${s(226)} L${s(372)} ${s(258)} Z" fill="#fdba74" />
-    <!-- Face -->
-    <path d="M${s(256)} ${s(398)} C${s(164)} ${s(398)} ${s(118)} ${s(312)} ${s(142)} ${s(218)} C${s(178)} ${s(242)} ${s(216)} ${s(252)} ${s(256)} ${s(252)} C${s(296)} ${s(252)} ${s(334)} ${s(242)} ${s(370)} ${s(218)} C${s(394)} ${s(312)} ${s(348)} ${s(398)} ${s(256)} ${s(398)} Z" fill="#ffffff" />
-    <!-- Cheeks / muzzle -->
-    <path d="M${s(256)} ${s(398)} C${s(210)} ${s(398)} ${s(184)} ${s(364)} ${s(188)} ${s(326)} L${s(256)} ${s(352)} L${s(324)} ${s(326)} C${s(328)} ${s(364)} ${s(302)} ${s(398)} ${s(256)} ${s(398)} Z" fill="#ffedd5" />
-    <!-- Eyes -->
-    <circle cx="${s(208)}" cy="${s(294)}" r="${s(16)}" fill="#0f172a" />
-    <circle cx="${s(304)}" cy="${s(294)}" r="${s(16)}" fill="#0f172a" />
-    <circle cx="${s(203)}" cy="${s(288)}" r="${s(5)}" fill="#ffffff" />
-    <circle cx="${s(299)}" cy="${s(288)}" r="${s(5)}" fill="#ffffff" />
-    <!-- Nose -->
-    <path d="M${s(236)} ${s(332)} Q${s(256)} ${s(324)} ${s(276)} ${s(332)} L${s(256)} ${s(356)} Z" fill="#0f172a" />
-  </g>
-</svg>`;
+async function sampleBackgroundColor(inputPath) {
+  const { data, info } = await sharp(inputPath)
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const ch = info.channels;
+  const sampleAt = (x, y) => {
+    const idx = (y * info.width + x) * ch;
+    return [data[idx] ?? 240, data[idx + 1] ?? 222, data[idx + 2] ?? 200];
+  };
+  const points = [
+    sampleAt(4, 4),
+    sampleAt(info.width - 5, 4),
+    sampleAt(4, Math.floor(info.height * 0.25)),
+    sampleAt(info.width - 5, Math.floor(info.height * 0.25)),
+  ];
+  const r = Math.round(points.reduce((acc, p) => acc + p[0], 0) / points.length);
+  const g = Math.round(points.reduce((acc, p) => acc + p[1], 0) / points.length);
+  const b = Math.round(points.reduce((acc, p) => acc + p[2], 0) / points.length);
+  return { r, g, b, alpha: 1 };
 }
 
-const ICONS = [
-  { file: 'icon-192.png', size: 192, rounded: true, safeScale: 1 },
-  { file: 'icon-512.png', size: 512, rounded: true, safeScale: 1 },
-  { file: 'icon-512-maskable.png', size: 512, rounded: false, safeScale: 0.72 },
-  { file: 'apple-touch-icon.png', size: 180, rounded: false, safeScale: 0.88 },
-];
+function buildRoundedMaskSvg(size, radiusRatio = 0.225) {
+  const rx = Math.round(size * radiusRatio);
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <rect width="${size}" height="${size}" rx="${rx}" ry="${rx}" fill="#fff"/>
+    </svg>`
+  );
+}
+
+async function generateAnyIcon(size, bg) {
+  const base = await sharp(SOURCE_ICON)
+    .flatten({ background: bg })
+    .resize(size, size, { fit: 'cover', position: 'centre' })
+    .ensureAlpha()
+    .toBuffer();
+
+  return sharp(base)
+    .composite([{ input: buildRoundedMaskSvg(size), blend: 'dest-in' }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+async function generateAppleTouchIcon(size, bg) {
+  // iOS Safari fills transparent pixels with black; keep fully opaque RGB/RGBA PNG.
+  return sharp(SOURCE_ICON)
+    .flatten({ background: bg })
+    .resize(size, size, { fit: 'cover', position: 'centre' })
+    .removeAlpha()
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+async function generateMaskableIcon(size, bg) {
+  // Scale portrait inward (~80%) so ears stay comfortably inside the maskable safe zone,
+  // then overlay subtle linear edge fades matching the cream backdrop so there is
+  // zero visible rectangular seam and zero black transparency artifact.
+  const innerSize = Math.round(size * 0.8);
+  const left = Math.round((size - innerSize) / 2);
+  const top = Math.round((size - innerSize) * 0.56);
+  const bgRgb = `rgb(${bg.r},${bg.g},${bg.b})`;
+
+  const inner = await sharp(SOURCE_ICON)
+    .flatten({ background: bg })
+    .resize(innerSize, innerSize, { fit: 'cover', position: 'centre' })
+    .toBuffer();
+
+  const fadeSvg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${innerSize}" height="${innerSize}" viewBox="0 0 ${innerSize} ${innerSize}">
+      <defs>
+        <linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${bgRgb}" stop-opacity="1" />
+          <stop offset="10%" stop-color="${bgRgb}" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="b" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="${bgRgb}" stop-opacity="1" />
+          <stop offset="10%" stop-color="${bgRgb}" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="l" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="${bgRgb}" stop-opacity="1" />
+          <stop offset="12%" stop-color="${bgRgb}" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="r" x1="1" y1="0" x2="0" y2="0">
+          <stop offset="0%" stop-color="${bgRgb}" stop-opacity="1" />
+          <stop offset="12%" stop-color="${bgRgb}" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <rect width="${innerSize}" height="${innerSize}" fill="url(#t)" />
+      <rect width="${innerSize}" height="${innerSize}" fill="url(#b)" />
+      <rect width="${innerSize}" height="${innerSize}" fill="url(#l)" />
+      <rect width="${innerSize}" height="${innerSize}" fill="url(#r)" />
+    </svg>`
+  );
+
+  const innerBlended = await sharp(inner)
+    .composite([{ input: fadeSvg, blend: 'over' }])
+    .toBuffer();
+
+  return sharp({
+    create: { width: size, height: size, channels: 3, background: bg },
+  })
+    .composite([{ input: innerBlended, top, left }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
+const bg = await sampleBackgroundColor(SOURCE_ICON);
+console.log(`Sampled icon backdrop color: rgb(${bg.r}, ${bg.g}, ${bg.b})`);
 
-for (const spec of ICONS) {
-  const svg = buildFoxSvg(spec.size, { rounded: spec.rounded, safeScale: spec.safeScale });
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: 'width', value: spec.size },
-  });
-  const pngBuffer = resvg.render().asPng();
+const SPECS = [
+  { file: 'icon-192.png', size: 192, render: () => generateAnyIcon(192, bg) },
+  { file: 'icon-512.png', size: 512, render: () => generateAnyIcon(512, bg) },
+  { file: 'icon-512-maskable.png', size: 512, render: () => generateMaskableIcon(512, bg) },
+  { file: 'apple-touch-icon.png', size: 180, render: () => generateAppleTouchIcon(180, bg) },
+];
+
+for (const spec of SPECS) {
+  const pngBuffer = await spec.render();
   const targetPath = resolve(OUTPUT_DIR, spec.file);
   writeFileSync(targetPath, pngBuffer);
   console.log(`Generated ${spec.file} (${spec.size}x${spec.size}, ${pngBuffer.byteLength} bytes)`);

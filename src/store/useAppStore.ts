@@ -1,23 +1,42 @@
 import { create } from 'zustand';
 import { createEmptyCatalog, loadPacks, type ContentCatalog } from '../content/loader';
 import { PACK_REGISTRY, type PackRegistryEntry } from '../content/registry';
+import type { Dialogue } from '../content/schemas';
+import {
+  audioService,
+  type AudioAccent,
+  type AudioRate,
+  type PrecacheProgress,
+} from '../core/audio/audioService';
 import {
   computeStreak,
   DEFAULT_SETTINGS,
+  deleteWritingEntry,
   ensureCardsSeeded,
   formatLocalDate,
+  getActiveMistakes,
   getAllCards,
   getAllDailyStats,
+  getAllReviewLogs,
+  getAllWritingEntries,
   getAppSettings,
+  getDialogueLastSeenMap,
   getDrillMistakeCounts,
   getReviewLogsCount,
   markSessionCompleted,
+  recordDialogueCompleted,
   recordDrillResult,
+  recordGrammarSelfReview,
+  recordVerbAttempt,
   resetAllProgress,
   saveAppSettings,
+  saveWritingEntry,
+  type ActiveMistakeEntry,
   type AppSettings,
   type DailyStatEntry,
+  type ReviewLogEntry,
   type ThemeMode,
+  type WritingEntry,
 } from '../core/db/database';
 import {
   exportDatabaseBackup,
@@ -28,24 +47,56 @@ import {
   type ImportSummary,
 } from '../core/db/backup';
 import { checkDrillAnswer, type CheckResult, type DrillAnswer } from '../core/evaluator/checker';
-import { isCardDue, type StoredCard } from '../core/fsrs/scheduler';
-import { buildDailySession, enqueueRetryItem, type SessionItem } from '../core/session/builder';
+import {
+  createNewStoredCard,
+  deriveDefaultRating,
+  isCardDue,
+  makeCardId,
+  previewNextIntervals,
+  type ReviewRating,
+  type StoredCard,
+} from '../core/fsrs/scheduler';
+import {
+  buildDailySession,
+  buildMistakesSession,
+  enqueueRetryItem,
+  type SessionItem,
+} from '../core/session/builder';
+import type { VerbTrainerMode } from '../core/verbs/trainer';
+import type { LlmConfig } from '../core/writing/llmClient';
 
-export type AppTab = 'today' | 'grammar' | 'vocabulary' | 'settings';
+export type AppTab = 'today' | 'grammar' | 'vocabulary' | 'mistakes' | 'settings';
+export type VocabSubTab = 'lexemes' | 'verbs';
+export type ProgressSubTab = 'analytics' | 'settings';
+export type SessionMode = 'daily' | 'mistakes';
 
 export interface ActiveSessionState {
+  mode: SessionMode;
   items: SessionItem[];
   currentIndex: number;
   retryCounter: number;
   warmupCount: number;
   microRuleCount: number;
   drillCount: number;
+  dialogueCount: number;
   correctCount: number;
   mistakeCount: number;
   retriedDrillIds: string[];
   hintVisible: boolean;
   lastResult: CheckResult | null;
+  pendingDefaultRating: ReviewRating | null;
+  selectedRating: ReviewRating | null;
+  pendingIntervalPreview: Record<ReviewRating, Date> | null;
+  pendingCheckedAt: string | null;
+  isCommittingStep: boolean;
   completed: boolean;
+}
+
+export interface AudioManifestStats {
+  total: number;
+  'en-US': number;
+  'en-GB': number;
+  generatedAt: string | null;
 }
 
 interface AppStore {
@@ -54,14 +105,25 @@ interface AppStore {
   isSwitchingPacks: boolean;
   error: string | null;
   activeTab: AppTab;
+  vocabSubTab: VocabSubTab;
+  progressSubTab: ProgressSubTab;
+  isWritingOpen: boolean;
+  writingInitialGrammarId: string | null;
   packRegistry: readonly PackRegistryEntry[];
   activePackIds: string[];
   catalog: ContentCatalog;
   cards: StoredCard[];
+  reviewLogs: ReviewLogEntry[];
+  writingEntries: WritingEntry[];
   settings: AppSettings;
   dailyStats: DailyStatEntry[];
   reviewLogsCount: number;
+  activeMistakes: ActiveMistakeEntry[];
+  lastDialogueSeenMap: Record<string, string>;
   backupReminder: BackupReminderStatus;
+  audioManifestStats: AudioManifestStats;
+  isCachingAudio: boolean;
+  audioCacheProgress: PrecacheProgress | null;
   streak: number;
   dueCardsCount: number;
   todayCompletedDrills: number;
@@ -72,16 +134,39 @@ interface AppStore {
   initialize: () => Promise<void>;
   refreshData: () => Promise<void>;
   setActiveTab: (tab: AppTab) => void;
+  setVocabSubTab: (tab: VocabSubTab) => void;
+  setProgressSubTab: (tab: ProgressSubTab) => void;
+  openVerbsTrainer: () => void;
+  openWriting: (grammarNodeId?: string) => void;
+  closeWriting: () => void;
   setSelectedGrammarId: (id: string | null) => void;
   setTheme: (theme: ThemeMode) => Promise<void>;
   setDailyGoal: (goal: number) => Promise<void>;
+  setAudioAccent: (accent: AudioAccent) => Promise<void>;
+  setAudioRate: (rate: AudioRate) => Promise<void>;
+  setAutoPlayAudio: (enabled: boolean) => Promise<void>;
+  updateLlmSettings: (partial: Partial<LlmConfig>) => Promise<void>;
+  cacheOfflineAudio: () => Promise<PrecacheProgress>;
   togglePack: (packId: string) => Promise<void>;
+  reviewGrammarNode: (grammarNodeId: string, rating: ReviewRating) => Promise<void>;
+  recordVerbResult: (
+    lexemeId: string,
+    isCorrect: boolean,
+    mode: VerbTrainerMode,
+    isRetry: boolean
+  ) => Promise<void>;
+  addWritingEntry: (entry: WritingEntry) => Promise<void>;
+  removeWritingEntry: (id: string) => Promise<void>;
 
   startSession: (options?: { maxWarmup?: number; maxDrills?: number }) => void;
+  startMistakesSession: (grammarNodeId?: string) => void;
+  startGrammarTopicSession: (grammarNodeId: string) => void;
   revealHint: () => void;
-  submitDrillAnswer: (answer: DrillAnswer) => Promise<void>;
+  submitDrillAnswer: (answer: DrillAnswer) => void;
+  selectPendingRating: (rating: ReviewRating) => void;
+  completeDialogueStep: (dialogue: Dialogue, skipped?: boolean) => Promise<void>;
   nextSessionStep: () => Promise<void>;
-  exitSession: () => void;
+  exitSession: () => Promise<void>;
 
   exportBackup: () => Promise<string>;
   importBackup: (rawJson: string) => Promise<ImportSummary>;
@@ -111,20 +196,52 @@ function computeBackupReminder(
   });
 }
 
+function getSpeakableReferenceText(drill: Extract<SessionItem, { drill: unknown }>['drill']): string {
+  switch (drill.type) {
+    case 'contrast_cloze': {
+      const correctOpt = drill.options.find((o) => o.isCorrect);
+      return `${drill.sentenceBefore} ${correctOpt?.text ?? ''} ${drill.sentenceAfter}`
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    case 'morph_drill':
+    case 'micro_translate':
+      return drill.canonicalAnswer;
+    case 'tile_builder':
+      return drill.correctSequence.join(' ');
+    case 'error_spotting': {
+      return drill.tokens
+        .map((t, idx) => (idx === drill.errorIndex ? drill.correctCorrection : t))
+        .join(' ');
+    }
+  }
+}
+
 export const useAppStore = create<AppStore>((set, get) => ({
   isReady: false,
   isLoading: false,
   isSwitchingPacks: false,
   error: null,
   activeTab: 'today',
+  vocabSubTab: 'lexemes',
+  progressSubTab: 'analytics',
+  isWritingOpen: false,
+  writingInitialGrammarId: null,
   packRegistry: PACK_REGISTRY,
   activePackIds: [...DEFAULT_SETTINGS.activePackIds],
   catalog: createEmptyCatalog(),
   cards: [],
+  reviewLogs: [],
+  writingEntries: [],
   settings: DEFAULT_SETTINGS,
   dailyStats: [],
   reviewLogsCount: 0,
+  activeMistakes: [],
+  lastDialogueSeenMap: {},
   backupReminder: { shouldRemind: false, reason: 'no_progress', daysSinceBackup: null },
+  audioManifestStats: { total: 0, 'en-US': 0, 'en-GB': 0, generatedAt: null },
+  isCachingAudio: false,
+  audioCacheProgress: null,
   streak: 0,
   dueCardsCount: 0,
   todayCompletedDrills: 0,
@@ -142,12 +259,29 @@ export const useAppStore = create<AppStore>((set, get) => ({
       const grammarIds = catalog.grammarNodes.map((g) => g.id);
       const lexemeIds = catalog.lexemes.map((l) => l.id);
 
-      const [cards, dailyStats, drillMistakeCounts, reviewLogsCount] = await Promise.all([
+      const [
+        cards,
+        reviewLogs,
+        writingEntries,
+        dailyStats,
+        drillMistakeCounts,
+        reviewLogsCount,
+        activeMistakes,
+        lastDialogueSeenMap,
+      ] = await Promise.all([
         ensureCardsSeeded(grammarIds, lexemeIds),
+        getAllReviewLogs(),
+        getAllWritingEntries(),
         getAllDailyStats(),
         getDrillMistakeCounts(),
         getReviewLogsCount(),
+        getActiveMistakes(),
+        getDialogueLastSeenMap(),
       ]);
+
+      void audioService.initManifest().then(() => {
+        set({ audioManifestStats: audioService.getManifestStats() });
+      });
 
       const now = new Date();
       const todayKey = formatLocalDate(now);
@@ -157,9 +291,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
         catalog,
         activePackIds: catalog.packs.map((p) => p.id),
         cards,
+        reviewLogs,
+        writingEntries,
         settings,
         dailyStats,
         reviewLogsCount,
+        activeMistakes,
+        lastDialogueSeenMap,
         backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
         drillMistakeCounts,
         streak: computeStreak(dailyStats, now),
@@ -178,12 +316,26 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   refreshData: async () => {
-    const [cards, settings, dailyStats, drillMistakeCounts, reviewLogsCount] = await Promise.all([
+    const [
+      cards,
+      reviewLogs,
+      writingEntries,
+      settings,
+      dailyStats,
+      drillMistakeCounts,
+      reviewLogsCount,
+      activeMistakes,
+      lastDialogueSeenMap,
+    ] = await Promise.all([
       getAllCards(),
+      getAllReviewLogs(),
+      getAllWritingEntries(),
       getAppSettings(),
       getAllDailyStats(),
       getDrillMistakeCounts(),
       getReviewLogsCount(),
+      getActiveMistakes(),
+      getDialogueLastSeenMap(),
     ]);
     const now = new Date();
     const todayKey = formatLocalDate(now);
@@ -191,9 +343,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
     applyThemeToDocument(settings.theme);
     set({
       cards,
+      reviewLogs,
+      writingEntries,
       settings,
       dailyStats,
       reviewLogsCount,
+      activeMistakes,
+      lastDialogueSeenMap,
       backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
       drillMistakeCounts,
       streak: computeStreak(dailyStats, now),
@@ -202,7 +358,18 @@ export const useAppStore = create<AppStore>((set, get) => ({
     });
   },
 
-  setActiveTab: (tab) => set({ activeTab: tab }),
+  setActiveTab: (tab) => set({ activeTab: tab, isWritingOpen: false }),
+
+  setVocabSubTab: (vocabSubTab) => set({ vocabSubTab }),
+
+  setProgressSubTab: (progressSubTab) => set({ progressSubTab }),
+
+  openVerbsTrainer: () => set({ activeTab: 'vocabulary', vocabSubTab: 'verbs', isWritingOpen: false }),
+
+  openWriting: (grammarNodeId) =>
+    set({ isWritingOpen: true, writingInitialGrammarId: grammarNodeId ?? null }),
+
+  closeWriting: () => set({ isWritingOpen: false }),
 
   setSelectedGrammarId: (id) => set({ selectedGrammarId: id }),
 
@@ -218,10 +385,43 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ settings: updated });
   },
 
+  setAudioAccent: async (audioAccent) => {
+    const updated = await saveAppSettings({ audioAccent });
+    set({ settings: updated });
+  },
+
+  setAudioRate: async (audioRate) => {
+    const updated = await saveAppSettings({ audioRate });
+    set({ settings: updated });
+  },
+
+  setAutoPlayAudio: async (autoPlayAudio) => {
+    const updated = await saveAppSettings({ autoPlayAudio });
+    set({ settings: updated });
+  },
+
+  updateLlmSettings: async (partial) => {
+    const current = get().settings.llm;
+    const updated = await saveAppSettings({ llm: { ...current, ...partial } });
+    set({ settings: updated });
+  },
+
+  cacheOfflineAudio: async () => {
+    set({ isCachingAudio: true, audioCacheProgress: { done: 0, total: 0, failed: 0 } });
+    try {
+      const progress = await audioService.precacheOfflineAudio(undefined, (p) => {
+        set({ audioCacheProgress: p });
+      });
+      set({ audioManifestStats: audioService.getManifestStats() });
+      return progress;
+    } finally {
+      set({ isCachingAudio: false });
+    }
+  },
+
   togglePack: async (packId) => {
     const { activePackIds, selectedGrammarId } = get();
     const exists = activePackIds.includes(packId);
-    // Всегда оставляем минимум один активный пак.
     if (exists && activePackIds.length === 1) {
       return;
     }
@@ -258,30 +458,145 @@ export const useAppStore = create<AppStore>((set, get) => ({
     }
   },
 
+  reviewGrammarNode: async (grammarNodeId, rating) => {
+    try {
+      await recordGrammarSelfReview(grammarNodeId, rating);
+      await get().refreshData();
+    } catch (err) {
+      set({
+        error: err instanceof Error ? err.message : 'Не удалось сохранить оценку темы',
+      });
+    }
+  },
+
+  recordVerbResult: async (lexemeId, isCorrect, mode, isRetry) => {
+    try {
+      await recordVerbAttempt({ lexemeId, isCorrect, mode, isRetry });
+      await get().refreshData();
+    } catch (err) {
+      set({
+        error: err instanceof Error ? err.message : 'Не удалось сохранить прогресс по глаголу',
+      });
+    }
+  },
+
+  addWritingEntry: async (entry) => {
+    await saveWritingEntry(entry);
+    await get().refreshData();
+  },
+
+  removeWritingEntry: async (id) => {
+    await deleteWritingEntry(id);
+    await get().refreshData();
+  },
+
   startSession: (options) => {
-    const { catalog, cards } = get();
+    const { catalog, cards, lastDialogueSeenMap } = get();
     const built = buildDailySession({
       grammarNodes: catalog.grammarNodes,
       drills: catalog.drills,
+      dialogues: catalog.dialogues,
+      lastSeenDialogueIds: lastDialogueSeenMap,
       cards,
       maxWarmup: options?.maxWarmup ?? 2,
       maxDrills: options?.maxDrills ?? 8,
     });
 
     set({
+      isWritingOpen: false,
       session: {
+        mode: 'daily',
         items: built.items,
         currentIndex: 0,
         retryCounter: 0,
         warmupCount: built.warmupCount,
         microRuleCount: built.microRuleCount,
         drillCount: built.drillCount,
+        dialogueCount: built.dialogueCount,
         correctCount: 0,
         mistakeCount: 0,
         retriedDrillIds: [],
         hintVisible: false,
         lastResult: null,
+        pendingDefaultRating: null,
+        selectedRating: null,
+        pendingIntervalPreview: null,
+        pendingCheckedAt: null,
+        isCommittingStep: false,
         completed: built.items.length === 0,
+      },
+    });
+  },
+
+  startMistakesSession: (grammarNodeId) => {
+    const { catalog, activeMistakes } = get();
+    const filteredIds = activeMistakes
+      .filter((m) => {
+        const drill = catalog.drillById.get(m.drillId);
+        if (!drill) return false;
+        return grammarNodeId ? drill.grammarNodeId === grammarNodeId : true;
+      })
+      .map((m) => m.drillId);
+
+    const built = buildMistakesSession(filteredIds, catalog.packs, { limit: 12 });
+    if (built.items.length === 0) return;
+
+    set({
+      isWritingOpen: false,
+      session: {
+        mode: 'mistakes',
+        items: built.items,
+        currentIndex: 0,
+        retryCounter: 0,
+        warmupCount: 0,
+        microRuleCount: 0,
+        drillCount: built.drillCount,
+        dialogueCount: 0,
+        correctCount: 0,
+        mistakeCount: 0,
+        retriedDrillIds: [],
+        hintVisible: false,
+        lastResult: null,
+        pendingDefaultRating: null,
+        selectedRating: null,
+        pendingIntervalPreview: null,
+        pendingCheckedAt: null,
+        isCommittingStep: false,
+        completed: false,
+      },
+    });
+  },
+
+  startGrammarTopicSession: (grammarNodeId) => {
+    const { catalog } = get();
+    const topicDrillIds = catalog.drills
+      .filter((d) => d.grammarNodeId === grammarNodeId)
+      .map((d) => d.id);
+    const built = buildMistakesSession(topicDrillIds, catalog.packs, { limit: 10 });
+    if (built.items.length === 0) return;
+
+    set({
+      isWritingOpen: false,
+      session: {
+        mode: 'daily',
+        items: built.items,
+        currentIndex: 0,
+        retryCounter: 0,
+        warmupCount: 0,
+        microRuleCount: 0,
+        drillCount: built.drillCount,
+        dialogueCount: 0,
+        correctCount: 0,
+        mistakeCount: 0,
+        retriedDrillIds: [],
+        hintVisible: false,
+        lastResult: null,
+        pendingDefaultRating: null,
+        selectedRating: null,
+        pendingIntervalPreview: null,
+        pendingCheckedAt: null,
+        isCommittingStep: false,
+        completed: false,
       },
     });
   },
@@ -292,19 +607,130 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ session: { ...session, hintVisible: true } });
   },
 
-  submitDrillAnswer: async (answer) => {
-    const { session } = get();
+  submitDrillAnswer: (answer) => {
+    const { session, cards, settings } = get();
     if (!session || session.lastResult) return;
 
     const current = session.items[session.currentIndex];
-    if (!current || current.stage === 'micro_rule') return;
+    if (!current || current.stage === 'micro_rule' || current.stage === 'dialogue') return;
 
+    const now = new Date();
     const result = checkDrillAnswer(current.drill, answer);
+    const defaultRating = deriveDefaultRating({
+      isCorrect: result.isCorrect,
+      usedHint: session.hintVisible,
+    });
+
+    const grammarCardId = makeCardId('grammar', current.drill.grammarNodeId);
+    const grammarCard =
+      cards.find((c) => c.id === grammarCardId) ??
+      createNewStoredCard('grammar', current.drill.grammarNodeId, now);
+    const intervalPreview = previewNextIntervals(grammarCard, now);
+
+    if (settings.autoPlayAudio && audioService.isSupported()) {
+      audioService.speak(getSpeakableReferenceText(current.drill), {
+        accent: settings.audioAccent,
+        rate: settings.audioRate,
+        audioKey: `drill-${current.drill.id}`,
+      });
+    }
+
+    set({
+      session: {
+        ...session,
+        lastResult: result,
+        pendingDefaultRating: defaultRating,
+        selectedRating: defaultRating,
+        pendingIntervalPreview: intervalPreview,
+        pendingCheckedAt: now.toISOString(),
+        correctCount: session.correctCount + (result.isCorrect ? 1 : 0),
+        mistakeCount: session.mistakeCount + (result.isCorrect ? 0 : 1),
+      },
+    });
+  },
+
+  selectPendingRating: (rating) => {
+    const { session } = get();
+    if (!session || !session.lastResult) return;
+    set({ session: { ...session, selectedRating: rating } });
+  },
+
+  completeDialogueStep: async (dialogue, skipped = false) => {
+    const { session } = get();
+    if (!session || session.isCommittingStep) return;
+
+    audioService.stop();
+    const firstGrammarId = dialogue.grammarNodeIds[0];
+    set({ session: { ...session, isCommittingStep: true } });
+
+    try {
+      if (!skipped && firstGrammarId) {
+        await recordDialogueCompleted(dialogue.id, firstGrammarId);
+      }
+      await markSessionCompleted();
+      await get().refreshData();
+    } catch (err) {
+      set({
+        error: err instanceof Error ? err.message : 'Ошибка завершения диалога',
+      });
+    } finally {
+      set({
+        session: {
+          ...session,
+          currentIndex: session.items.length,
+          hintVisible: false,
+          lastResult: null,
+          isCommittingStep: false,
+          completed: true,
+        },
+      });
+    }
+  },
+
+  nextSessionStep: async () => {
+    const { session } = get();
+    if (!session || session.isCommittingStep) return;
+
+    const current = session.items[session.currentIndex];
+    if (!current) return;
+
+    audioService.stop();
+
+    if (current.stage === 'micro_rule') {
+      const nextIndex = session.currentIndex + 1;
+      set({
+        session: {
+          ...session,
+          currentIndex: nextIndex,
+          hintVisible: false,
+          lastResult: null,
+          completed: nextIndex >= session.items.length,
+        },
+      });
+      return;
+    }
+
+    if (current.stage === 'dialogue') {
+      await get().completeDialogueStep(current.dialogue, false);
+      return;
+    }
+
+    if (!session.lastResult) return;
+
+    const finalRating =
+      session.selectedRating ??
+      session.pendingDefaultRating ??
+      deriveDefaultRating({
+        isCorrect: session.lastResult.isCorrect,
+        usedHint: session.hintVisible,
+      });
+
+    const shouldRetry = !session.lastResult.isCorrect || finalRating === 'again';
     let nextItems = session.items;
     let nextRetryCounter = session.retryCounter;
     let nextRetriedDrillIds = session.retriedDrillIds;
 
-    if (!result.isCorrect) {
+    if (shouldRetry) {
       nextRetryCounter += 1;
       nextItems = enqueueRetryItem(session.items, current.drill, nextRetryCounter);
       if (!nextRetriedDrillIds.includes(current.drill.id)) {
@@ -312,15 +738,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
       }
     }
 
+    const nextIndex = session.currentIndex + 1;
+    const isFinished = nextIndex >= nextItems.length;
+
     set({
       session: {
         ...session,
-        items: nextItems,
-        retryCounter: nextRetryCounter,
-        retriedDrillIds: nextRetriedDrillIds,
-        lastResult: result,
-        correctCount: session.correctCount + (result.isCorrect ? 1 : 0),
-        mistakeCount: session.mistakeCount + (result.isCorrect ? 0 : 1),
+        isCommittingStep: true,
       },
     });
 
@@ -329,55 +753,75 @@ export const useAppStore = create<AppStore>((set, get) => ({
         drillId: current.drill.id,
         grammarNodeId: current.drill.grammarNodeId,
         lexemeIds: current.drill.lexemeIds,
-        isCorrect: result.isCorrect,
+        isCorrect: session.lastResult.isCorrect,
         usedHint: session.hintVisible,
         isRetry: current.isRetry,
+        ratingOverride: finalRating,
+        now: session.pendingCheckedAt ? new Date(session.pendingCheckedAt) : new Date(),
       });
+
+      if (isFinished) {
+        await markSessionCompleted();
+      }
+
       await get().refreshData();
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Ошибка сохранения прогресса',
       });
-    }
-  },
-
-  nextSessionStep: async () => {
-    const { session } = get();
-    if (!session) return;
-
-    const nextIndex = session.currentIndex + 1;
-    if (nextIndex >= session.items.length) {
+    } finally {
       set({
         session: {
           ...session,
-          currentIndex: session.items.length,
-          lastResult: null,
+          items: nextItems,
+          currentIndex: nextIndex,
+          retryCounter: nextRetryCounter,
+          retriedDrillIds: nextRetriedDrillIds,
           hintVisible: false,
-          completed: true,
+          lastResult: null,
+          pendingDefaultRating: null,
+          selectedRating: null,
+          pendingIntervalPreview: null,
+          pendingCheckedAt: null,
+          isCommittingStep: false,
+          completed: isFinished,
         },
       });
-      try {
-        await markSessionCompleted();
-        await get().refreshData();
-      } catch (err) {
-        set({
-          error: err instanceof Error ? err.message : 'Ошибка завершения сессии',
-        });
-      }
-      return;
     }
-
-    set({
-      session: {
-        ...session,
-        currentIndex: nextIndex,
-        lastResult: null,
-        hintVisible: false,
-      },
-    });
   },
 
-  exitSession: () => {
+  exitSession: async () => {
+    const { session } = get();
+    audioService.stop();
+
+    if (session && session.lastResult && !session.isCommittingStep) {
+      const current = session.items[session.currentIndex];
+      if (current && current.stage !== 'micro_rule' && current.stage !== 'dialogue') {
+        const finalRating =
+          session.selectedRating ??
+          session.pendingDefaultRating ??
+          deriveDefaultRating({
+            isCorrect: session.lastResult.isCorrect,
+            usedHint: session.hintVisible,
+          });
+        try {
+          await recordDrillResult({
+            drillId: current.drill.id,
+            grammarNodeId: current.drill.grammarNodeId,
+            lexemeIds: current.drill.lexemeIds,
+            isCorrect: session.lastResult.isCorrect,
+            usedHint: session.hintVisible,
+            isRetry: current.isRetry,
+            ratingOverride: finalRating,
+            now: session.pendingCheckedAt ? new Date(session.pendingCheckedAt) : new Date(),
+          });
+          await get().refreshData();
+        } catch {
+          // ignore
+        }
+      }
+    }
+
     set({ session: null });
   },
 

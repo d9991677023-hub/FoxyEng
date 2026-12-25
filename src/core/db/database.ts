@@ -1,12 +1,16 @@
 import Dexie, { type Table } from 'dexie';
+import type { AudioAccent, AudioRate } from '../audio/types';
 import {
   createNewStoredCard,
+  deriveDefaultRating,
   makeCardId,
-  ratingFromAttempt,
   reviewStoredCard,
   type CardEntityType,
+  type ReviewRating,
   type StoredCard,
 } from '../fsrs/scheduler';
+import { DEFAULT_LLM_CONFIG, type LlmConfig, type LlmProviderType } from '../writing/llmClient';
+import type { WritingFeedback } from '../writing/schemas';
 
 export interface ReviewLogEntry {
   id?: number;
@@ -34,6 +38,24 @@ export interface DailyStatEntry {
   sessionsCompleted: number;
 }
 
+export interface WritingEntry {
+  id: string;
+  createdAt: string;
+  promptId: string;
+  grammarNodeId: string;
+  userText: string;
+  selfCheckPassed: boolean;
+  aiFeedback?: WritingFeedback;
+}
+
+export interface ActiveMistakeEntry {
+  drillId: string;
+  totalMistakes: number;
+  lastMistakeAt: string;
+  lastReviewedAt: string;
+  lastRating: number;
+}
+
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export interface AppSettings {
@@ -41,6 +63,10 @@ export interface AppSettings {
   dailyGoal: number;
   lastBackupAt: string | null;
   activePackIds: string[];
+  audioAccent: AudioAccent;
+  audioRate: AudioRate;
+  autoPlayAudio: boolean;
+  llm: LlmConfig;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -48,13 +74,32 @@ export const DEFAULT_SETTINGS: AppSettings = {
   dailyGoal: 10,
   lastBackupAt: null,
   activePackIds: ['core-tenses-a2'],
+  audioAccent: 'en-US',
+  audioRate: 1.0,
+  autoPlayAudio: false,
+  llm: DEFAULT_LLM_CONFIG,
 };
+
+/**
+ * Ключи настроек, которые никогда не попадают в экспортируемый JSON-бэкап.
+ */
+export const SENSITIVE_SETTING_KEYS = new Set<string>(['llmApiKey', 'apiKey']);
+
+export function isSensitiveSettingKey(key: string): boolean {
+  return SENSITIVE_SETTING_KEYS.has(key) || /api[_-]?key/i.test(key);
+}
+
+const GRAMMAR_SELF_REVIEW_PREFIX = 'grammar-review:';
+const DIALOGUE_LOG_PREFIX = 'dialogue:';
+const VERB_TRAINER_PREFIX = 'verb-trainer:';
+const RATING_AGAIN_VALUE = 1;
 
 export class FoxyEngDatabase extends Dexie {
   cards!: Table<StoredCard, string>;
   reviewLogs!: Table<ReviewLogEntry, number>;
   settings!: Table<SettingEntry, string>;
   dailyStats!: Table<DailyStatEntry, string>;
+  writingEntries!: Table<WritingEntry, string>;
 
   constructor(name = 'FoxyEngDB') {
     super(name);
@@ -63,6 +108,13 @@ export class FoxyEngDatabase extends Dexie {
       reviewLogs: '++id, cardId, drillId, reviewedAt, isCorrect',
       settings: 'key',
       dailyStats: 'date',
+    });
+    this.version(2).stores({
+      cards: 'id, entityType, entityId, due, state',
+      reviewLogs: '++id, cardId, drillId, reviewedAt, isCorrect',
+      settings: 'key',
+      dailyStats: 'date',
+      writingEntries: 'id, createdAt, promptId, grammarNodeId',
     });
   }
 }
@@ -111,6 +163,10 @@ export async function getAllCards(): Promise<StoredCard[]> {
   return db.cards.toArray();
 }
 
+export async function getAllReviewLogs(): Promise<ReviewLogEntry[]> {
+  return db.reviewLogs.toArray();
+}
+
 export async function getReviewLogsCount(): Promise<number> {
   return db.reviewLogs.count();
 }
@@ -120,7 +176,9 @@ function parseActivePackIds(raw: string | undefined): string[] {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      const ids = parsed.filter((item): item is string => typeof item === 'string' && item.length > 0);
+      const ids = parsed.filter(
+        (item): item is string => typeof item === 'string' && item.length > 0
+      );
       if (ids.length > 0) {
         return ids;
       }
@@ -146,8 +204,37 @@ export async function getAppSettings(): Promise<AppSettings> {
       : DEFAULT_SETTINGS.dailyGoal;
   const lastBackupAt = map.get('lastBackupAt') || null;
   const activePackIds = parseActivePackIds(map.get('activePackIds'));
+  const accentRaw = map.get('audioAccent');
+  const audioAccent: AudioAccent =
+    accentRaw === 'en-GB' || accentRaw === 'en-US' ? accentRaw : DEFAULT_SETTINGS.audioAccent;
+  const rateRaw = Number(map.get('audioRate'));
+  const audioRate: AudioRate =
+    rateRaw === 0.85 || rateRaw === 1.0 ? rateRaw : DEFAULT_SETTINGS.audioRate;
+  const autoPlayAudio = map.get('autoPlayAudio') === 'true';
 
-  return { theme, dailyGoal, lastBackupAt, activePackIds };
+  const providerRaw = map.get('llmProvider');
+  const provider: LlmProviderType =
+    providerRaw === 'gemini' || providerRaw === 'openai'
+      ? providerRaw
+      : DEFAULT_LLM_CONFIG.provider;
+
+  const llm: LlmConfig = {
+    provider,
+    baseUrl: map.get('llmBaseUrl') || DEFAULT_LLM_CONFIG.baseUrl,
+    model: map.get('llmModel') || (provider === 'gemini' ? 'gemini-2.0-flash' : DEFAULT_LLM_CONFIG.model),
+    apiKey: map.get('llmApiKey') || '',
+  };
+
+  return {
+    theme,
+    dailyGoal,
+    lastBackupAt,
+    activePackIds,
+    audioAccent,
+    audioRate,
+    autoPlayAudio,
+    llm,
+  };
 }
 
 export async function saveAppSettings(partial: Partial<AppSettings>): Promise<AppSettings> {
@@ -159,14 +246,36 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
       partial.activePackIds && partial.activePackIds.length > 0
         ? partial.activePackIds
         : current.activePackIds,
+    llm: partial.llm ? { ...current.llm, ...partial.llm } : current.llm,
   };
+
   await db.settings.bulkPut([
     { key: 'theme', value: merged.theme },
     { key: 'dailyGoal', value: String(merged.dailyGoal) },
     { key: 'lastBackupAt', value: merged.lastBackupAt ?? '' },
     { key: 'activePackIds', value: JSON.stringify(merged.activePackIds) },
+    { key: 'audioAccent', value: merged.audioAccent },
+    { key: 'audioRate', value: String(merged.audioRate) },
+    { key: 'autoPlayAudio', value: String(merged.autoPlayAudio) },
+    { key: 'llmProvider', value: merged.llm.provider },
+    { key: 'llmBaseUrl', value: merged.llm.baseUrl },
+    { key: 'llmModel', value: merged.llm.model },
+    { key: 'llmApiKey', value: merged.llm.apiKey },
   ]);
   return merged;
+}
+
+export async function saveWritingEntry(entry: WritingEntry): Promise<WritingEntry> {
+  await db.writingEntries.put(entry);
+  return entry;
+}
+
+export async function getAllWritingEntries(): Promise<WritingEntry[]> {
+  return db.writingEntries.orderBy('createdAt').reverse().toArray();
+}
+
+export async function deleteWritingEntry(id: string): Promise<void> {
+  await db.writingEntries.delete(id);
 }
 
 export interface RecordDrillPayload {
@@ -176,15 +285,18 @@ export interface RecordDrillPayload {
   isCorrect: boolean;
   usedHint: boolean;
   isRetry: boolean;
+  ratingOverride?: ReviewRating;
   now?: Date;
 }
 
-/**
- * Обновляет FSRS-состояние грамматики и лексем, пишет reviewLog и обновляет dailyStats.
- */
 export async function recordDrillResult(payload: RecordDrillPayload): Promise<StoredCard[]> {
   const now = payload.now ?? new Date();
-  const rating = ratingFromAttempt(payload.isCorrect, payload.usedHint, payload.isRetry);
+  const rating =
+    payload.ratingOverride ??
+    deriveDefaultRating({
+      isCorrect: payload.isCorrect,
+      usedHint: payload.usedHint,
+    });
   const targets: Array<{ type: CardEntityType; id: string }> = [
     { type: 'grammar', id: payload.grammarNodeId },
     ...payload.lexemeIds.map((id) => ({ type: 'lexeme' as const, id })),
@@ -235,6 +347,37 @@ export async function recordDrillResult(payload: RecordDrillPayload): Promise<St
   return updatedCards;
 }
 
+export async function recordGrammarSelfReview(
+  grammarNodeId: string,
+  rating: ReviewRating,
+  now: Date = new Date()
+): Promise<StoredCard> {
+  const cardId = makeCardId('grammar', grammarNodeId);
+  let updatedCard!: StoredCard;
+
+  await db.transaction('rw', db.cards, db.reviewLogs, async () => {
+    const existing =
+      (await db.cards.get(cardId)) ?? createNewStoredCard('grammar', grammarNodeId, now);
+    const outcome = reviewStoredCard(existing, rating, now);
+    await db.cards.put(outcome.card);
+    updatedCard = outcome.card;
+
+    await db.reviewLogs.add({
+      cardId,
+      entityType: 'grammar',
+      entityId: grammarNodeId,
+      drillId: `${GRAMMAR_SELF_REVIEW_PREFIX}${grammarNodeId}`,
+      isCorrect: rating !== 'again',
+      usedHint: false,
+      isRetry: false,
+      rating: outcome.rating,
+      reviewedAt: now.toISOString(),
+    });
+  });
+
+  return updatedCard;
+}
+
 export async function markSessionCompleted(now: Date = new Date()): Promise<DailyStatEntry> {
   const today = formatLocalDate(now);
   const stat = (await db.dailyStats.get(today)) ?? {
@@ -253,13 +396,189 @@ export async function getAllDailyStats(): Promise<DailyStatEntry[]> {
   return db.dailyStats.orderBy('date').reverse().toArray();
 }
 
-export async function getDrillMistakeCounts(): Promise<Record<string, number>> {
-  const logs = await db.reviewLogs.filter((log) => !log.isCorrect).toArray();
-  const counts: Record<string, number> = {};
+export function getActiveMistakesFromLogs(logs: ReviewLogEntry[]): ActiveMistakeEntry[] {
+  interface AttemptSnapshot {
+    drillId: string;
+    reviewedAt: string;
+    maxId: number;
+    isError: boolean;
+    rating: number;
+  }
+
+  const attemptsByKey = new Map<string, AttemptSnapshot>();
+
   for (const log of logs) {
-    counts[log.drillId] = (counts[log.drillId] ?? 0) + 1;
+    if (
+      log.drillId.startsWith(GRAMMAR_SELF_REVIEW_PREFIX) ||
+      log.drillId.startsWith(DIALOGUE_LOG_PREFIX) ||
+      log.drillId.startsWith(VERB_TRAINER_PREFIX)
+    ) {
+      continue;
+    }
+    const key = `${log.drillId}::${log.reviewedAt}`;
+    const isError = !log.isCorrect || log.rating === RATING_AGAIN_VALUE;
+    const prev = attemptsByKey.get(key);
+    if (!prev) {
+      attemptsByKey.set(key, {
+        drillId: log.drillId,
+        reviewedAt: log.reviewedAt,
+        maxId: log.id ?? 0,
+        isError,
+        rating: log.rating,
+      });
+    } else {
+      prev.isError = prev.isError || isError;
+      prev.rating = Math.min(prev.rating, log.rating);
+      prev.maxId = Math.max(prev.maxId, log.id ?? 0);
+    }
+  }
+
+  const grouped = new Map<string, AttemptSnapshot[]>();
+  for (const attempt of attemptsByKey.values()) {
+    const list = grouped.get(attempt.drillId) ?? [];
+    list.push(attempt);
+    grouped.set(attempt.drillId, list);
+  }
+
+  const active: ActiveMistakeEntry[] = [];
+  for (const [drillId, attempts] of grouped.entries()) {
+    attempts.sort((a, b) => {
+      const timeDiff = Date.parse(a.reviewedAt) - Date.parse(b.reviewedAt);
+      if (timeDiff !== 0) return timeDiff;
+      return a.maxId - b.maxId;
+    });
+
+    const latest = attempts[attempts.length - 1];
+    if (!latest || !latest.isError) {
+      continue;
+    }
+
+    const mistakes = attempts.filter((a) => a.isError);
+    const lastMistake = mistakes[mistakes.length - 1] ?? latest;
+
+    active.push({
+      drillId,
+      totalMistakes: mistakes.length,
+      lastMistakeAt: lastMistake.reviewedAt,
+      lastReviewedAt: latest.reviewedAt,
+      lastRating: latest.rating,
+    });
+  }
+
+  active.sort((a, b) => Date.parse(b.lastMistakeAt) - Date.parse(a.lastMistakeAt));
+  return active;
+}
+
+export async function getActiveMistakes(): Promise<ActiveMistakeEntry[]> {
+  const logs = await db.reviewLogs.toArray();
+  return getActiveMistakesFromLogs(logs);
+}
+
+export async function getDrillMistakeCounts(): Promise<Record<string, number>> {
+  const logs = await db.reviewLogs.toArray();
+  const countedAttempts = new Set<string>();
+  const counts: Record<string, number> = {};
+
+  for (const log of logs) {
+    if (
+      log.drillId.startsWith(GRAMMAR_SELF_REVIEW_PREFIX) ||
+      log.drillId.startsWith(DIALOGUE_LOG_PREFIX) ||
+      log.drillId.startsWith(VERB_TRAINER_PREFIX)
+    ) {
+      continue;
+    }
+    if (!log.isCorrect || log.rating === RATING_AGAIN_VALUE) {
+      const attemptKey = `${log.drillId}::${log.reviewedAt}`;
+      if (!countedAttempts.has(attemptKey)) {
+        countedAttempts.add(attemptKey);
+        counts[log.drillId] = (counts[log.drillId] ?? 0) + 1;
+      }
+    }
   }
   return counts;
+}
+
+export async function recordDialogueCompleted(
+  dialogueId: string,
+  grammarNodeId: string,
+  now: Date = new Date()
+): Promise<void> {
+  await db.reviewLogs.add({
+    cardId: makeCardId('grammar', grammarNodeId),
+    entityType: 'grammar',
+    entityId: grammarNodeId,
+    drillId: `${DIALOGUE_LOG_PREFIX}${dialogueId}`,
+    isCorrect: true,
+    usedHint: false,
+    isRetry: false,
+    rating: 3,
+    reviewedAt: now.toISOString(),
+  });
+}
+
+export async function getDialogueLastSeenMap(): Promise<Record<string, string>> {
+  const logs = await db.reviewLogs.toArray();
+  const map: Record<string, string> = {};
+  for (const log of logs) {
+    if (!log.drillId.startsWith(DIALOGUE_LOG_PREFIX)) continue;
+    const dialogueId = log.drillId.slice(DIALOGUE_LOG_PREFIX.length);
+    const prev = map[dialogueId];
+    if (!prev || Date.parse(log.reviewedAt) > Date.parse(prev)) {
+      map[dialogueId] = log.reviewedAt;
+    }
+  }
+  return map;
+}
+
+export async function recordVerbAttempt(params: {
+  lexemeId: string;
+  isCorrect: boolean;
+  mode: 'forms' | 'context';
+  isRetry: boolean;
+  now?: Date;
+}): Promise<StoredCard> {
+  const now = params.now ?? new Date();
+  const rating: ReviewRating = params.isCorrect ? (params.isRetry ? 'hard' : 'good') : 'again';
+  const cardId = makeCardId('lexeme', params.lexemeId);
+  let updatedCard!: StoredCard;
+
+  await db.transaction('rw', db.cards, db.reviewLogs, db.dailyStats, async () => {
+    const existing =
+      (await db.cards.get(cardId)) ?? createNewStoredCard('lexeme', params.lexemeId, now);
+    const outcome = reviewStoredCard(existing, rating, now);
+    await db.cards.put(outcome.card);
+    updatedCard = outcome.card;
+
+    await db.reviewLogs.add({
+      cardId,
+      entityType: 'lexeme',
+      entityId: params.lexemeId,
+      drillId: `${VERB_TRAINER_PREFIX}${params.mode}:${params.lexemeId}`,
+      isCorrect: params.isCorrect,
+      usedHint: false,
+      isRetry: params.isRetry,
+      rating: outcome.rating,
+      reviewedAt: now.toISOString(),
+    });
+
+    const today = formatLocalDate(now);
+    const stat = (await db.dailyStats.get(today)) ?? {
+      date: today,
+      completedDrills: 0,
+      correctDrills: 0,
+      mistakes: 0,
+      sessionsCompleted: 0,
+    };
+    stat.completedDrills += 1;
+    if (params.isCorrect) {
+      stat.correctDrills += 1;
+    } else {
+      stat.mistakes += 1;
+    }
+    await db.dailyStats.put(stat);
+  });
+
+  return updatedCard;
 }
 
 export function computeStreak(stats: DailyStatEntry[], now: Date = new Date()): number {
@@ -273,7 +592,6 @@ export function computeStreak(stats: DailyStatEntry[], now: Date = new Date()): 
   const cursor = new Date(now);
   cursor.setHours(12, 0, 0, 0);
 
-  // Если сегодня ещё не было активности, разрешаем засчитать стрик, закончившийся вчера.
   if (!activeDates.has(formatLocalDate(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }
@@ -287,9 +605,17 @@ export function computeStreak(stats: DailyStatEntry[], now: Date = new Date()): 
 }
 
 export async function resetAllProgress(): Promise<void> {
-  await db.transaction('rw', db.cards, db.reviewLogs, db.dailyStats, async () => {
-    await db.cards.clear();
-    await db.reviewLogs.clear();
-    await db.dailyStats.clear();
-  });
+  await db.transaction(
+    'rw',
+    db.cards,
+    db.reviewLogs,
+    db.dailyStats,
+    db.writingEntries,
+    async () => {
+      await db.cards.clear();
+      await db.reviewLogs.clear();
+      await db.dailyStats.clear();
+      await db.writingEntries.clear();
+    }
+  );
 }

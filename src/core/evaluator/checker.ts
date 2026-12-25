@@ -235,3 +235,60 @@ export function checkDrillAnswer(drill: DrillTemplate, answer: DrillAnswer): Che
     }
   }
 }
+
+export type DialogueGapAnswer =
+  | { mode: 'choice'; optionId: string }
+  | { mode: 'input'; text: string };
+
+/**
+ * Проверяет ответ в интерактивной реплике мини-диалога (choice / input)
+ * с переиспользованием normalizer и пословного diff.
+ */
+export function checkDialogueGap(
+  gap: import('../../content/schemas').DialogueGap,
+  answer: DialogueGapAnswer
+): CheckResult {
+  if (gap.mode !== answer.mode) {
+    throw new Error(`Несоответствие режима ответа (${answer.mode}) режиму пропуска (${gap.mode})`);
+  }
+
+  if (gap.mode === 'choice') {
+    const choiceAnswer = answer as Extract<DialogueGapAnswer, { mode: 'choice' }>;
+    const correctOption = gap.options.find((o) => o.isCorrect);
+    const selectedOption = gap.options.find((o) => o.id === choiceAnswer.optionId);
+    const isCorrect = Boolean(selectedOption?.isCorrect);
+    return {
+      isCorrect,
+      expectedDisplay: correctOption?.text ?? '',
+      userDisplay: selectedOption?.text ?? '',
+      selectedOptionExplanationRu: selectedOption?.feedbackRu,
+      feedbackRu: selectedOption?.feedbackRu ?? correctOption?.feedbackRu ?? '',
+    };
+  }
+
+  const inputAnswer = answer as Extract<DialogueGapAnswer, { mode: 'input' }>;
+  const isCorrect = gap.acceptedAnswers.some((accepted) =>
+    areAnswersEquivalent(inputAnswer.text, accepted)
+  );
+  if (isCorrect) {
+    return {
+      isCorrect: true,
+      expectedDisplay: gap.canonicalAnswer,
+      userDisplay: inputAnswer.text.trim(),
+      feedbackRu: gap.explanationRu,
+    };
+  }
+
+  const closest = findClosestAcceptedAnswer(
+    inputAnswer.text,
+    gap.acceptedAnswers,
+    gap.canonicalAnswer
+  );
+  return {
+    isCorrect: false,
+    expectedDisplay: closest,
+    userDisplay: inputAnswer.text.trim(),
+    feedbackRu: gap.explanationRu,
+    diff: buildWordDiff(inputAnswer.text, closest),
+  };
+}

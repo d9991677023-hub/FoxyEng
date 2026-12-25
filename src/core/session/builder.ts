@@ -1,13 +1,18 @@
-import type { DrillTemplate, DrillType, GrammarNode } from '../../content/schemas';
+import type { Dialogue, DrillTemplate, DrillType, GrammarNode } from '../../content/schemas';
 import { selectDueCards, type StoredCard } from '../fsrs/scheduler';
 
-export type SessionStage = 'warmup' | 'micro_rule' | 'drill' | 'retry';
+export type SessionStage = 'warmup' | 'micro_rule' | 'drill' | 'retry' | 'dialogue';
 
 export type SessionItem =
   | {
       uid: string;
       stage: 'micro_rule';
       grammarNode: GrammarNode;
+    }
+  | {
+      uid: string;
+      stage: 'dialogue';
+      dialogue: Dialogue;
     }
   | {
       uid: string;
@@ -19,6 +24,8 @@ export type SessionItem =
 export interface BuildSessionInput {
   grammarNodes: GrammarNode[];
   drills: DrillTemplate[];
+  dialogues?: Dialogue[];
+  lastSeenDialogueIds?: Record<string, string>;
   cards: StoredCard[];
   now?: Date;
   maxWarmup?: number;
@@ -30,6 +37,7 @@ export interface BuiltSession {
   warmupCount: number;
   microRuleCount: number;
   drillCount: number;
+  dialogueCount: number;
   dueCardsCount: number;
 }
 
@@ -41,9 +49,6 @@ const DRILL_TYPE_ORDER: DrillType[] = [
   'micro_translate',
 ];
 
-/**
- * Сортирует упражнения так, чтобы в начале сессии были представлены все 5 типов дриллов.
- */
 function orderDrillsByTypeVariety(drills: DrillTemplate[]): DrillTemplate[] {
   const buckets = new Map<DrillType, DrillTemplate[]>();
   for (const type of DRILL_TYPE_ORDER) {
@@ -70,11 +75,38 @@ function orderDrillsByTypeVariety(drills: DrillTemplate[]): DrillTemplate[] {
 }
 
 /**
- * Собирает ежедневную сессию в 4 фазы:
- * 1) FSRS-разминка (due-карточки → быстрые дриллы)
- * 2) Микро-правило (карточка грамматического контраста)
- * 3) Основной активный дрилл (все 5 типов упражнений)
- * 4) Повтор ошибок в хвосте (добавляется динамически через enqueueRetryItem)
+ * Выбирает наиболее релевантный мини-диалог: приоритет у пересечения с активными grammarNodeIds
+ * и наименее недавнего просмотра (давно не встречался или ещё не открывался).
+ */
+export function selectSessionDialogue(
+  dialogues: Dialogue[],
+  preferredGrammarIds: Set<string>,
+  lastSeenMap: Record<string, string> = {}
+): Dialogue | null {
+  if (dialogues.length === 0) return null;
+
+  const ranked = [...dialogues].sort((a, b) => {
+    const overlapA = a.grammarNodeIds.filter((id) => preferredGrammarIds.has(id)).length;
+    const overlapB = b.grammarNodeIds.filter((id) => preferredGrammarIds.has(id)).length;
+    if (overlapA !== overlapB) {
+      return overlapB - overlapA;
+    }
+
+    const seenA = lastSeenMap[a.id] ? Date.parse(lastSeenMap[a.id]!) : 0;
+    const seenB = lastSeenMap[b.id] ? Date.parse(lastSeenMap[b.id]!) : 0;
+    return seenA - seenB;
+  });
+
+  return ranked[0] ?? null;
+}
+
+/**
+ * Собирает ежедневную сессию:
+ * 1) FSRS-разминка (warmup)
+ * 2) Микро-правило (micro_rule)
+ * 3) Активный дрилл 5 типов (drill)
+ * 4) Повтор ошибок в хвосте (retry)
+ * 5) Контекстный мини-диалог в финале (dialogue)
  */
 export function buildDailySession(input: BuildSessionInput): BuiltSession {
   const now = input.now ?? new Date();
@@ -85,7 +117,7 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
   const usedDrillIds = new Set<string>();
   const items: SessionItem[] = [];
 
-  // 1) FSRS-разминка: берём ранее изученные (или первые due) карточки и находим для них дриллы
+  // 1) FSRS-разминка
   const warmupDrills: DrillTemplate[] = [];
   for (const card of dueCards) {
     if (warmupDrills.length >= maxWarmup) break;
@@ -111,7 +143,7 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
     });
   });
 
-  // 2) Микро-правило: выбираем тему, которая встречается в due-карточках или первую тему
+  // 2) Микро-правило
   const dueGrammarIds = new Set(
     dueCards.filter((c) => c.entityType === 'grammar').map((c) => c.entityId)
   );
@@ -128,7 +160,7 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
     microRuleCount = 1;
   }
 
-  // 3) Основной дрилл: приоритет на разнообразие всех 5 типов упражнений
+  // 3) Основной дрилл
   const remainingDrills = orderDrillsByTypeVariety(
     input.drills.filter((d) => !usedDrillIds.has(d.id))
   ).slice(0, maxDrills);
@@ -142,30 +174,103 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
     });
   });
 
+  // 4) Финальный мини-диалог
+  const activeGrammarIds = new Set(input.grammarNodes.map((g) => g.id));
+  if (focusGrammar) {
+    activeGrammarIds.add(focusGrammar.id);
+  }
+  const chosenDialogue = selectSessionDialogue(
+    input.dialogues ?? [],
+    activeGrammarIds,
+    input.lastSeenDialogueIds
+  );
+
+  let dialogueCount = 0;
+  if (chosenDialogue) {
+    items.push({
+      uid: `dialogue-${chosenDialogue.id}`,
+      stage: 'dialogue',
+      dialogue: chosenDialogue,
+    });
+    dialogueCount = 1;
+  }
+
   return {
     items,
     warmupCount: warmupDrills.length,
     microRuleCount,
     drillCount: remainingDrills.length,
+    dialogueCount,
     dueCardsCount: dueCards.length,
   };
 }
 
 /**
- * Помещает ошибочно решённое задание в хвост очереди на повторное прохождение.
+ * Помещает ошибочно решённое задание в хвост очереди, сохраняя финальный диалог в самом конце.
  */
 export function enqueueRetryItem(
   queue: SessionItem[],
   drill: DrillTemplate,
   retryCounter: number
 ): SessionItem[] {
-  return [
-    ...queue,
-    {
-      uid: `retry-${drill.id}-${retryCounter}`,
-      stage: 'retry',
-      drill,
-      isRetry: true,
-    },
-  ];
+  const retryItem: SessionItem = {
+    uid: `retry-${drill.id}-${retryCounter}`,
+    stage: 'retry',
+    drill,
+    isRetry: true,
+  };
+
+  const dialogueIndex = queue.findIndex((item) => item.stage === 'dialogue');
+  if (dialogueIndex === -1) {
+    return [...queue, retryItem];
+  }
+
+  return [...queue.slice(0, dialogueIndex), retryItem, ...queue.slice(dialogueIndex)];
+}
+
+/**
+ * Собирает точечную сессию только по проблемным drillId из загруженных паков.
+ */
+export function buildMistakesSession(
+  drillIds: string[],
+  packs: Array<{ drills: DrillTemplate[] }>,
+  options?: { limit?: number }
+): BuiltSession {
+  const limit = options?.limit ?? 12;
+  const drillById = new Map<string, DrillTemplate>();
+  for (const pack of packs) {
+    for (const drill of pack.drills) {
+      drillById.set(drill.id, drill);
+    }
+  }
+
+  const seen = new Set<string>();
+  const selected: DrillTemplate[] = [];
+  for (const id of drillIds) {
+    if (seen.has(id)) continue;
+    const drill = drillById.get(id);
+    if (drill) {
+      seen.add(id);
+      selected.push(drill);
+    }
+    if (selected.length >= limit) {
+      break;
+    }
+  }
+
+  const items: SessionItem[] = selected.map((drill, idx) => ({
+    uid: `mistake-${drill.id}-${idx}`,
+    stage: 'drill',
+    drill,
+    isRetry: false,
+  }));
+
+  return {
+    items,
+    warmupCount: 0,
+    microRuleCount: 0,
+    drillCount: items.length,
+    dialogueCount: 0,
+    dueCardsCount: items.length,
+  };
 }

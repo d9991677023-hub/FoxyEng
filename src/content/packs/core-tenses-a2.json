@@ -688,5 +688,114 @@
       "hintRu": "Для «сейчас» используй Present Continuous: I'm making...",
       "explanationRu": "Действие в момент речи («сейчас») передаётся через I am / I'm making tea now."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-core-tenses-01",
+      "title": "Утренняя планёрка в офисе",
+      "contextRu": "Двое коллег обсуждают, что сделали вчера и чем заняты прямо сейчас.",
+      "grammarNodeIds": [
+        "past-simple-vs-present-perfect",
+        "present-simple-vs-present-continuous"
+      ],
+      "lexemeIds": ["finish", "meet", "make"],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Анна",
+          "textEn": "Morning! Have you seen Mark today?",
+          "textRu": "Доброе утро! Ты видел Марка сегодня?",
+          "audioKey": "dlg-core-tenses-01-t1"
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Макс",
+          "textEn": "Yes, we ___ yesterday at lunch, and now he is in a call.",
+          "textRu": "Да, мы встретились вчера за обедом, а сейчас он на звонке.",
+          "audioKey": "dlg-core-tenses-01-t2",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Маркер yesterday указывает на конкретный момент в прошлом.",
+            "options": [
+              {
+                "id": "a",
+                "text": "met",
+                "isCorrect": true,
+                "feedbackRu": "Точно! Yesterday требует Past Simple: meet → met."
+              },
+              {
+                "id": "b",
+                "text": "have met",
+                "isCorrect": false,
+                "feedbackRu": "Present Perfect не сочетается с закрытым временем yesterday."
+              },
+              {
+                "id": "c",
+                "text": "are meeting",
+                "isCorrect": false,
+                "feedbackRu": "Present Continuous описывает сейчас или план, а речь о вчера."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Анна",
+          "textEn": "Great. ___ the final slides yet?",
+          "textRu": "Отлично. Ты уже закончил финальные слайды?",
+          "audioKey": "dlg-core-tenses-01-t3",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Слово yet в вопросе связывает результат с настоящим моментом.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Did you finish",
+                "isCorrect": false,
+                "feedbackRu": "С маркером результата yet выбираем Present Perfect, а не Past Simple."
+              },
+              {
+                "id": "b",
+                "text": "Have you finished",
+                "isCorrect": true,
+                "feedbackRu": "Отлично! Вопрос о готовности к настоящему моменту: Have you finished ... yet?"
+              },
+              {
+                "id": "c",
+                "text": "Are you finishing",
+                "isCorrect": false,
+                "feedbackRu": "Yet требует совершенной формы (Present Perfect), а не процесса."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Макс",
+          "textEn": "Almost! I ___ the last chart right now.",
+          "textRu": "Почти! Я делаю последний график прямо сейчас.",
+          "audioKey": "dlg-core-tenses-01-t4",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "am making",
+            "acceptedAnswers": ["am making", "'m making"],
+            "hintRu": "Введи форму глагола make для «прямо сейчас» (два слова: связка + -ing).",
+            "explanationRu": "Right now → Present Continuous: I am making (или I'm making)."
+          }
+        },
+        {
+          "id": "t5",
+          "speaker": "A",
+          "speakerName": "Анна",
+          "textEn": "Awesome, thanks! Let's check them in five minutes.",
+          "textRu": "Супер, спасибо! Давай посмотрим их через пять минут.",
+          "audioKey": "dlg-core-tenses-01-t5"
+        }
+      ]
+    }
   ]
 }

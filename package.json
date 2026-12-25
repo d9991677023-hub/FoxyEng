@@ -12,7 +12,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "vitest run tests/content.validation.test.ts",
-    "generate:icons": "node scripts/generate-icons.mjs"
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "optimize:mascot": "node scripts/optimize-mascot.mjs",
+    "audio:dry-run": "node scripts/generate-audio.mjs --dry-run",
+    "audio:generate": "node scripts/generate-audio.mjs --only-missing"
   },
   "dependencies": {
     "dexie": "^4.4.7",
@@ -31,6 +34,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",

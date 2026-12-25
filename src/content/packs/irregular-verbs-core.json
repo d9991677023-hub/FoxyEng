@@ -1,0 +1,537 @@
+{
+  "id": "irregular-verbs-core",
+  "version": "1.0.0",
+  "title": "Неправильные глаголы (Core 40)",
+  "descriptionRu": "40 самых частотных неправильных глаголов, сгруппированных по фонетическим паттернам A-A-A, A-B-B, A-B-C и i-a-u с контекстом V2/V3.",
+  "level": "A2-B1",
+  "grammarNodes": [
+    {
+      "id": "gram_irregular_verb_patterns",
+      "title": "Паттерны неправильных глаголов",
+      "cefr": "A2",
+      "summaryRu": "Неправильные глаголы легче запоминать не по алфавиту, а звуковыми группами: неизменные (A-A-A), две одинаковые формы (A-B-B), три разные формы (A-B-C) и чередование гласных i-a-u.",
+      "formula": "AAA (put-put-put) • ABB (get-got-got) • ABC (break-broke-broken) • IAU (sing-sang-sung)",
+      "markers": ["yesterday (V2)", "already / yet (V3)", "was/were + V3", "have/has + V3"],
+      "ruTrap": "Главная ошибка — ставить вторую форму (V2) после have/has/was (например, I have broke или It was wrote) либо добавлять -ed к неправильным глаголам (buyed, goed, catched).",
+      "contrast": {
+        "left": {
+          "label": "V2 (Past Simple)",
+          "formula": "Subject + V2",
+          "usageRu": "Употребляется самостоятельно в утверждениях Past Simple без вспомогательных глаголов.",
+          "exampleEn": "He broke the screen yesterday.",
+          "exampleRu": "Он разбил экран вчера."
+        },
+        "right": {
+          "label": "V3 (Past Participle)",
+          "formula": "have/has/be + V3",
+          "usageRu": "Работает в паре с have/has (Perfect) или am/is/are/was/were (Passive).",
+          "exampleEn": "The screen has been broken twice.",
+          "exampleRu": "Экран разбивали уже дважды."
+        }
+      },
+      "signalWords": {
+        "left": ["yesterday", "last night", "two days ago", "in 2021"],
+        "right": ["already", "just", "ever", "never", "since", "was/were"]
+      },
+      "ruleStepsRu": [
+        "Учи глаголы тройками вслух по паттерну: AAA, ABB, ABC или i-a-u.",
+        "Если перед глаголом нет have/has/to be — выбирай V2 (Past Simple).",
+        "Если есть have/has (Perfect) или am/is/are/was/were (Passive) — всегда ставь V3."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "She has broke her glasses.",
+          "right": "She has broken her glasses.",
+          "noteRu": "После has обязательна третья форма broken (V3), а не broke (V2)."
+        },
+        {
+          "wrong": "They catched the early train.",
+          "right": "They caught the early train.",
+          "noteRu": "Глагол catch неправильный: catch – caught – caught."
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "put", "lemma": "put", "pos": "verb", "translationRu": "класть, ставить", "ipa": "/pʊt/",
+      "forms": { "past": "put", "pastParticiple": "put", "presentParticiple": "putting", "thirdPerson": "puts" },
+      "verbPattern": "AAA", "collocations": ["put on", "put away", "put down"],
+      "contextExamples": [
+        { "sentence": "I put the keys on the table yesterday.", "translationRu": "Я положил ключи на стол вчера.", "tense": "v2", "gapSentence": "I ___ (put) the keys on the table yesterday.", "expectedForm": "put" },
+        { "sentence": "She has already put the milk in the fridge.", "translationRu": "Она уже поставила молоко в холодильник.", "tense": "v3", "gapSentence": "She has already ___ (put) the milk in the fridge.", "expectedForm": "put" }
+      ],
+      "exampleEn": "I put the keys on the table yesterday.", "exampleRu": "Я положил ключи на стол вчера.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "cut", "lemma": "cut", "pos": "verb", "translationRu": "резать, сокращать", "ipa": "/kʌt/",
+      "forms": { "past": "cut", "pastParticiple": "cut", "presentParticiple": "cutting", "thirdPerson": "cuts" },
+      "verbPattern": "AAA", "collocations": ["cut down", "cut costs", "cut in half"],
+      "contextExamples": [
+        { "sentence": "He cut the paper neatly.", "translationRu": "Он аккуратно разрезал бумагу.", "tense": "v2", "gapSentence": "He ___ (cut) the paper neatly yesterday.", "expectedForm": "cut" },
+        { "sentence": "They have cut the budget by 10%.", "translationRu": "Они сократили бюджет на 10%.", "tense": "v3", "gapSentence": "They have ___ (cut) the budget by 10%.", "expectedForm": "cut" }
+      ],
+      "exampleEn": "They have cut the budget by 10%.", "exampleRu": "Они сократили бюджет на 10%.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "set", "lemma": "set", "pos": "verb", "translationRu": "устанавливать, задавать", "ipa": "/set/",
+      "forms": { "past": "set", "pastParticiple": "set", "presentParticiple": "setting", "thirdPerson": "sets" },
+      "verbPattern": "AAA", "collocations": ["set an alarm", "set a goal", "set up"],
+      "contextExamples": [
+        { "sentence": "I set my alarm for 7 am.", "translationRu": "Я поставил будильник на 7 утра.", "tense": "v2", "gapSentence": "I ___ (set) my alarm for 7 am last night.", "expectedForm": "set" },
+        { "sentence": "The date has already been set.", "translationRu": "Дата уже назначена.", "tense": "v3", "gapSentence": "The date has already been ___ (set).", "expectedForm": "set" }
+      ],
+      "exampleEn": "I set my alarm for 7 am.", "exampleRu": "Я поставил будильник на 7 утра.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "hit", "lemma": "hit", "pos": "verb", "translationRu": "ударять, достигать", "ipa": "/hɪt/",
+      "forms": { "past": "hit", "pastParticiple": "hit", "presentParticiple": "hitting", "thirdPerson": "hits" },
+      "verbPattern": "AAA", "collocations": ["hit a target", "hit the road", "hit send"],
+      "contextExamples": [
+        { "sentence": "The ball hit the window.", "translationRu": "Мяч попал в окно.", "tense": "v2", "gapSentence": "The ball ___ (hit) the window yesterday.", "expectedForm": "hit" },
+        { "sentence": "We have hit our monthly goal.", "translationRu": "Мы достигли месячной цели.", "tense": "v3", "gapSentence": "We have ___ (hit) our monthly goal.", "expectedForm": "hit" }
+      ],
+      "exampleEn": "We have hit our monthly goal.", "exampleRu": "Мы достигли месячной цели.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "cost", "lemma": "cost", "pos": "verb", "translationRu": "стоить", "ipa": "/kɒst/",
+      "forms": { "past": "cost", "pastParticiple": "cost", "presentParticiple": "costing", "thirdPerson": "costs" },
+      "verbPattern": "AAA", "collocations": ["cost a fortune", "cost time", "cost extra"],
+      "contextExamples": [
+        { "sentence": "The trip cost 500 euros.", "translationRu": "Поездка стоила 500 евро.", "tense": "v2", "gapSentence": "The trip ___ (cost) 500 euros last summer.", "expectedForm": "cost" },
+        { "sentence": "That mistake has cost us a week.", "translationRu": "Та ошибка стоила нам недели.", "tense": "v3", "gapSentence": "That mistake has ___ (cost) us a week.", "expectedForm": "cost" }
+      ],
+      "exampleEn": "The trip cost 500 euros.", "exampleRu": "Поездка стоила 500 евро.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "let", "lemma": "let", "pos": "verb", "translationRu": "позволять, разрешать", "ipa": "/let/",
+      "forms": { "past": "let", "pastParticiple": "let", "presentParticiple": "letting", "thirdPerson": "lets" },
+      "verbPattern": "AAA", "collocations": ["let me know", "let go", "let in"],
+      "contextExamples": [
+        { "sentence": "She let me borrow her bike.", "translationRu": "Она разрешила мне взять её велосипед.", "tense": "v2", "gapSentence": "She ___ (let) me borrow her bike yesterday.", "expectedForm": "let" },
+        { "sentence": "They have let us stay late.", "translationRu": "Нам разрешили остаться допоздна.", "tense": "v3", "gapSentence": "They have ___ (let) us stay late.", "expectedForm": "let" }
+      ],
+      "exampleEn": "She let me borrow her bike.", "exampleRu": "Она разрешила мне взять её велосипед.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "bring", "lemma": "bring", "pos": "verb", "translationRu": "приносить, привозить", "ipa": "/brɪŋ/",
+      "forms": { "past": "brought", "pastParticiple": "brought", "presentParticiple": "bringing", "thirdPerson": "brings" },
+      "verbPattern": "ABB", "collocations": ["bring back", "bring coffee", "bring up"],
+      "contextExamples": [
+        { "sentence": "He brought fresh fruit to the office.", "translationRu": "Он принёс свежие фрукты в офис.", "tense": "v2", "gapSentence": "He ___ (bring) fresh fruit yesterday.", "expectedForm": "brought" },
+        { "sentence": "Have you brought your laptop?", "translationRu": "Ты принёс свой ноутбук?", "tense": "v3", "gapSentence": "Have you ___ (bring) your laptop?", "expectedForm": "brought" }
+      ],
+      "exampleEn": "He brought fresh fruit to the office.", "exampleRu": "Он принёс свежие фрукты в офис.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "build", "lemma": "build", "pos": "verb", "translationRu": "строить", "ipa": "/bɪld/",
+      "forms": { "past": "built", "pastParticiple": "built", "presentParticiple": "building", "thirdPerson": "builds" },
+      "verbPattern": "ABB", "collocations": ["build a house", "build trust", "build an app"],
+      "contextExamples": [
+        { "sentence": "They built this school in 2010.", "translationRu": "Они построили эту школу в 2010 году.", "tense": "v2", "gapSentence": "They ___ (build) this school in 2010.", "expectedForm": "built" },
+        { "sentence": "The bridge was built by local engineers.", "translationRu": "Мост был построен местными инженерами.", "tense": "v3", "gapSentence": "The bridge was ___ (build) by engineers.", "expectedForm": "built" }
+      ],
+      "exampleEn": "They built this school in 2010.", "exampleRu": "Они построили эту школу в 2010 году.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "catch", "lemma": "catch", "pos": "verb", "translationRu": "ловить, успевать (на транспорт)", "ipa": "/kætʃ/",
+      "forms": { "past": "caught", "pastParticiple": "caught", "presentParticiple": "catching", "thirdPerson": "catches" },
+      "verbPattern": "ABB", "collocations": ["catch a train", "catch a cold", "catch up"],
+      "contextExamples": [
+        { "sentence": "We caught the last bus home.", "translationRu": "Мы успели на последний автобус домой.", "tense": "v2", "gapSentence": "We ___ (catch) the last bus home yesterday.", "expectedForm": "caught" },
+        { "sentence": "I have never caught a fish.", "translationRu": "Я никогда не ловил рыбу.", "tense": "v3", "gapSentence": "I have never ___ (catch) a fish.", "expectedForm": "caught" }
+      ],
+      "exampleEn": "We caught the last bus home.", "exampleRu": "Мы успели на последний автобус домой.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "feel", "lemma": "feel", "pos": "verb", "translationRu": "чувствовать", "ipa": "/fiːl/",
+      "forms": { "past": "felt", "pastParticiple": "felt", "presentParticiple": "feeling", "thirdPerson": "feels" },
+      "verbPattern": "ABB", "collocations": ["feel better", "feel tired", "feel confident"],
+      "contextExamples": [
+        { "sentence": "I felt tired after the flight.", "translationRu": "Я чувствовал себя уставшим после перелёта.", "tense": "v2", "gapSentence": "I ___ (feel) tired after the flight yesterday.", "expectedForm": "felt" },
+        { "sentence": "She has felt much better this week.", "translationRu": "На этой неделе ей стало намного лучше.", "tense": "v3", "gapSentence": "She has ___ (feel) much better this week.", "expectedForm": "felt" }
+      ],
+      "exampleEn": "I felt tired after the flight.", "exampleRu": "Я чувствовал себя уставшим после перелёта.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "find", "lemma": "find", "pos": "verb", "translationRu": "находить", "ipa": "/faɪnd/",
+      "forms": { "past": "found", "pastParticiple": "found", "presentParticiple": "finding", "thirdPerson": "finds" },
+      "verbPattern": "ABB", "collocations": ["find out", "find a solution", "find time"],
+      "contextExamples": [
+        { "sentence": "She found her passport under the sofa.", "translationRu": "Она нашла свой паспорт под диваном.", "tense": "v2", "gapSentence": "She ___ (find) her passport yesterday.", "expectedForm": "found" },
+        { "sentence": "We have finally found the bug.", "translationRu": "Мы наконец нашли ошибку.", "tense": "v3", "gapSentence": "We have finally ___ (find) the bug.", "expectedForm": "found" }
+      ],
+      "exampleEn": "We have finally found the bug.", "exampleRu": "Мы наконец нашли ошибку.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "get", "lemma": "get", "pos": "verb", "translationRu": "получать, добираться", "ipa": "/ɡet/",
+      "forms": { "past": "got", "pastParticiple": "got", "presentParticiple": "getting", "thirdPerson": "gets" },
+      "acceptedV2": ["got"], "acceptedV3": ["got", "gotten"],
+      "verbPattern": "ABB", "collocations": ["get up", "get home", "get a message"],
+      "contextExamples": [
+        { "sentence": "I got your message an hour ago.", "translationRu": "Я получил твоё сообщение час назад.", "tense": "v2", "gapSentence": "I ___ (get) your message an hour ago.", "expectedForm": "got" },
+        { "sentence": "It has got colder since Monday.", "translationRu": "С понедельника стало холоднее.", "tense": "v3", "gapSentence": "It has ___ (get) colder since Monday.", "expectedForm": "got" }
+      ],
+      "exampleEn": "I got your message an hour ago.", "exampleRu": "Я получил твоё сообщение час назад.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "have", "lemma": "have", "pos": "verb", "translationRu": "иметь, проводить (время)", "ipa": "/hæv/",
+      "forms": { "past": "had", "pastParticiple": "had", "presentParticiple": "having", "thirdPerson": "has" },
+      "verbPattern": "ABB", "collocations": ["have breakfast", "have a meeting", "have time"],
+      "contextExamples": [
+        { "sentence": "We had a great dinner last night.", "translationRu": "У нас был отличный ужин вчера вечером.", "tense": "v2", "gapSentence": "We ___ (have) a great dinner last night.", "expectedForm": "had" },
+        { "sentence": "I have had this phone for three years.", "translationRu": "У меня этот телефон уже три года.", "tense": "v3", "gapSentence": "I have ___ (have) this phone for three years.", "expectedForm": "had" }
+      ],
+      "exampleEn": "We had a great dinner last night.", "exampleRu": "У нас был отличный ужин вчера вечером.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "hear", "lemma": "hear", "pos": "verb", "translationRu": "слышать", "ipa": "/hɪə/",
+      "forms": { "past": "heard", "pastParticiple": "heard", "presentParticiple": "hearing", "thirdPerson": "hears" },
+      "verbPattern": "ABB", "collocations": ["hear news", "hear from", "hear clearly"],
+      "contextExamples": [
+        { "sentence": "I heard a strange noise outside.", "translationRu": "Я услышал странный шум снаружи.", "tense": "v2", "gapSentence": "I ___ (hear) a strange noise last night.", "expectedForm": "heard" },
+        { "sentence": "Have you heard the latest news?", "translationRu": "Ты слышал последние новости?", "tense": "v3", "gapSentence": "Have you ___ (hear) the latest news?", "expectedForm": "heard" }
+      ],
+      "exampleEn": "Have you heard the latest news?", "exampleRu": "Ты слышал последние новости?", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "keep", "lemma": "keep", "pos": "verb", "translationRu": "хранить, продолжать", "ipa": "/kiːp/",
+      "forms": { "past": "kept", "pastParticiple": "kept", "presentParticiple": "keeping", "thirdPerson": "keeps" },
+      "verbPattern": "ABB", "collocations": ["keep in touch", "keep going", "keep a promise"],
+      "contextExamples": [
+        { "sentence": "She kept all the receipts.", "translationRu": "Она сохранила все чеки.", "tense": "v2", "gapSentence": "She ___ (keep) all the receipts last year.", "expectedForm": "kept" },
+        { "sentence": "He has kept his promise.", "translationRu": "Он сдержал своё обещание.", "tense": "v3", "gapSentence": "He has ___ (keep) his promise.", "expectedForm": "kept" }
+      ],
+      "exampleEn": "He has kept his promise.", "exampleRu": "Он сдержал своё обещание.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "learn", "lemma": "learn", "pos": "verb", "translationRu": "учить, узнавать", "ipa": "/lɜːn/",
+      "forms": { "past": "learned", "pastParticiple": "learned", "presentParticiple": "learning", "thirdPerson": "learns" },
+      "acceptedV2": ["learned", "learnt"], "acceptedV3": ["learned", "learnt"],
+      "verbPattern": "ABB", "collocations": ["learn English", "learn by heart", "learn fast"],
+      "contextExamples": [
+        { "sentence": "I learned ten new verbs yesterday.", "translationRu": "Вчера я выучил десять новых глаголов.", "tense": "v2", "gapSentence": "I ___ (learn) ten new verbs yesterday.", "expectedForm": "learned" },
+        { "sentence": "She has learned to drive.", "translationRu": "Она научилась водить машину.", "tense": "v3", "gapSentence": "She has ___ (learn) to drive.", "expectedForm": "learned" }
+      ],
+      "exampleEn": "She has learned to drive.", "exampleRu": "Она научилась водить машину.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "leave", "lemma": "leave", "pos": "verb", "translationRu": "уходить, оставлять", "ipa": "/liːv/",
+      "forms": { "past": "left", "pastParticiple": "left", "presentParticiple": "leaving", "thirdPerson": "leaves" },
+      "verbPattern": "ABB", "collocations": ["leave home", "leave a note", "leave early"],
+      "contextExamples": [
+        { "sentence": "They left the party at midnight.", "translationRu": "Они ушли с вечеринки в полночь.", "tense": "v2", "gapSentence": "They ___ (leave) the party at midnight.", "expectedForm": "left" },
+        { "sentence": "Someone has left an umbrella here.", "translationRu": "Кто-то оставил здесь зонт.", "tense": "v3", "gapSentence": "Someone has ___ (leave) an umbrella here.", "expectedForm": "left" }
+      ],
+      "exampleEn": "Someone has left an umbrella here.", "exampleRu": "Кто-то оставил здесь зонт.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "pay", "lemma": "pay", "pos": "verb", "translationRu": "платить, оплачивать", "ipa": "/peɪ/",
+      "forms": { "past": "paid", "pastParticiple": "paid", "presentParticiple": "paying", "thirdPerson": "pays" },
+      "verbPattern": "ABB", "collocations": ["pay by card", "pay attention", "pay rent"],
+      "contextExamples": [
+        { "sentence": "I paid for the tickets yesterday.", "translationRu": "Я оплатил билеты вчера.", "tense": "v2", "gapSentence": "I ___ (pay) for the tickets yesterday.", "expectedForm": "paid" },
+        { "sentence": "The bill has already been paid.", "translationRu": "Счёт уже оплачен.", "tense": "v3", "gapSentence": "The bill has already been ___ (pay).", "expectedForm": "paid" }
+      ],
+      "exampleEn": "The bill has already been paid.", "exampleRu": "Счёт уже оплачен.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "say", "lemma": "say", "pos": "verb", "translationRu": "говорить, сказать", "ipa": "/seɪ/",
+      "forms": { "past": "said", "pastParticiple": "said", "presentParticiple": "saying", "thirdPerson": "says" },
+      "verbPattern": "ABB", "collocations": ["say hello", "say sorry", "say yes"],
+      "contextExamples": [
+        { "sentence": "She said she was busy.", "translationRu": "Она сказала, что занята.", "tense": "v2", "gapSentence": "She ___ (say) she was busy yesterday.", "expectedForm": "said" },
+        { "sentence": "Nothing has been said about the delay.", "translationRu": "О задержке ничего не было сказано.", "tense": "v3", "gapSentence": "Nothing has been ___ (say) about it.", "expectedForm": "said" }
+      ],
+      "exampleEn": "She said she was busy.", "exampleRu": "Она сказала, что занята.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "sell", "lemma": "sell", "pos": "verb", "translationRu": "продавать", "ipa": "/sel/",
+      "forms": { "past": "sold", "pastParticiple": "sold", "presentParticiple": "selling", "thirdPerson": "sells" },
+      "verbPattern": "ABB", "collocations": ["sell out", "sell online", "sell a car"],
+      "contextExamples": [
+        { "sentence": "He sold his old bike last week.", "translationRu": "Он продал свой старый велосипед на прошлой неделе.", "tense": "v2", "gapSentence": "He ___ (sell) his old bike last week.", "expectedForm": "sold" },
+        { "sentence": "All tickets have been sold out.", "translationRu": "Все билеты распроданы.", "tense": "v3", "gapSentence": "All tickets have been ___ (sell) out.", "expectedForm": "sold" }
+      ],
+      "exampleEn": "He sold his old bike last week.", "exampleRu": "Он продал свой старый велосипед на прошлой неделе.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "be", "lemma": "be", "pos": "verb", "translationRu": "быть, находиться", "ipa": "/biː/",
+      "forms": { "past": "was", "pastParticiple": "been", "presentParticiple": "being", "thirdPerson": "is" },
+      "acceptedV2": ["was", "were"], "acceptedV3": ["been"],
+      "verbPattern": "ABC", "collocations": ["be ready", "be late", "be on time"],
+      "contextExamples": [
+        { "sentence": "I was at home all Sunday.", "translationRu": "Я был дома всё воскресенье.", "tense": "v2", "gapSentence": "I ___ (be) at home all Sunday.", "expectedForm": "was" },
+        { "sentence": "Have you ever been to Tokyo?", "translationRu": "Ты когда-нибудь был в Токио?", "tense": "v3", "gapSentence": "Have you ever ___ (be) to Tokyo?", "expectedForm": "been" }
+      ],
+      "exampleEn": "Have you ever been to Tokyo?", "exampleRu": "Ты когда-нибудь был в Токио?", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "break", "lemma": "break", "pos": "verb", "translationRu": "ломать, разбивать", "ipa": "/breɪk/",
+      "forms": { "past": "broke", "pastParticiple": "broken", "presentParticiple": "breaking", "thirdPerson": "breaks" },
+      "verbPattern": "ABC", "collocations": ["break down", "break a rule", "break a record"],
+      "contextExamples": [
+        { "sentence": "I broke my sunglasses yesterday.", "translationRu": "Я сломал свои очки вчера.", "tense": "v2", "gapSentence": "I ___ (break) my sunglasses yesterday.", "expectedForm": "broke" },
+        { "sentence": "The printer has broken again.", "translationRu": "Принтер снова сломался.", "tense": "v3", "gapSentence": "The printer has ___ (break) again.", "expectedForm": "broken" }
+      ],
+      "exampleEn": "The printer has broken again.", "exampleRu": "Принтер снова сломался.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "choose", "lemma": "choose", "pos": "verb", "translationRu": "выбирать", "ipa": "/tʃuːz/",
+      "forms": { "past": "chose", "pastParticiple": "chosen", "presentParticiple": "choosing", "thirdPerson": "chooses" },
+      "verbPattern": "ABC", "collocations": ["choose wisely", "choose a plan", "choose from"],
+      "contextExamples": [
+        { "sentence": "We chose the blue sofa.", "translationRu": "Мы выбрали синий диван.", "tense": "v2", "gapSentence": "We ___ (choose) the blue sofa yesterday.", "expectedForm": "chose" },
+        { "sentence": "She was chosen as team lead.", "translationRu": "Её выбрали тимлидом.", "tense": "v3", "gapSentence": "She was ___ (choose) as team lead.", "expectedForm": "chosen" }
+      ],
+      "exampleEn": "She was chosen as team lead.", "exampleRu": "Её выбрали тимлидом.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "do", "lemma": "do", "pos": "verb", "translationRu": "делать, выполнять", "ipa": "/duː/",
+      "forms": { "past": "did", "pastParticiple": "done", "presentParticiple": "doing", "thirdPerson": "does" },
+      "verbPattern": "ABC", "collocations": ["do homework", "do business", "do sport"],
+      "contextExamples": [
+        { "sentence": "She did all the tasks yesterday.", "translationRu": "Она выполнила все задачи вчера.", "tense": "v2", "gapSentence": "She ___ (do) all the tasks yesterday.", "expectedForm": "did" },
+        { "sentence": "Everything has been done on time.", "translationRu": "Всё сделано вовремя.", "tense": "v3", "gapSentence": "Everything has been ___ (do) on time.", "expectedForm": "done" }
+      ],
+      "exampleEn": "Everything has been done on time.", "exampleRu": "Всё сделано вовремя.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "drive", "lemma": "drive", "pos": "verb", "translationRu": "водить, ехать за рулём", "ipa": "/draɪv/",
+      "forms": { "past": "drove", "pastParticiple": "driven", "presentParticiple": "driving", "thirdPerson": "drives" },
+      "verbPattern": "ABC", "collocations": ["drive a car", "drive carefully", "drive to work"],
+      "contextExamples": [
+        { "sentence": "We drove to the coast last weekend.", "translationRu": "Мы ездили на машине к побережью на выходных.", "tense": "v2", "gapSentence": "We ___ (drive) to the coast last weekend.", "expectedForm": "drove" },
+        { "sentence": "Have you ever driven in the snow?", "translationRu": "Ты когда-нибудь водил по снегу?", "tense": "v3", "gapSentence": "Have you ever ___ (drive) in the snow?", "expectedForm": "driven" }
+      ],
+      "exampleEn": "We drove to the coast last weekend.", "exampleRu": "Мы ездили на машине к побережью на выходных.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "eat", "lemma": "eat", "pos": "verb", "translationRu": "есть, кушать", "ipa": "/iːt/",
+      "forms": { "past": "ate", "pastParticiple": "eaten", "presentParticiple": "eating", "thirdPerson": "eats" },
+      "verbPattern": "ABC", "collocations": ["eat out", "eat healthy", "eat lunch"],
+      "contextExamples": [
+        { "sentence": "We ate sushi last Friday.", "translationRu": "Мы ели суши в прошлую пятницу.", "tense": "v2", "gapSentence": "We ___ (eat) sushi last Friday.", "expectedForm": "ate" },
+        { "sentence": "Have you eaten yet?", "translationRu": "Ты уже поел?", "tense": "v3", "gapSentence": "Have you ___ (eat) yet?", "expectedForm": "eaten" }
+      ],
+      "exampleEn": "Have you eaten yet?", "exampleRu": "Ты уже поел?", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "fall", "lemma": "fall", "pos": "verb", "translationRu": "падать", "ipa": "/fɔːl/",
+      "forms": { "past": "fell", "pastParticiple": "fallen", "presentParticiple": "falling", "thirdPerson": "falls" },
+      "verbPattern": "ABC", "collocations": ["fall asleep", "fall down", "fall in love"],
+      "contextExamples": [
+        { "sentence": "Prices fell last quarter.", "translationRu": "Цены упали в прошлом квартале.", "tense": "v2", "gapSentence": "Prices ___ (fall) last quarter.", "expectedForm": "fell" },
+        { "sentence": "The temperature has fallen sharply.", "translationRu": "Температура резко упала.", "tense": "v3", "gapSentence": "The temperature has ___ (fall) sharply.", "expectedForm": "fallen" }
+      ],
+      "exampleEn": "The temperature has fallen sharply.", "exampleRu": "Температура резко упала.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "forget", "lemma": "forget", "pos": "verb", "translationRu": "забывать", "ipa": "/fəˈɡet/",
+      "forms": { "past": "forgot", "pastParticiple": "forgotten", "presentParticiple": "forgetting", "thirdPerson": "forgets" },
+      "verbPattern": "ABC", "collocations": ["forget a password", "forget about", "never forget"],
+      "contextExamples": [
+        { "sentence": "I forgot my charger yesterday.", "translationRu": "Я забыл зарядку вчера.", "tense": "v2", "gapSentence": "I ___ (forget) my charger yesterday.", "expectedForm": "forgot" },
+        { "sentence": "I have forgotten her phone number.", "translationRu": "Я забыл её номер телефона.", "tense": "v3", "gapSentence": "I have ___ (forget) her phone number.", "expectedForm": "forgotten" }
+      ],
+      "exampleEn": "I have forgotten her phone number.", "exampleRu": "Я забыл её номер телефона.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "give", "lemma": "give", "pos": "verb", "translationRu": "давать, дарить", "ipa": "/ɡɪv/",
+      "forms": { "past": "gave", "pastParticiple": "given", "presentParticiple": "giving", "thirdPerson": "gives" },
+      "verbPattern": "ABC", "collocations": ["give up", "give advice", "give feedback"],
+      "contextExamples": [
+        { "sentence": "He gave me great advice.", "translationRu": "Он дал мне отличный совет.", "tense": "v2", "gapSentence": "He ___ (give) me great advice yesterday.", "expectedForm": "gave" },
+        { "sentence": "We were given extra time.", "translationRu": "Нам дали дополнительное время.", "tense": "v3", "gapSentence": "We were ___ (give) extra time.", "expectedForm": "given" }
+      ],
+      "exampleEn": "He gave me great advice.", "exampleRu": "Он дал мне отличный совет.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "grow", "lemma": "grow", "pos": "verb", "translationRu": "расти, выращивать", "ipa": "/ɡrəʊ/",
+      "forms": { "past": "grew", "pastParticiple": "grown", "presentParticiple": "growing", "thirdPerson": "grows" },
+      "verbPattern": "ABC", "collocations": ["grow up", "grow fast", "grow plants"],
+      "contextExamples": [
+        { "sentence": "Sales grew by 20% last year.", "translationRu": "Продажи выросли на 20% в прошлом году.", "tense": "v2", "gapSentence": "Sales ___ (grow) by 20% last year.", "expectedForm": "grew" },
+        { "sentence": "The team has grown quickly.", "translationRu": "Команда быстро выросла.", "tense": "v3", "gapSentence": "The team has ___ (grow) quickly.", "expectedForm": "grown" }
+      ],
+      "exampleEn": "The team has grown quickly.", "exampleRu": "Команда быстро выросла.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "know", "lemma": "know", "pos": "verb", "translationRu": "знать", "ipa": "/nəʊ/",
+      "forms": { "past": "knew", "pastParticiple": "known", "presentParticiple": "knowing", "thirdPerson": "knows" },
+      "verbPattern": "ABC", "collocations": ["know well", "let me know", "widely known"],
+      "contextExamples": [
+        { "sentence": "I knew the answer immediately.", "translationRu": "Я сразу знал ответ.", "tense": "v2", "gapSentence": "I ___ (know) the answer immediately.", "expectedForm": "knew" },
+        { "sentence": "We have known each other for years.", "translationRu": "Мы знаем друг друга много лет.", "tense": "v3", "gapSentence": "We have ___ (know) each other for years.", "expectedForm": "known" }
+      ],
+      "exampleEn": "We have known each other for years.", "exampleRu": "Мы знаем друг друга много лет.", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "show", "lemma": "show", "pos": "verb", "translationRu": "показывать", "ipa": "/ʃəʊ/",
+      "forms": { "past": "showed", "pastParticiple": "shown", "presentParticiple": "showing", "thirdPerson": "shows" },
+      "verbPattern": "ABC", "collocations": ["show up", "show around", "show results"],
+      "contextExamples": [
+        { "sentence": "He showed us the new office.", "translationRu": "Он показал нам новый офис.", "tense": "v2", "gapSentence": "He ___ (show) us the new office yesterday.", "expectedForm": "showed" },
+        { "sentence": "The results were shown on screen.", "translationRu": "Результаты показали на экране.", "tense": "v3", "gapSentence": "The results were ___ (show) on screen.", "expectedForm": "shown" }
+      ],
+      "exampleEn": "He showed us the new office.", "exampleRu": "Он показал нам новый офис.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "speak", "lemma": "speak", "pos": "verb", "translationRu": "говорить (на языке), беседовать", "ipa": "/spiːk/",
+      "forms": { "past": "spoke", "pastParticiple": "spoken", "presentParticiple": "speaking", "thirdPerson": "speaks" },
+      "verbPattern": "ABC", "collocations": ["speak English", "speak loudly", "speak to"],
+      "contextExamples": [
+        { "sentence": "I spoke to the manager yesterday.", "translationRu": "Я поговорил с менеджером вчера.", "tense": "v2", "gapSentence": "I ___ (speak) to the manager yesterday.", "expectedForm": "spoke" },
+        { "sentence": "Have you spoken with Anna yet?", "translationRu": "Ты уже поговорил с Анной?", "tense": "v3", "gapSentence": "Have you ___ (speak) with Anna yet?", "expectedForm": "spoken" }
+      ],
+      "exampleEn": "Have you spoken with Anna yet?", "exampleRu": "Ты уже поговорил с Анной?", "cefr": "A1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "wear", "lemma": "wear", "pos": "verb", "translationRu": "носить (одежду)", "ipa": "/weə/",
+      "forms": { "past": "wore", "pastParticiple": "worn", "presentParticiple": "wearing", "thirdPerson": "wears" },
+      "verbPattern": "ABC", "collocations": ["wear a jacket", "wear glasses", "wear out"],
+      "contextExamples": [
+        { "sentence": "She wore a red coat yesterday.", "translationRu": "Вчера она была в красном пальто.", "tense": "v2", "gapSentence": "She ___ (wear) a red coat yesterday.", "expectedForm": "wore" },
+        { "sentence": "I have never worn a suit.", "translationRu": "Я никогда не носил костюм.", "tense": "v3", "gapSentence": "I have never ___ (wear) a suit.", "expectedForm": "worn" }
+      ],
+      "exampleEn": "She wore a red coat yesterday.", "exampleRu": "Вчера она была в красном пальто.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "begin", "lemma": "begin", "pos": "verb", "translationRu": "начинать", "ipa": "/bɪˈɡɪn/",
+      "forms": { "past": "began", "pastParticiple": "begun", "presentParticiple": "beginning", "thirdPerson": "begins" },
+      "verbPattern": "IAU", "collocations": ["begin with", "begin a journey", "begin work"],
+      "contextExamples": [
+        { "sentence": "The concert began at eight.", "translationRu": "Концерт начался в восемь.", "tense": "v2", "gapSentence": "The concert ___ (begin) at eight last night.", "expectedForm": "began" },
+        { "sentence": "Winter has already begun.", "translationRu": "Зима уже началась.", "tense": "v3", "gapSentence": "Winter has already ___ (begin).", "expectedForm": "begun" }
+      ],
+      "exampleEn": "The concert began at eight.", "exampleRu": "Концерт начался в восемь.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "ring", "lemma": "ring", "pos": "verb", "translationRu": "звонить, звенеть", "ipa": "/rɪŋ/",
+      "forms": { "past": "rang", "pastParticiple": "rung", "presentParticiple": "ringing", "thirdPerson": "rings" },
+      "verbPattern": "IAU", "collocations": ["ring a bell", "ring back", "phone rang"],
+      "contextExamples": [
+        { "sentence": "My phone rang during the meeting.", "translationRu": "Мой телефон зазвонил во время встречи.", "tense": "v2", "gapSentence": "My phone ___ (ring) during the meeting.", "expectedForm": "rang" },
+        { "sentence": "The bell has just rung.", "translationRu": "Звонок только что прозвенел.", "tense": "v3", "gapSentence": "The bell has just ___ (ring).", "expectedForm": "rung" }
+      ],
+      "exampleEn": "The bell has just rung.", "exampleRu": "Звонок только что прозвенел.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "sing", "lemma": "sing", "pos": "verb", "translationRu": "петь", "ipa": "/sɪŋ/",
+      "forms": { "past": "sang", "pastParticiple": "sung", "presentParticiple": "singing", "thirdPerson": "sings" },
+      "verbPattern": "IAU", "collocations": ["sing a song", "sing along", "sing loudly"],
+      "contextExamples": [
+        { "sentence": "They sang that song all night.", "translationRu": "Они пели ту песню всю ночь.", "tense": "v2", "gapSentence": "They ___ (sing) that song all night.", "expectedForm": "sang" },
+        { "sentence": "She has sung on a big stage.", "translationRu": "Она пела на большой сцене.", "tense": "v3", "gapSentence": "She has ___ (sing) on a big stage.", "expectedForm": "sung" }
+      ],
+      "exampleEn": "She has sung on a big stage.", "exampleRu": "Она пела на большой сцене.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "sink", "lemma": "sink", "pos": "verb", "translationRu": "тонуть, опускаться", "ipa": "/sɪŋk/",
+      "forms": { "past": "sank", "pastParticiple": "sunk", "presentParticiple": "sinking", "thirdPerson": "sinks" },
+      "verbPattern": "IAU", "collocations": ["sink fast", "sun sank", "sink in"],
+      "contextExamples": [
+        { "sentence": "The old boat sank in the storm.", "translationRu": "Старая лодка затонула в шторм.", "tense": "v2", "gapSentence": "The old boat ___ (sink) in the storm.", "expectedForm": "sank" },
+        { "sentence": "The sun has sunk below the hills.", "translationRu": "Солнце опустилось за холмы.", "tense": "v3", "gapSentence": "The sun has ___ (sink) below the hills.", "expectedForm": "sunk" }
+      ],
+      "exampleEn": "The old boat sank in the storm.", "exampleRu": "Старая лодка затонула в шторм.", "cefr": "B1", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "swim", "lemma": "swim", "pos": "verb", "translationRu": "плавать", "ipa": "/swɪm/",
+      "forms": { "past": "swam", "pastParticiple": "swum", "presentParticiple": "swimming", "thirdPerson": "swims" },
+      "verbPattern": "IAU", "collocations": ["swim across", "swim in the sea", "swim laps"],
+      "contextExamples": [
+        { "sentence": "We swam in the lake yesterday.", "translationRu": "Мы плавали в озере вчера.", "tense": "v2", "gapSentence": "We ___ (swim) in the lake yesterday.", "expectedForm": "swam" },
+        { "sentence": "Have you ever swum in the ocean?", "translationRu": "Ты когда-нибудь плавал в океане?", "tense": "v3", "gapSentence": "Have you ever ___ (swim) in the ocean?", "expectedForm": "swum" }
+      ],
+      "exampleEn": "We swam in the lake yesterday.", "exampleRu": "Мы плавали в озере вчера.", "cefr": "A2", "tags": ["irregular", "core"]
+    },
+    {
+      "id": "shrink", "lemma": "shrink", "pos": "verb", "translationRu": "сжиматься, садиться (о ткани)", "ipa": "/ʃrɪŋk/",
+      "forms": { "past": "shrank", "pastParticiple": "shrunk", "presentParticiple": "shrinking", "thirdPerson": "shrinks" },
+      "verbPattern": "IAU", "collocations": ["shrink in the wash", "shrink back", "budget shrank"],
+      "contextExamples": [
+        { "sentence": "My sweater shrank in hot water.", "translationRu": "Мой свитер сел в горячей воде.", "tense": "v2", "gapSentence": "My sweater ___ (shrink) in hot water.", "expectedForm": "shrank" },
+        { "sentence": "The market has shrunk this year.", "translationRu": "Рынок сократился в этом году.", "tense": "v3", "gapSentence": "The market has ___ (shrink) this year.", "expectedForm": "shrunk" }
+      ],
+      "exampleEn": "My sweater shrank in hot water.", "exampleRu": "Мой свитер сел в горячей воде.", "cefr": "B1", "tags": ["irregular", "core"]
+    }
+  ],
+  "drills": [
+    {
+      "id": "irv-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_irregular_verb_patterns",
+      "lexemeIds": ["break"],
+      "difficulty": 1,
+      "promptRu": "Выбери правильную форму глагола break после has.",
+      "hintRu": "После has всегда нужна третья форма (V3).",
+      "sentenceBefore": "Oh no, he has",
+      "sentenceAfter": "his coffee mug again.",
+      "options": [
+        { "id": "a", "text": "broken", "isCorrect": true, "explanationRu": "В Present Perfect (has + V3) используется третья форма: break → broke → broken." },
+        { "id": "b", "text": "broke", "isCorrect": false, "explanationRu": "Broke — это вторая форма (V2), она ставится без has/have в Past Simple." },
+        { "id": "c", "text": "breaked", "isCorrect": false, "explanationRu": "Глагол break неправильный — окончания -ed у него не бывает." }
+      ],
+      "explanationRu": "Паттерн ABC: break – broke – broken. После has всегда ставим V3."
+    },
+    {
+      "id": "irv-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_irregular_verb_patterns",
+      "lexemeIds": ["catch"],
+      "difficulty": 2,
+      "promptRu": "Переведи предложение в прошедшее время (Past Simple).",
+      "sourceSentence": "We catch the 8 am train every day.",
+      "instructionRu": "Напиши о вчерашнем дне: замени every day на yesterday.",
+      "canonicalAnswer": "We caught the 8 am train yesterday.",
+      "acceptedAnswers": ["We caught the 8 am train yesterday."],
+      "hintRu": "Паттерн ABB: catch → caught → caught.",
+      "explanationRu": "У глагола catch вторая и третья формы совпадают: caught."
+    },
+    {
+      "id": "irv-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_irregular_verb_patterns",
+      "lexemeIds": ["begin"],
+      "difficulty": 1,
+      "promptRu": "Собери фразу: «Фильм уже начался».",
+      "correctSequence": ["The", "movie", "has", "already", "begun"],
+      "distractors": ["began", "begin", "did"],
+      "hintRu": "Паттерн i-a-u: begin → began → begun.",
+      "explanationRu": "После has нужна третья форма с гласной u — begun."
+    },
+    {
+      "id": "irv-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_irregular_verb_patterns",
+      "lexemeIds": ["speak"],
+      "difficulty": 2,
+      "promptRu": "Найди неверную форму глагола после вспомогательного have.",
+      "tokens": ["Have", "you", "spoke", "to", "the", "doctor", "yet?"],
+      "errorIndex": 2,
+      "correctionOptions": ["spoken", "speaked", "speak"],
+      "correctCorrection": "spoken",
+      "correctionExplanations": {
+        "speaked": "Не подходит: глагол speak неправильный, формы с -ed не существует.",
+        "speak": "Не подходит: после have требуется третья форма V3 (spoken)."
+      },
+      "hintRu": "speak → spoke (V2) → spoken (V3).",
+      "explanationRu": "В Present Perfect после have обязательно ставится V3: Have you spoken...?"
+    },
+    {
+      "id": "irv-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_irregular_verb_patterns",
+      "lexemeIds": ["forget"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (Past Simple, yesterday).",
+      "sourceRu": "Я забыл свой пароль вчера.",
+      "canonicalAnswer": "I forgot my password yesterday.",
+      "acceptedAnswers": ["I forgot my password yesterday."],
+      "hintRu": "Паттерн ABC: forget → forgot (V2) → forgotten (V3).",
+      "explanationRu": "С маркером yesterday нужна вторая форма (V2): forgot."
+    }
+  ],
+  "dialogues": []
+}

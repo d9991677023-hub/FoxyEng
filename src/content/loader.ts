@@ -1,6 +1,7 @@
 import {
   ContentPackSchema,
   type ContentPack,
+  type Dialogue,
   type DrillTemplate,
   type GrammarNode,
   type Lexeme,
@@ -12,13 +13,15 @@ export interface ContentCatalog {
   grammarNodes: GrammarNode[];
   lexemes: Lexeme[];
   drills: DrillTemplate[];
+  dialogues: Dialogue[];
   grammarById: Map<string, GrammarNode>;
   lexemeById: Map<string, Lexeme>;
   drillById: Map<string, DrillTemplate>;
+  dialogueById: Map<string, Dialogue>;
 }
 
 /**
- * Проверяет Zod-схему пака и ссылочную целостность всех ID внутри него.
+ * Проверяет Zod-схему пака и ссылочную целостность всех ID внутри него (включая dialogues).
  */
 export function validateContentPack(rawPack: unknown): ContentPack {
   const parsed = ContentPackSchema.safeParse(rawPack);
@@ -70,6 +73,38 @@ export function validateContentPack(rawPack: unknown): ContentPack {
     }
   }
 
+  const dialogueIds = new Set<string>();
+  for (const dialogue of pack.dialogues) {
+    if (dialogueIds.has(dialogue.id)) {
+      issues.push(`Дубликат dialogue.id: "${dialogue.id}"`);
+    }
+    dialogueIds.add(dialogue.id);
+
+    const turnIds = new Set<string>();
+    for (const turn of dialogue.turns) {
+      if (turnIds.has(turn.id)) {
+        issues.push(`Дубликат turn.id "${turn.id}" в диалоге "${dialogue.id}"`);
+      }
+      turnIds.add(turn.id);
+    }
+
+    for (const grammarNodeId of dialogue.grammarNodeIds) {
+      if (!grammarIds.has(grammarNodeId)) {
+        issues.push(
+          `Диалог "${dialogue.id}" ссылается на несуществующий grammarNodeId: "${grammarNodeId}"`
+        );
+      }
+    }
+
+    for (const lexemeId of dialogue.lexemeIds) {
+      if (!lexemeIds.has(lexemeId)) {
+        issues.push(
+          `Диалог "${dialogue.id}" ссылается на несуществующий lexemeId: "${lexemeId}"`
+        );
+      }
+    }
+  }
+
   if (issues.length > 0) {
     throw new Error(`Нарушена целостность пака "${pack.id}": ${issues.join('; ')}`);
   }
@@ -78,12 +113,13 @@ export function validateContentPack(rawPack: unknown): ContentPack {
 }
 
 /**
- * Проверяет глобальную уникальность id у grammarNodes, lexemes и drills между всеми паками.
+ * Проверяет глобальную уникальность id у grammarNodes, lexemes, drills и dialogues между всеми паками.
  */
 export function validatePackCollection(packs: ContentPack[]): void {
   const grammarOwner = new Map<string, string>();
   const lexemeOwner = new Map<string, string>();
   const drillOwner = new Map<string, string>();
+  const dialogueOwner = new Map<string, string>();
   const issues: string[] = [];
 
   for (const pack of packs) {
@@ -113,6 +149,15 @@ export function validatePackCollection(packs: ContentPack[]): void {
         drillOwner.set(drill.id, pack.id);
       }
     }
+
+    for (const dialogue of pack.dialogues) {
+      const prev = dialogueOwner.get(dialogue.id);
+      if (prev) {
+        issues.push(`Коллизия dialogue.id "${dialogue.id}" между "${prev}" и "${pack.id}"`);
+      } else {
+        dialogueOwner.set(dialogue.id, pack.id);
+      }
+    }
   }
 
   if (issues.length > 0) {
@@ -126,9 +171,11 @@ export function buildCatalog(packs: ContentPack[]): ContentCatalog {
   const grammarNodes: GrammarNode[] = [];
   const lexemes: Lexeme[] = [];
   const drills: DrillTemplate[] = [];
+  const dialogues: Dialogue[] = [];
   const grammarById = new Map<string, GrammarNode>();
   const lexemeById = new Map<string, Lexeme>();
   const drillById = new Map<string, DrillTemplate>();
+  const dialogueById = new Map<string, Dialogue>();
 
   for (const pack of packs) {
     for (const node of pack.grammarNodes) {
@@ -143,6 +190,10 @@ export function buildCatalog(packs: ContentPack[]): ContentCatalog {
       drills.push(drill);
       drillById.set(drill.id, drill);
     }
+    for (const dialogue of pack.dialogues) {
+      dialogues.push(dialogue);
+      dialogueById.set(dialogue.id, dialogue);
+    }
   }
 
   return {
@@ -150,9 +201,11 @@ export function buildCatalog(packs: ContentPack[]): ContentCatalog {
     grammarNodes,
     lexemes,
     drills,
+    dialogues,
     grammarById,
     lexemeById,
     drillById,
+    dialogueById,
   };
 }
 
@@ -162,17 +215,16 @@ export function createEmptyCatalog(): ContentCatalog {
     grammarNodes: [],
     lexemes: [],
     drills: [],
+    dialogues: [],
     grammarById: new Map(),
     lexemeById: new Map(),
     drillById: new Map(),
+    dialogueById: new Map(),
   };
 }
 
 const packCache = new Map<string, ContentPack>();
 
-/**
- * Асинхронно загружает, валидирует и кэширует контент-пак по его ID из реестра.
- */
 export async function loadPackById(packId: string): Promise<ContentPack> {
   const cached = packCache.get(packId);
   if (cached) {
@@ -196,19 +248,15 @@ export async function loadPackById(packId: string): Promise<ContentPack> {
   return validated;
 }
 
-/**
- * Асинхронно загружает выбранные паки (или стартовый пак по умолчанию) и собирает каталог.
- */
-export async function loadPacks(packIds: readonly string[] = DEFAULT_PACK_IDS): Promise<ContentCatalog> {
+export async function loadPacks(
+  packIds: readonly string[] = DEFAULT_PACK_IDS
+): Promise<ContentCatalog> {
   const validIds = packIds.filter((id) => Boolean(getPackRegistryEntry(id)));
   const resolvedIds = validIds.length > 0 ? validIds : DEFAULT_PACK_IDS;
   const loaded = await Promise.all(resolvedIds.map((id) => loadPackById(id)));
   return buildCatalog(loaded);
 }
 
-/**
- * Загружает все зарегистрированные паки из реестра.
- */
 export async function loadAllPacks(): Promise<ContentCatalog> {
   return loadPacks(PACK_REGISTRY.map((entry) => entry.packId));
 }

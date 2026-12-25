@@ -1,7 +1,6 @@
 import {
   Flame,
   Play,
-  Sparkles,
   Clock,
   BookOpenCheck,
   Layers,
@@ -9,7 +8,10 @@ import {
   Download,
   Check,
   Loader2,
+  PenLine,
+  ArrowRightLeft,
 } from 'lucide-react';
+import { Mascot } from '../../components/Mascot';
 import { useAppStore } from '../../store/useAppStore';
 
 export function TodayView() {
@@ -26,37 +28,35 @@ export function TodayView() {
   const backupReminder = useAppStore((s) => s.backupReminder);
   const startSession = useAppStore((s) => s.startSession);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
+  const openVerbsTrainer = useAppStore((s) => s.openVerbsTrainer);
+  const openWriting = useAppStore((s) => s.openWriting);
   const togglePack = useAppStore((s) => s.togglePack);
   const exportBackup = useAppStore((s) => s.exportBackup);
 
-  const goalProgress = Math.min(
-    100,
-    Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100)
-  );
+  const goalRatio = Math.min(1, todayCompletedDrills / Math.max(1, dailyGoal));
+  const goalReached = todayCompletedDrills >= dailyGoal;
   const sessionDrillLabel = Math.min(drillsCount, 10);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Backup reminder banner */}
       {backupReminder.shouldRemind && (
-        <section className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-3.5 text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/40 dark:text-amber-200">
-          <div className="flex min-w-0 items-start gap-2.5">
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <section className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3.5 py-2.5 text-[var(--warning-text)]">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warning)]" />
             <div className="min-w-0 text-xs">
-              <div className="font-semibold">
+              <div className="font-semibold leading-snug">
                 {backupReminder.reason === 'never'
                   ? 'Сохрани первую резервную копию'
                   : `Бэкап не обновлялся ${backupReminder.daysSinceBackup ?? 7}+ дн.`}
               </div>
-              <div className="mt-0.5 opacity-85">
-                Защита прогресса от очистки хранилища в iOS Safari.
-              </div>
+              <div className="text-[11px] opacity-85">Защита данных iOS Safari</div>
             </div>
           </div>
           <button
             type="button"
             onClick={() => void exportBackup()}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl bg-amber-600 px-3 text-xs font-semibold text-white transition hover:bg-amber-700 active:scale-95"
+            className="pressable inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--warning)] px-3.5 text-xs font-semibold text-white"
           >
             <Download className="h-3.5 w-3.5" />
             JSON
@@ -64,37 +64,50 @@ export function TodayView() {
         </section>
       )}
 
-      {/* Hero header */}
-      <section className="rounded-3xl bg-gradient-to-br from-orange-500 to-amber-600 p-5 text-white shadow-lg shadow-orange-500/20">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-medium backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" />
-              FoxyEng • Offline-first
+      {/* Calm editorial Hero */}
+      <section className="surface-card rounded-3xl p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-2.5">
+            <div>
+              <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+                Сегодня
+              </h1>
+              <p className="mt-1 text-sm leading-snug text-[var(--text-secondary)]">
+                {goalReached
+                  ? 'Цель дня выполнена!'
+                  : 'Разминка, правило, дрилл 5 типов и диалог'}
+              </p>
             </div>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight">Ежедневная тренировка</h1>
-            <p className="mt-1 text-sm text-orange-50">
-              Разминка FSRS → микро-правило → активный дрилл 5 типов → повтор ошибок.
-            </p>
+            <div className="surface-subtle inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5">
+              <Flame className="h-4 w-4 text-[var(--accent)]" strokeWidth={2.2} />
+              <span className="tabular-nums text-base font-bold leading-none text-[var(--text-primary)]">
+                {streak}
+              </span>
+              <span className="text-xs font-medium leading-none text-[var(--text-muted)]">
+                дн. подряд
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col items-center rounded-2xl bg-white/20 px-3 py-2 text-center backdrop-blur-sm">
-            <Flame className="h-5 w-5 text-amber-200" />
-            <span className="text-lg font-bold leading-tight">{streak}</span>
-            <span className="text-[10px] uppercase tracking-wide text-orange-100">дней</span>
-          </div>
+
+          <Mascot
+            mood={goalReached ? 'celebrate' : 'idle'}
+            size="lg"
+            alt={goalReached ? 'Foxy празднует выполнение цели дня' : 'Лисичка Foxy'}
+          />
         </div>
 
+        {/* Daily goal bar (GPU scaleX) */}
         <div className="mt-5">
-          <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-orange-50">
-            <span>Цель на сегодня</span>
-            <span>
-              {todayCompletedDrills} / {dailyGoal} дриллов
+          <div className="mb-2 flex items-center justify-between text-xs">
+            <span className="font-medium text-[var(--text-secondary)]">Цель дня</span>
+            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              {todayCompletedDrills} / {dailyGoal}
             </span>
           </div>
-          <div className="h-2.5 overflow-hidden rounded-full bg-black/20">
+          <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
             <div
-              className="h-full rounded-full bg-white transition-all duration-300"
-              style={{ width: `${goalProgress}%` }}
+              className="progress-fill h-full w-full rounded-full bg-[var(--accent)]"
+              style={{ transform: `scaleX(${goalRatio})` }}
             />
           </div>
         </div>
@@ -103,45 +116,90 @@ export function TodayView() {
           type="button"
           disabled={isSwitchingPacks || drillsCount === 0}
           onClick={() => startSession()}
-          className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3.5 text-base font-bold text-orange-600 shadow-sm transition active:scale-[0.99] hover:bg-orange-50 disabled:opacity-60"
+          className="pressable btn-accent mt-5 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-semibold disabled:opacity-55"
         >
-          <Play className="h-5 w-5 fill-current" />
-          Начать сессию ({sessionDrillLabel} дриллов)
+          <Play className="h-4 w-4 fill-current" />
+          Начать сессию ({sessionDrillLabel})
         </button>
       </section>
 
-      {/* Status grid */}
-      <section className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Clock className="h-4 w-4 text-orange-500" />
-            К повторению (FSRS)
+      {/* Compact status row */}
+      <section className="surface-card grid grid-cols-2 divide-x divide-[var(--border-subtle)] rounded-2xl">
+        <div className="p-4">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+            <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
+            К повтору
           </div>
-          <div className="mt-2 text-2xl font-bold">{dueCardsCount}</div>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {dueCardsCount > 0 ? 'Готовы к разминке' : 'Все карточки повторены'}
+          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-[var(--text-primary)]">
+            {dueCardsCount}
+          </div>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            {dueCardsCount > 0 ? 'готовы к разминке' : 'всё повторено'}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Layers className="h-4 w-4 text-sky-500" />
-            В активных паках
+        <div className="p-4">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+            <Layers className="h-3.5 w-3.5 text-[var(--info)]" />
+            В паках
           </div>
-          <div className="mt-2 text-2xl font-bold">{drillsCount}</div>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-            {grammarNodesCount} темы • {lexemesCount} глаголов
+          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-[var(--text-primary)]">
+            {drillsCount}
+          </div>
+          <p className="tabular-nums mt-1 text-xs text-[var(--text-secondary)]">
+            {grammarNodesCount} тем • {lexemesCount} слов
           </p>
         </div>
       </section>
 
-      {/* Lazy content packs switcher */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">Активные контент-паки</h2>
-          {isSwitchingPacks && <Loader2 className="h-4 w-4 animate-spin text-orange-500" />}
+      {/* Quick launchers */}
+      <section className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={openVerbsTrainer}
+          className="pressable surface-card hover-lift flex min-h-22 flex-col items-start justify-between rounded-2xl p-3.5 text-left"
+        >
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--info-soft)] text-[var(--info-text)]">
+            <ArrowRightLeft className="h-4 w-4" />
+          </span>
+          <div className="mt-2.5">
+            <div className="text-sm font-semibold leading-tight text-[var(--text-primary)]">
+              Глаголы V1–V3
+            </div>
+            <div className="mt-0.5 text-xs text-[var(--text-muted)]">3 мин • 4 паттерна</div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => openWriting()}
+          className="pressable surface-card hover-lift flex min-h-22 flex-col items-start justify-between rounded-2xl p-3.5 text-left"
+        >
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--success-soft)] text-[var(--success-text)]">
+            <PenLine className="h-4 w-4" />
+          </span>
+          <div className="mt-2.5">
+            <div className="text-sm font-semibold leading-tight text-[var(--text-primary)]">
+              Свободное письмо
+            </div>
+            <div className="mt-0.5 text-xs text-[var(--text-muted)]">3–5 предложений</div>
+          </div>
+        </button>
+      </section>
+
+      {/* Content packs switcher (flattened with hairline dividers) */}
+      <section className="surface-card overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">Активные паки</h2>
+          {isSwitchingPacks ? (
+            <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
+          ) : (
+            <span className="tabular-nums text-xs text-[var(--text-muted)]">
+              {activePackIds.length} из {packRegistry.length}
+            </span>
+          )}
         </div>
-        <div className="mt-3 space-y-2">
+        <div className="divide-y divide-[var(--border-subtle)]">
           {packRegistry.map((pack) => {
             const active = activePackIds.includes(pack.packId);
             const isLastActive = active && activePackIds.length === 1;
@@ -151,31 +209,31 @@ export function TodayView() {
                 type="button"
                 disabled={isSwitchingPacks || isLastActive}
                 onClick={() => void togglePack(pack.packId)}
-                className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-left transition active:scale-[0.99] disabled:opacity-80 ${
-                  active
-                    ? 'border-orange-400 bg-orange-50/70 dark:border-orange-700 dark:bg-orange-950/30'
-                    : 'border-slate-200 bg-slate-50/60 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900'
+                className={`pressable flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left disabled:opacity-75 ${
+                  active ? 'bg-[var(--accent-soft)]/45' : 'bg-transparent hover:bg-[var(--surface-subtle)]/60'
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold">{pack.title}</span>
-                    <span className="rounded-md bg-white/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold text-[var(--text-primary)]">
+                      {pack.title}
+                    </span>
+                    <span className="surface-subtle rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
                       {pack.level}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
                     {pack.topicsPreview.join(' • ')}
                   </p>
                 </div>
                 <span
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150 ${
                     active
-                      ? 'border-orange-500 bg-orange-500 text-white'
-                      : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-800'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                      : 'border-[var(--border-strong)] bg-[var(--surface-card)]'
                   }`}
                 >
-                  {active && <Check className="h-3.5 w-3.5" />}
+                  {active && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
                 </span>
               </button>
             );
@@ -183,33 +241,36 @@ export function TodayView() {
         </div>
       </section>
 
-      {/* Session roadmap preview */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Структура сегодняшней сессии</h2>
+      {/* Session roadmap */}
+      <section className="surface-card rounded-2xl p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">Как строится сессия</h2>
           <button
             type="button"
             onClick={() => setActiveTab('grammar')}
-            className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 dark:text-orange-400"
+            className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-xs font-semibold text-[var(--accent-soft-text)]"
           >
-            <BookOpenCheck className="h-3.5 w-3.5" />
+            <BookOpenCheck className="h-4 w-4" />
             Правила
           </button>
         </div>
-        <ol className="mt-3 space-y-2.5 text-sm">
+        <ol className="mt-2 divide-y divide-[var(--border-subtle)] text-sm">
           {[
-            { step: '1', title: 'FSRS-разминка', desc: 'Быстрое вспоминание просроченных тем и слов' },
-            { step: '2', title: 'Микро-правило', desc: 'Короткий контраст двух времён на одном экране' },
-            { step: '3', title: 'Активный дрилл', desc: 'Cloze, трансформация, сборка, поиск ошибки, перевод' },
-            { step: '4', title: 'Повтор в хвосте', desc: 'Ошибки автоматически вернутся в конце очереди' },
+            { step: '1', title: 'FSRS-разминка', desc: 'Короткое повторение просроченных тем и слов' },
+            { step: '2', title: 'Микро-правило', desc: 'Контраст двух конструкций на одном экране' },
+            { step: '3', title: 'Активный дрилл', desc: 'Выбор, трансформация, сборка, ошибка, перевод' },
+            { step: '4', title: 'Повтор в хвосте', desc: 'Промахи возвращаются до конца сессии' },
+            { step: '5', title: 'Мини-диалог', desc: 'Закрепление в живой переписке' },
           ].map((item) => (
-            <li key={item.step} className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-700 dark:bg-orange-950/60 dark:text-orange-300">
+            <li key={item.step} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-0">
+              <span className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--text-secondary)]">
                 {item.step}
               </span>
-              <div>
-                <div className="font-medium leading-tight">{item.title}</div>
-                <div className="text-xs text-slate-500 dark:text-slate-400">{item.desc}</div>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold leading-tight text-[var(--text-primary)]">
+                  {item.title}
+                </div>
+                <div className="mt-0.5 text-xs text-[var(--text-muted)]">{item.desc}</div>
               </div>
             </li>
           ))}

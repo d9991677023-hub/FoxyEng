@@ -555,5 +555,100 @@
       "hintRu": "Для обещания используй will + help.",
       "explanationRu": "Обещание помощи в диалоге → I'll help you tomorrow."
     }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-future-forms-01",
+      "title": "Планы на выходные",
+      "contextRu": "Друзья договариваются о поездке и спонтанно распределяют задачи.",
+      "grammarNodeIds": [
+        "gram_future_will_vs_going_to",
+        "gram_future_arrangements_pc_vs_going_to"
+      ],
+      "lexemeIds": ["fly", "rain", "book"],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Лена",
+          "textEn": "So everything is ready! We ___ to Lisbon on Saturday morning.",
+          "textRu": "Итак, всё готово! Мы летим в Лиссабон в субботу утром.",
+          "audioKey": "dlg-future-forms-01-t1",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Билеты и дата уже зафиксированы — выбери форму договорённости.",
+            "options": [
+              {
+                "id": "a",
+                "text": "are flying",
+                "isCorrect": true,
+                "feedbackRu": "Верное решение! Фиксированная поездка с билетами → Present Continuous."
+              },
+              {
+                "id": "b",
+                "text": "will fly",
+                "isCorrect": false,
+                "feedbackRu": "Will звучит как спонтанная мысль, а поездка уже согласована и оплачена."
+              },
+              {
+                "id": "c",
+                "text": "fly",
+                "isCorrect": false,
+                "feedbackRu": "Present Simple используется для регулярного расписания, а не разовой поездки."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Дима",
+          "textEn": "Nice! Oh, look at those grey clouds — it ___ soon.",
+          "textRu": "Здорово! О, посмотри на эти серые тучи — скоро пойдёт дождь.",
+          "audioKey": "dlg-future-forms-01-t2",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Есть видимый признак прямо сейчас (серые тучи).",
+            "options": [
+              {
+                "id": "a",
+                "text": "will rain",
+                "isCorrect": false,
+                "feedbackRu": "Для прогноза по наглядному признаку сейчас естественнее going to."
+              },
+              {
+                "id": "b",
+                "text": "is going to rain",
+                "isCorrect": true,
+                "feedbackRu": "Отлично! Очевидное доказательство перед глазами → be going to."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Лена",
+          "textEn": "I hope the weather is better there. Have we booked the taxi to the airport?",
+          "textRu": "Надеюсь, там погода лучше. Мы уже заказали такси в аэропорт?",
+          "audioKey": "dlg-future-forms-01-t3"
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Дима",
+          "textEn": "Not yet — don't worry, I ___ it right now!",
+          "textRu": "Ещё нет — не переживай, я закажу его прямо сейчас!",
+          "audioKey": "dlg-future-forms-01-t4",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "will book",
+            "acceptedAnswers": ["will book", "'ll book"],
+            "hintRu": "Спонтанное решение прямо в диалоге: will + book.",
+            "explanationRu": "Решение родилось прямо в момент речи → I will book / I'll book."
+          }
+        }
+      ]
+    }
   ]
 }

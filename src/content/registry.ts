@@ -32,9 +32,27 @@ export const PACK_REGISTRY: readonly PackRegistryEntry[] = [
     topicsPreview: ['will vs be going to', 'Present Continuous vs be going to'],
     load: () => import('./packs/future-forms-a2-b1.json'),
   },
+  {
+    packId: 'b1-conditionals-passive',
+    title: 'Условия и Пассив',
+    level: 'B1',
+    description:
+      'Реальные vs гипотетические условия (First/Second Conditional) и страдательный залог в Present/Past.',
+    topicsPreview: ['First vs Second Conditional', 'Active vs Passive (Present/Past)'],
+    load: () => import('./packs/b1-conditionals-passive.json'),
+  },
+  {
+    packId: 'irregular-verbs-core',
+    title: 'Неправильные глаголы',
+    level: 'A2-B1',
+    description:
+      '40 частотных неправильных глаголов по фонетическим паттернам A-A-A, A-B-B, A-B-C и i-a-u.',
+    topicsPreview: ['40 частотных глаголов', 'Паттерны A-A-A / A-B-B / A-B-C / i-a-u'],
+    load: () => import('./packs/irregular-verbs-core.json'),
+  },
 ];
 
-export const DEFAULT_PACK_IDS: readonly string[] = ['core-tenses-a2'];
+export const DEFAULT_PACK_IDS: readonly string[] = ['core-tenses-a2', 'irregular-verbs-core'];
 
 export function getPackRegistryEntry(packId: string): PackRegistryEntry | undefined {
   return PACK_REGISTRY.find((entry) => entry.packId === packId);

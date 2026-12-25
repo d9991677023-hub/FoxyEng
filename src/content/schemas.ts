@@ -9,6 +9,9 @@ export type PackLevel = z.infer<typeof PackLevelSchema>;
 export const LexemePosSchema = z.enum(['verb', 'noun', 'adj', 'adv', 'phrase']);
 export type LexemePos = z.infer<typeof LexemePosSchema>;
 
+export const VerbPatternSchema = z.enum(['AAA', 'ABB', 'ABC', 'IAU', 'OTHER']);
+export type VerbPattern = z.infer<typeof VerbPatternSchema>;
+
 export const LexemeFormsSchema = z.object({
   past: z.string().min(1).optional(),
   pastParticiple: z.string().min(1).optional(),
@@ -16,13 +19,29 @@ export const LexemeFormsSchema = z.object({
   thirdPerson: z.string().min(1).optional(),
 });
 
+export const VerbContextExampleSchema = z.object({
+  sentence: z.string().min(1),
+  translationRu: z.string().min(1),
+  tense: z.enum(['v2', 'v3']),
+  gapSentence: z.string().min(1).optional(),
+  expectedForm: z.string().min(1).optional(),
+});
+export type VerbContextExample = z.infer<typeof VerbContextExampleSchema>;
+
 export const LexemeSchema = z.object({
   id: z.string().min(1),
   lemma: z.string().min(1),
   pos: LexemePosSchema,
   translationRu: z.string().min(1),
   transcription: z.string().min(1).optional(),
+  ipa: z.string().min(1).optional(),
+  audioKey: z.string().min(1).optional(),
   forms: LexemeFormsSchema.optional(),
+  acceptedV2: z.array(z.string().min(1)).optional(),
+  acceptedV3: z.array(z.string().min(1)).optional(),
+  verbPattern: VerbPatternSchema.optional(),
+  collocations: z.array(z.string().min(1)).optional(),
+  contextExamples: z.array(VerbContextExampleSchema).optional(),
   exampleEn: z.string().min(1),
   exampleRu: z.string().min(1),
   cefr: CefrLevelSchema,
@@ -143,6 +162,62 @@ export type TileBuilderDrill = z.infer<typeof TileBuilderDrillSchema>;
 export type ErrorSpottingDrill = z.infer<typeof ErrorSpottingDrillSchema>;
 export type MicroTranslateDrill = z.infer<typeof MicroTranslateDrillSchema>;
 
+export const DialogueGapOptionSchema = z.object({
+  id: z.string().min(1),
+  text: z.string().min(1),
+  isCorrect: z.boolean(),
+  feedbackRu: z.string().min(1),
+});
+
+export const DialogueChoiceGapSchema = z
+  .object({
+    mode: z.literal('choice'),
+    options: z.array(DialogueGapOptionSchema).min(2),
+    hintRu: z.string().min(1).optional(),
+  })
+  .refine((gap) => gap.options.filter((opt) => opt.isCorrect).length === 1, {
+    message: 'dialogue choice gap должен содержать ровно один правильный вариант',
+  });
+
+export const DialogueInputGapSchema = z.object({
+  mode: z.literal('input'),
+  canonicalAnswer: z.string().min(1),
+  acceptedAnswers: z.array(z.string().min(1)).min(1),
+  hintRu: z.string().min(1).optional(),
+  explanationRu: z.string().min(1),
+});
+
+export const DialogueGapSchema = z.discriminatedUnion('mode', [
+  DialogueChoiceGapSchema,
+  DialogueInputGapSchema,
+]);
+export type DialogueGap = z.infer<typeof DialogueGapSchema>;
+
+export const DialogueTurnSchema = z
+  .object({
+    id: z.string().min(1),
+    speaker: z.enum(['A', 'B']),
+    speakerName: z.string().min(1),
+    textEn: z.string().min(1),
+    textRu: z.string().min(1),
+    audioKey: z.string().min(1).optional(),
+    gap: DialogueGapSchema.optional(),
+  })
+  .refine((turn) => !turn.gap || turn.textEn.includes('___'), {
+    message: 'Реплика с полем gap обязана содержать маркер пропуска ___ в textEn',
+  });
+export type DialogueTurn = z.infer<typeof DialogueTurnSchema>;
+
+export const DialogueSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  contextRu: z.string().min(1),
+  grammarNodeIds: z.array(z.string().min(1)).min(1),
+  lexemeIds: z.array(z.string().min(1)).min(1),
+  turns: z.array(DialogueTurnSchema).min(3).max(6),
+});
+export type Dialogue = z.infer<typeof DialogueSchema>;
+
 export const ContentPackSchema = z.object({
   id: z.string().min(1),
   version: z.string().min(1),
@@ -152,6 +227,7 @@ export const ContentPackSchema = z.object({
   grammarNodes: z.array(GrammarNodeSchema).min(1),
   lexemes: z.array(LexemeSchema).min(1),
   drills: z.array(DrillTemplateSchema).min(1),
+  dialogues: z.array(DialogueSchema).default([]),
 });
 
 export type ContentPack = z.infer<typeof ContentPackSchema>;

@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { db, saveAppSettings } from './database';
+import { WritingFeedbackSchema } from '../writing/schemas';
+import { db, isSensitiveSettingKey, saveAppSettings } from './database';
 
 export const BACKUP_REMINDER_DAYS = 7;
 
@@ -45,15 +46,27 @@ const DailyStatBackupSchema = z.object({
   sessionsCompleted: z.number().int().min(0),
 });
 
+const WritingEntryBackupSchema = z.object({
+  id: z.string().min(1),
+  createdAt: z.string().min(1),
+  promptId: z.string().min(1),
+  grammarNodeId: z.string().min(1),
+  userText: z.string(),
+  selfCheckPassed: z.boolean(),
+  aiFeedback: WritingFeedbackSchema.optional(),
+});
+
 export const FoxyEngBackupSchema = z.object({
   app: z.literal('FoxyEng'),
-  schemaVersion: z.literal(1),
+  schemaVersion: z.union([z.literal(1), z.literal(2)]),
   exportedAt: z.string().min(1),
   tables: z.object({
     cards: z.array(StoredCardBackupSchema),
     reviewLogs: z.array(ReviewLogBackupSchema),
     settings: z.array(SettingBackupSchema),
     dailyStats: z.array(DailyStatBackupSchema),
+    // Обратная совместимость: старые бэкапы без writingEntries импортируются как []
+    writingEntries: z.array(WritingEntryBackupSchema).default([]),
   }),
 });
 
@@ -63,6 +76,7 @@ export interface ImportSummary {
   cardsCount: number;
   reviewLogsCount: number;
   dailyStatsCount: number;
+  writingEntriesCount: number;
   exportedAt: string;
 }
 
@@ -72,10 +86,6 @@ export interface BackupReminderStatus {
   daysSinceBackup: number | null;
 }
 
-/**
- * Чистая функция проверки необходимости напоминания о JSON-бэкапе:
- * срабатывает, если есть прогресс и бэкап никогда не делался или старше maxAgeDays дней.
- */
 export function shouldRemindBackup(params: {
   lastBackupAt: string | null;
   hasProgress: boolean;
@@ -128,8 +138,7 @@ export function shouldRemindBackup(params: {
 }
 
 /**
- * Экспортирует всю базу данных IndexedDB в валидированный JSON-снимок.
- * Обновляет lastBackupAt в settings перед снятием дампа.
+ * Экспортирует всю базу данных в JSON, явно исключая чувствительные API-ключи (BYOK).
  */
 export async function exportDatabaseBackup(now: Date = new Date()): Promise<{
   json: string;
@@ -138,22 +147,27 @@ export async function exportDatabaseBackup(now: Date = new Date()): Promise<{
   const exportedAt = now.toISOString();
   await saveAppSettings({ lastBackupAt: exportedAt });
 
-  const [cards, reviewLogs, settings, dailyStats] = await Promise.all([
+  const [cards, reviewLogs, rawSettings, dailyStats, writingEntries] = await Promise.all([
     db.cards.toArray(),
     db.reviewLogs.toArray(),
     db.settings.toArray(),
     db.dailyStats.toArray(),
+    db.writingEntries.toArray(),
   ]);
+
+  // Никогда не включаем API-ключи в JSON-бэкап!
+  const safeSettings = rawSettings.filter((row) => !isSensitiveSettingKey(row.key));
 
   const data: FoxyEngBackup = {
     app: 'FoxyEng',
-    schemaVersion: 1,
+    schemaVersion: 2,
     exportedAt,
     tables: {
       cards,
       reviewLogs,
-      settings,
+      settings: safeSettings,
       dailyStats,
+      writingEntries,
     },
   };
 
@@ -165,6 +179,7 @@ export async function exportDatabaseBackup(now: Date = new Date()): Promise<{
 
 /**
  * Валидирует структуру JSON ДО очистки таблиц Dexie и атомарно восстанавливает бэкап.
+ * Поддерживает старые v1-бэкапы без writingEntries и сохраняет локально заданный API-ключ.
  */
 export async function importDatabaseBackup(rawJson: string): Promise<ImportSummary> {
   let parsedJson: unknown;
@@ -184,19 +199,27 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
   }
 
   const backup = parsed.data;
+  const sanitizedIncomingSettings = backup.tables.settings.filter(
+    (row) => !isSensitiveSettingKey(row.key)
+  );
 
-  // Валидация полностью завершена до открытия write-транзакции и очистки таблиц.
   await db.transaction(
     'rw',
     db.cards,
     db.reviewLogs,
     db.settings,
     db.dailyStats,
+    db.writingEntries,
     async () => {
+      // Сохраняем локальные секретные ключи, чтобы восстановление бэкапа не затирало BYOK-ключ
+      const existingSettings = await db.settings.toArray();
+      const preservedSecrets = existingSettings.filter((row) => isSensitiveSettingKey(row.key));
+
       await db.cards.clear();
       await db.reviewLogs.clear();
       await db.settings.clear();
       await db.dailyStats.clear();
+      await db.writingEntries.clear();
 
       if (backup.tables.cards.length > 0) {
         await db.cards.bulkPut(backup.tables.cards);
@@ -204,11 +227,15 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
       if (backup.tables.reviewLogs.length > 0) {
         await db.reviewLogs.bulkPut(backup.tables.reviewLogs);
       }
-      if (backup.tables.settings.length > 0) {
-        await db.settings.bulkPut(backup.tables.settings);
+      const mergedSettings = [...sanitizedIncomingSettings, ...preservedSecrets];
+      if (mergedSettings.length > 0) {
+        await db.settings.bulkPut(mergedSettings);
       }
       if (backup.tables.dailyStats.length > 0) {
         await db.dailyStats.bulkPut(backup.tables.dailyStats);
+      }
+      if (backup.tables.writingEntries.length > 0) {
+        await db.writingEntries.bulkPut(backup.tables.writingEntries);
       }
     }
   );
@@ -217,13 +244,11 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
     cardsCount: backup.tables.cards.length,
     reviewLogsCount: backup.tables.reviewLogs.length,
     dailyStatsCount: backup.tables.dailyStats.length,
+    writingEntriesCount: backup.tables.writingEntries.length,
     exportedAt: backup.exportedAt,
   };
 }
 
-/**
- * Запускает скачивание файла бэкапа в браузере.
- */
 export function triggerBackupDownload(json: string, filename?: string): void {
   const dateStamp = new Date().toISOString().slice(0, 10);
   const name = filename ?? `foxyeng-backup-${dateStamp}.json`;

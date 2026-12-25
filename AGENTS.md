@@ -3,66 +3,72 @@
 Этот документ фиксирует архитектурные границы, контракты и критерии качества для разработчиков и ИИ-агентов, работающих с репозиторием **FoxyEng**.
 
 ## 1. Назначение и принципы продукта
-- **FoxyEng** — offline-first PWA для ежедневного изучения английского с упором на грамматику, контраст времён и активный дрилл (не только карточки слов).
-- **100% client-side / offline-first:** никаких обязательных бэкенд-сервисов; вся статика, ленивые чанки контент-паков, PNG/SVG-иконки и JSON кэшируются через Workbox (`vite-plugin-pwa`).
-- **Mobile-first (iOS Safari PWA):** управление одной рукой (нижняя навигация, крупные tap targets ≥ 44px), корректные safe-area отступы, светлая и тёмная темы, регулярный экспорт/импорт JSON-бэкапа (защита от очистки IndexedDB в iOS, напоминание раз в 7 дней).
+- **FoxyEng** — offline-first PWA для ежедневного изучения английского с упором на грамматику, контраст времён, активный дрилл, контекстные мини-диалоги, неправильные глаголы, аналитику FSRS и свободное письмо.
+- **100% client-side / offline-first:** никаких обязательных бэкенд-сервисов; статика, ленивые чанки JSON-паков и PNG/SVG-иконки кэшируются через Workbox precache (`vite-plugin-pwa`), а опциональные MP3-файлы — через `runtimeCaching` (`CacheFirst`, `foxyeng-audio-v1`).
+- **Mobile-first (iOS Safari PWA):** управление одной рукой (нижняя навигация — не более 5 иконок для 375 px, крупные tap targets ≥ 44 px), корректные safe-area отступы, светлая и тёмная темы, регулярный экспорт/импорт JSON-бэкапа (напоминание раз в 7 дней).
 
 ## 2. Технологический стек
 - Vite + React 19 + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`).
-- Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react`.
-- Хранение: `dexie` (IndexedDB). Состояние UI и текущей сессии: `zustand`.
-- Интервальные повторения: `ts-fsrs`.
-- Валидация контента и бэкапов: `zod`.
+- Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react` (никаких тяжёлых библиотек графиков — только чистый адаптивный SVG).
+- Хранение: `dexie` (IndexedDB v2 с таблицей `writingEntries`). Состояние UI и сессии: `zustand`.
+- Интервальные повторения и `retrievability`: `ts-fsrs`.
+- Валидация контента, бэкапов и ответов LLM: `zod`.
 - Тесты: `vitest` + `fake-indexeddb`.
 - Генерация растровых PNG-иконок: `@resvg/resvg-js` (`scripts/generate-icons.mjs`).
+- Предгенерация офлайн-MP3: `scripts/generate-audio.mjs` (Edge TTS CLI, `--dry-run`, `--only-missing`, `--accent`).
 
 ## 3. Архитектурные границы (строгие правила)
 1. **`src/features/**` (UI-слой) НЕ импортирует напрямую `dexie` или `ts-fsrs`.**
-   - Вся работа с БД, FSRS-планировщиком, проверкой ответов и сборкой сессий идёт исключительно через `src/core/**` и `src/store/useAppStore.ts`.
+   - Вся работа с БД, FSRS-планировщиком, аналитикой, проверкой ответов, письмом, экспортом и тренажёром глаголов идёт исключительно через `src/core/**` и `src/store/useAppStore.ts`.
    - Запрещены прямые обращения к `db` (`FoxyEngDatabase`) из React-компонентов.
 2. **`src/content/**` (слой данных и контрактов)** содержит:
    - строгие Zod-схемы (`schemas.ts`);
    - легковесный реестр с ленивыми `import()` (`registry.ts`);
    - асинхронный загрузчик с кэшем и проверкой ссылочной целостности (`loader.ts`);
    - JSON-паки (`packs/*.json`).
-   - Контент не зависит от React, Zustand, Dexie или `ts-fsrs`.
 3. **`src/core/**` (доменная логика)** не зависит от React-компонентов и UI-стилей:
-   - `core/db/` — схема Dexie, CRUD-репозиторий, напоминание о бэкапе и атомарный JSON-бэкап/восстановление;
-   - `core/fsrs/` — чистая обёртка над `ts-fsrs`;
-   - `core/evaluator/` — нормализация строк, проверка 5 типов упражнений и генерация пословного diff;
-   - `core/session/` — чистый сборщик ежедневной сессии и очередь повторов ошибок.
-4. **`src/store/`** координирует UI-состояние, переключение паков, активную сессию и синхронизацию с `core/db/`.
+   - `core/db/` — схема Dexie v2 (`cards`, `reviewLogs`, `settings`, `dailyStats`, `writingEntries`), агрегация активных ошибок, история диалогов, учёт тренажёра глаголов и атомарный JSON-бэкап/восстановление;
+   - `core/fsrs/` — чистая обёртка над `ts-fsrs` (`previewNextIntervals`, `formatIntervalRu`, `deriveDefaultRating`);
+   - `core/analytics/` — детерминированный расчёт `True Retention` (без первичных `New` знакомств), распределения зрелости карточек, прогноза нагрузки на 14 дней (`get_retrievability`), карты слабых мест по `GrammarNode` и тепловой карты активности;
+   - `core/writing/` — банк тем (`prompts.ts`), офлайн-анализатор маркеров и генератор промптов (`localAnalyzer.ts`), Zod-схема ответа (`schemas.ts`) и опциональный BYOK-клиент (`llmClient.ts`: OpenAI-compatible и Google Gemini REST API);
+   - `core/export/` — экспорт личного словаря (и опционально правил) в `Anki TSV` (заголовки Anki 2.1.54+) и `CSV` для Excel (UTF-8 BOM, RFC 4180);
+   - `core/audio/` — `AudioProvider`, `StaticAudioProvider`, `WebSpeechAudioProvider` (iOS Safari фиксы) и `HybridAudioProvider` (`audioService`);
+   - `core/evaluator/` — нормализация строк, проверка 5 типов дриллов и диалогов (`checkDialogueGap`), пословный diff;
+   - `core/session/` — чистый сборщик ежедневной сессии (с финальным мини-диалогом), `buildMistakesSession` и очередь повторов;
+   - `core/verbs/` — объединение/дедупликация неправильных глаголов из активных паков, фильтрация по паттернам (`AAA`/`ABB`/`ABC`/`IAU`), проверка V2/V3 и контекста.
+4. **`src/store/`** координирует UI-состояние, переключение паков, активную сессию (единственная запись FSRS-оценки при переходе «Далее»), аудио/LLM-настройки, письмо и синхронизацию с `core/db/`.
 
-## 4. Контракты контента и добавление новых паков
-- Все 5 типов упражнений описаны через `z.discriminatedUnion('type', [...])`:
-  - `contrast_cloze`
-  - `morph_drill`
-  - `tile_builder`
-  - `error_spotting`
-  - `micro_translate`
-- Каждый `GrammarNode` обязан содержать `formula`, `markers` и `ruTrap` (типичная ошибка русскоязычных).
-- Каждый `grammarNodeId` и `lexemeId` внутри `drills` обязан существовать в соответствующем списке пака.
-- **Глобальная уникальность ID:** `id` у `grammarNodes`, `lexemes` и `drills` обязаны быть уникальными между **всеми** паками, чтобы исключить коллизии в Dexie/FSRS.
-- При добавлении нового файла `src/content/packs/*.json` обязательно зарегистрируй его в `src/content/registry.ts` через динамический `import()` и прогони `npm run validate:content`.
-- **Любое добавление или изменение JSON-паков обязано проходить `npm run validate:content` (и `tests/content.validation.test.ts`).**
+## 4. Приватность API-ключей (BYOK), аудио и FSRS
+- **API-ключи НИКОГДА не попадают в резервную копию:** `core/db/backup.ts` явно вычищает `llmApiKey` / любые `*apiKey*` ключи при экспорте JSON и сохраняет локально заданный ключ пользователя при восстановлении бэкапа.
+- **Гибридный `audioService` (`HybridAudioProvider`):** запускает статический MP3 синхронно без `await` до `audio.play()`; при отсутствии ключа в `manifest.json` или ошибке загрузки откатывается на `WebSpeechAudioProvider`. Не включать `audio/**/*.mp3` в `workbox.globPatterns`.
+- **Клавиатура без свайпов:** шорткаты (`1`–`4`, `R`, `H`) игнорируются при фокусе в `<input>` / `<textarea>`, `Enter` защищён от `event.repeat`.
+- **Единая запись FSRS:** переоценка сложности (`Снова / Трудно / Хорошо / Легко`) в `SessionView` выполняется в памяти и записывается в `reviewLogs` **ровно один раз** при переходе «Далее» (`ratingOverride`).
 
-## 5. Правила тестирования, PWA и Definition of Done
+## 5. Контракты контента и добавление новых паков
+- Все 5 типов дриллов описаны через `z.discriminatedUnion('type', [...])`: `contrast_cloze`, `morph_drill`, `tile_builder`, `error_spotting`, `micro_translate`.
+- `DialogueSchema` описывает интерактивный мини-диалог (3–6 реплик, `gap` обязан содержать `___` в `textEn`).
+- `LexemeSchema` поддерживает поля тренажёра глаголов (`verbPattern`, `ipa`, `acceptedV2`, `acceptedV3`, `collocations`, `contextExamples`).
+- Каждый `GrammarNode` обязан содержать `formula`, `markers` и `ruTrap`.
+- **Глобальная уникальность ID:** `id` у `grammarNodes`, `lexemes`, `drills` и `dialogues` обязаны быть уникальными между **всеми** паками (при добавлении JSON-пака регистрируй его в `src/content/registry.ts`).
+- У вариантов `contrast_cloze` не начинать `explanationRu` с `"Верно!"`.
+
+## 6. Правила тестирования, PWA и Definition of Done
 - **Любые изменения в `src/core/**` обязаны быть покрыты юнит-тестами в `tests/` (Vitest).**
-- Импорт бэкапа в `core/db/backup.ts` обязан проходить Zod-валидацию **до** очистки таблиц Dexie.
-- При изменении логотипа перегенерируй PNG-иконки командой `npm run generate:icons`; `tests/pwa-assets.test.ts` проверяет сигнатуру PNG и точные размеры.
-- Не отключать `strict` и `noUncheckedIndexedAccess` в `tsconfig.json`; не использовать `any` и небезопасные подавления типов без крайней необходимости.
-- В `vite.config.ts` сохранять настраиваемый `base: process.env.VITE_BASE_PATH || './'` и `manualChunks` (без предупреждений о чанках >500 kB) для корректного деплоя на GitHub Pages.
+- Импорт бэкапа обязан проходить Zod-валидацию **до** очистки таблиц Dexie и поддерживать старые `v1`-бэкапы без `writingEntries`.
+- В `vite.config.ts` сохранять `base: process.env.VITE_BASE_PATH || './'`, `manualChunks` (без предупреждений >500 kB) и `runtimeCaching` для `/audio/*.mp3`.
 - Перед завершением любой задачи все проверки обязаны проходить с кодом 0:
   ```bash
-  npm run generate:icons
+  npm run audio:dry-run
   npm run typecheck
   npm test
   VITE_BASE_PATH="/FoxyEng/" npm run build
   ```
 
-## 6. Команды
+## 7. Команды
 - `npm run dev` — локальный dev-сервер.
-- `npm run generate:icons` — генерация PNG-иконок для iOS и PWA из SVG-мастера.
+- `npm run generate:icons` — генерация PNG-иконок для iOS и PWA.
+- `npm run audio:dry-run` — инвентаризация фраз для MP3 без сети.
+- `npm run audio:generate` — генерация недостающих MP3 через `edge-tts`.
 - `npm run typecheck` — строгая проверка типов TypeScript.
 - `npm test` — полный прогон Vitest.
 - `npm run validate:content` — валидация всех JSON-паков, ссылочной целостности и глобальной уникальности ID.

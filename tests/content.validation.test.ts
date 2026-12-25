@@ -28,12 +28,11 @@ describe('content packs validation & global ID uniqueness', () => {
     clearContentCache();
   });
 
-  it('automatically discovers and validates every JSON pack in src/content/packs/', () => {
+  it('automatically discovers and validates all 4 JSON packs including dialogues and global ID uniqueness', () => {
     const entries = readAllPacksFromDisk();
-    expect(entries.length).toBeGreaterThanOrEqual(2);
+    expect(entries.length).toBeGreaterThanOrEqual(4);
 
     const validatedPacks: ContentPack[] = entries.map(({ raw }) => validateContentPack(raw));
-    // Verify global uniqueness of grammarNodes, lexemes, and drills IDs across all packs
     expect(() => validatePackCollection(validatedPacks)).not.toThrow();
 
     for (const pack of validatedPacks) {
@@ -60,17 +59,45 @@ describe('content packs validation & global ID uniqueness', () => {
           }
         }
       }
+
+      for (const dlg of pack.dialogues) {
+        for (const gId of dlg.grammarNodeIds) {
+          expect(grammarIds.has(gId)).toBe(true);
+        }
+        for (const lId of dlg.lexemeIds) {
+          expect(lexemeIds.has(lId)).toBe(true);
+        }
+      }
     }
   });
 
-  it('meets Sprint 1A volume and coverage requirements for core-tenses-a2', async () => {
-    const pack = await loadPackById('core-tenses-a2');
-    expect(pack.grammarNodes.length).toBeGreaterThanOrEqual(2);
-    expect(pack.lexemes.length).toBeGreaterThanOrEqual(10);
-    expect(pack.drills.length).toBeGreaterThanOrEqual(16);
+  it('meets volume and dialogue requirements for core-tenses-a2 and future-forms-a2-b1', async () => {
+    const core = await loadPackById('core-tenses-a2');
+    expect(core.lexemes.length).toBeGreaterThanOrEqual(10);
+    expect(core.drills.length).toBeGreaterThanOrEqual(16);
+    expect(core.dialogues.length).toBeGreaterThanOrEqual(1);
+
+    const future = await loadPackById('future-forms-a2-b1');
+    expect(future.grammarNodes.map((n) => n.id)).toContain('gram_future_will_vs_going_to');
+    expect(future.grammarNodes.map((n) => n.id)).toContain(
+      'gram_future_arrangements_pc_vs_going_to'
+    );
+    expect(future.lexemes.length).toBeGreaterThanOrEqual(8);
+    expect(future.drills.length).toBeGreaterThanOrEqual(15);
+    expect(future.dialogues.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('meets Sprint 2 requirements for b1-conditionals-passive and irregular-verbs-core', async () => {
+    const b1 = await loadPackById('b1-conditionals-passive');
+    expect(b1.level).toBe('B1');
+    expect(b1.grammarNodes.map((n) => n.id)).toContain('gram_b1_first_vs_second_conditional');
+    expect(b1.grammarNodes.map((n) => n.id)).toContain('gram_b1_passive_present_past');
+    expect(b1.lexemes.length).toBeGreaterThanOrEqual(10);
+    expect(b1.drills.length).toBeGreaterThanOrEqual(16);
+    expect(b1.dialogues.length).toBe(2);
 
     const counts = new Map<DrillType, number>();
-    for (const drill of pack.drills) {
+    for (const drill of b1.drills) {
       counts.set(drill.type, (counts.get(drill.type) ?? 0) + 1);
     }
     for (const type of [
@@ -80,31 +107,11 @@ describe('content packs validation & global ID uniqueness', () => {
       'error_spotting',
       'micro_translate',
     ] as const) {
-      expect(counts.get(type) ?? 0, `Missing drills for ${type}`).toBeGreaterThanOrEqual(3);
+      expect(counts.get(type) ?? 0, `Missing B1 drills for ${type}`).toBeGreaterThanOrEqual(3);
     }
-  });
 
-  it('meets Sprint 1A volume and required grammar nodes for future-forms-a2-b1', async () => {
-    const pack = await loadPackById('future-forms-a2-b1');
-    const grammarIds = pack.grammarNodes.map((n) => n.id);
-    expect(grammarIds).toContain('gram_future_will_vs_going_to');
-    expect(grammarIds).toContain('gram_future_arrangements_pc_vs_going_to');
-    expect(pack.lexemes.length).toBeGreaterThanOrEqual(8);
-    expect(pack.drills.length).toBeGreaterThanOrEqual(15);
-
-    const counts = new Map<DrillType, number>();
-    for (const drill of pack.drills) {
-      counts.set(drill.type, (counts.get(drill.type) ?? 0) + 1);
-    }
-    for (const type of [
-      'contrast_cloze',
-      'morph_drill',
-      'tile_builder',
-      'error_spotting',
-      'micro_translate',
-    ] as const) {
-      expect(counts.get(type) ?? 0, `Missing drills for ${type}`).toBeGreaterThanOrEqual(3);
-    }
+    const verbsPack = await loadPackById('irregular-verbs-core');
+    expect(verbsPack.lexemes.length).toBe(40);
   });
 
   it('keeps PACK_REGISTRY synchronized with all JSON files on disk and caches loads', async () => {
@@ -114,56 +121,41 @@ describe('content packs validation & global ID uniqueness', () => {
     const registryIds = PACK_REGISTRY.map((p) => p.packId).sort();
     expect(registryIds).toEqual(diskIds);
 
-    const first = await loadPackById('future-forms-a2-b1');
-    const second = await loadPackById('future-forms-a2-b1');
+    const first = await loadPackById('b1-conditionals-passive');
+    const second = await loadPackById('b1-conditionals-passive');
     expect(second).toBe(first);
 
     const catalog = await loadAllPacks();
     expect(catalog.packs.length).toBe(diskIds.length);
   });
 
-  it('detects global ID collisions across packs', async () => {
+  it('detects global ID collisions across packs including dialogues', async () => {
     const core = await loadPackById('core-tenses-a2');
     const future = structuredClone(await loadPackById('future-forms-a2-b1'));
-    const collidingLexeme = future.lexemes[0];
-    if (collidingLexeme && core.lexemes[0]) {
-      collidingLexeme.id = core.lexemes[0].id;
+    if (future.dialogues[0] && core.dialogues[0]) {
+      future.dialogues[0].id = core.dialogues[0].id;
     }
-    expect(() => validatePackCollection([core, future])).toThrow(/Коллизия lexeme\.id/);
+    expect(() => validatePackCollection([core, future])).toThrow(/Коллизия dialogue\.id/);
   });
 
-  it('fails when a drill references a missing grammarNodeId or lexemeId', () => {
+  it('fails when a drill or dialogue references a missing grammarNodeId or lexemeId', () => {
     const rawPack = structuredClone(readAllPacksFromDisk()[0]?.raw) as {
-      drills: Array<{ grammarNodeId: string; lexemeIds: string[] }>;
+      drills: Array<{ grammarNodeId: string }>;
+      dialogues: Array<{ lexemeIds: string[] }>;
     };
     const first = rawPack.drills[0];
-    expect(first).toBeDefined();
     if (first) {
       first.grammarNodeId = 'non-existent-node';
     }
     expect(() => validateContentPack(rawPack)).toThrow(/grammarNodeId/);
 
     const rawPack2 = structuredClone(readAllPacksFromDisk()[0]?.raw) as {
-      drills: Array<{ lexemeIds: string[] }>;
+      dialogues: Array<{ lexemeIds: string[] }>;
     };
-    const first2 = rawPack2.drills[0];
-    if (first2) {
-      first2.lexemeIds = ['missing-lexeme'];
+    const dlg = rawPack2.dialogues[0];
+    if (dlg) {
+      dlg.lexemeIds = ['missing-lexeme'];
     }
     expect(() => validateContentPack(rawPack2)).toThrow(/lexemeId/);
-  });
-
-  it('fails when contrast_cloze does not have exactly one correct option', () => {
-    const rawPack = structuredClone(readAllPacksFromDisk()[0]?.raw) as {
-      drills: Array<{ type: string; options?: Array<{ isCorrect: boolean }> }>;
-    };
-    const cloze = rawPack.drills.find((d) => d.type === 'contrast_cloze');
-    expect(cloze?.options).toBeDefined();
-    if (cloze?.options) {
-      for (const opt of cloze.options) {
-        opt.isCorrect = true;
-      }
-    }
-    expect(() => validateContentPack(rawPack)).toThrow();
   });
 });

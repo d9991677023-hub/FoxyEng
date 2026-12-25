@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
-import { Flame, BookOpen, Languages, BarChart3, Loader2 } from 'lucide-react';
+import { Flame, BookOpen, Languages, AlertCircle, BarChart3, Loader2 } from 'lucide-react';
 import { useAppStore, type AppTab } from './store/useAppStore';
 import { TodayView } from './features/today/TodayView';
 import { GrammarView } from './features/grammar/GrammarView';
 import { VocabularyView } from './features/vocabulary/VocabularyView';
+import { MistakesView } from './features/mistakes/MistakesView';
 import { SettingsView } from './features/settings/SettingsView';
 import { SessionView } from './features/session/SessionView';
+import { WritingView } from './features/writing/WritingView';
 
 const NAV_ITEMS: ReadonlyArray<{ id: AppTab; label: string; icon: typeof Flame }> = [
   { id: 'today', label: 'Сегодня', icon: Flame },
-  { id: 'grammar', label: 'Грамматика', icon: BookOpen },
+  { id: 'grammar', label: 'Правила', icon: BookOpen },
+  { id: 'mistakes', label: 'Ошибки', icon: AlertCircle },
   { id: 'vocabulary', label: 'Словарь', icon: Languages },
   { id: 'settings', label: 'Прогресс', icon: BarChart3 },
 ];
@@ -19,6 +22,9 @@ export default function App() {
   const error = useAppStore((s) => s.error);
   const activeTab = useAppStore((s) => s.activeTab);
   const session = useAppStore((s) => s.session);
+  const isWritingOpen = useAppStore((s) => s.isWritingOpen);
+  const activeMistakes = useAppStore((s) => s.activeMistakes);
+  const drillById = useAppStore((s) => s.catalog.drillById);
   const initialize = useAppStore((s) => s.initialize);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
 
@@ -26,61 +32,84 @@ export default function App() {
     void initialize();
   }, [initialize]);
 
+  const activeMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
+
   if (!isReady) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-slate-50 text-slate-600 dark:bg-slate-950 dark:text-slate-300">
-        <Loader2 className="h-7 w-7 animate-spin text-orange-500" />
-        <span className="text-sm font-medium">Загружаем FoxyEng...</span>
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[var(--surface-canvas)] text-[var(--text-secondary)]">
+        <Loader2 className="h-6 w-6 animate-spin text-[var(--accent)]" />
+        <span className="text-sm font-medium">Загружаем FoxyEng…</span>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-dvh flex-col bg-[var(--surface-canvas)] text-[var(--text-primary)]">
       <main
-        className={`mx-auto w-full max-w-md flex-1 px-4 pt-4 pt-safe ${
-          session ? 'pb-8 pb-safe' : 'pb-safe-nav'
+        className={`mx-auto flex w-full max-w-lg flex-1 flex-col px-4 pt-4 pt-safe ${
+          session ? 'pb-4' : 'pb-safe-nav'
         }`}
       >
         {error && (
-          <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300">
+          <div
+            role="alert"
+            className="animate-panel-in mb-4 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-xs font-medium text-[var(--danger-text)]"
+          >
             {error}
           </div>
         )}
 
         {session ? (
           <SessionView />
+        ) : isWritingOpen ? (
+          <div key="writing" className="animate-item-in">
+            <WritingView />
+          </div>
         ) : (
-          <>
+          <div key={activeTab} className="animate-item-in">
             {activeTab === 'today' && <TodayView />}
             {activeTab === 'grammar' && <GrammarView />}
+            {activeTab === 'mistakes' && <MistakesView />}
             {activeTab === 'vocabulary' && <VocabularyView />}
             {activeTab === 'settings' && <SettingsView />}
-          </>
+          </div>
         )}
       </main>
 
       {!session && (
         <nav
           aria-label="Основная навигация"
-          className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur-md pb-safe dark:border-slate-800 dark:bg-slate-950/95"
+          className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--border-subtle)] bg-[var(--surface-nav)] backdrop-blur-md pb-safe"
         >
-          <div className="mx-auto grid max-w-md grid-cols-4 px-2 py-1.5">
+          <div className="mx-auto grid max-w-lg grid-cols-5 px-1 py-1.5">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-              const active = activeTab === id;
+              const active = !isWritingOpen && activeTab === id;
+              const showBadge = id === 'mistakes' && activeMistakesCount > 0;
               return (
                 <button
                   key={id}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => setActiveTab(id)}
-                  className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition active:scale-95 ${
+                  className={`pressable relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium ${
                     active
-                      ? 'text-orange-600 dark:text-orange-400'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                      ? 'text-[var(--accent-soft-text)]'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  <Icon className="h-5 w-5" />
-                  <span>{label}</span>
+                  <span
+                    className={`relative flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
+                      active ? 'bg-[var(--accent-soft)]' : 'bg-transparent'
+                    }`}
+                  >
+                    <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.8} />
+                    {showBadge && (
+                      <span className="tabular-nums absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--danger)] px-1 text-[10px] font-bold leading-none text-[var(--danger-fg)]">
+                        {activeMistakesCount > 99 ? '99+' : activeMistakesCount}
+                      </span>
+                    )}
+                  </span>
+                  <span className={`leading-none ${active ? 'font-semibold' : ''}`}>{label}</span>
                 </button>
               );
             })}

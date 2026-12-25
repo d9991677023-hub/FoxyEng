@@ -37,6 +37,15 @@ export interface ReviewOutcome {
 
 export type ReviewRating = 'again' | 'hard' | 'good' | 'easy';
 
+export const REVIEW_RATINGS: readonly ReviewRating[] = ['again', 'hard', 'good', 'easy'];
+
+export const RATING_LABELS_RU: Readonly<Record<ReviewRating, string>> = {
+  again: 'Снова',
+  hard: 'Трудно',
+  good: 'Хорошо',
+  easy: 'Легко',
+};
+
 const RATING_MAP: Record<ReviewRating, Grade> = {
   again: Rating.Again,
   hard: Rating.Hard,
@@ -126,19 +135,53 @@ export function reviewStoredCard(
 }
 
 /**
- * Возвращает прогноз дат следующего показа для всех 4 оценок FSRS.
+ * Возвращает прогноз дат следующего показа для всех 4 оценок FSRS через scheduler.repeat().
  */
 export function previewNextIntervals(
   stored: StoredCard,
   now: Date = new Date()
 ): Record<ReviewRating, Date> {
   const card = storedToCard(stored);
+  const preview = scheduler.repeat(card, now);
   return {
-    again: scheduler.next(card, now, Rating.Again).card.due,
-    hard: scheduler.next(card, now, Rating.Hard).card.due,
-    good: scheduler.next(card, now, Rating.Good).card.due,
-    easy: scheduler.next(card, now, Rating.Easy).card.due,
+    again: preview[Rating.Again].card.due,
+    hard: preview[Rating.Hard].card.due,
+    good: preview[Rating.Good].card.due,
+    easy: preview[Rating.Easy].card.due,
   };
+}
+
+/**
+ * Форматирует интервал до следующего повторения на русском языке.
+ */
+export function formatIntervalRu(dueDate: Date, now: Date = new Date()): string {
+  const diffMs = Math.max(0, dueDate.getTime() - now.getTime());
+  const diffMinutes = diffMs / (1000 * 60);
+
+  if (diffMinutes < 10) {
+    return 'меньше 10 мин';
+  }
+  if (diffMinutes < 60) {
+    return `${Math.round(diffMinutes)} мин`;
+  }
+
+  const diffHours = diffMinutes / 60;
+  if (diffHours < 24) {
+    return `${Math.round(diffHours)} ч`;
+  }
+
+  const diffDays = diffHours / 24;
+  if (diffDays < 7) {
+    return `${Math.round(diffDays)} дн`;
+  }
+  if (diffDays < 30) {
+    return `${Math.max(1, Math.round(diffDays / 7))} нед`;
+  }
+  if (diffDays < 365) {
+    return `${Math.max(1, Math.round(diffDays / 30))} мес`;
+  }
+
+  return `${Math.max(1, Math.round(diffDays / 365))} г`;
 }
 
 export function isCardDue(stored: StoredCard, now: Date = new Date()): boolean {
@@ -166,9 +209,28 @@ export function selectDueCards(
 }
 
 /**
- * Преобразует результат попытки упражнения в оценку FSRS.
+ * Чистая функция автооценки FSRS по результату ответа (Sprint 1B):
+ * - неверный ответ → again
+ * - верный ответ с подсказкой → hard
+ * - чистый верный ответ → good
  */
-export function ratingFromAttempt(isCorrect: boolean, usedHint: boolean, isRetry: boolean): ReviewRating {
+export function deriveDefaultRating(params: {
+  isCorrect: boolean;
+  usedHint?: boolean;
+}): ReviewRating {
+  if (!params.isCorrect) return 'again';
+  if (params.usedHint) return 'hard';
+  return 'good';
+}
+
+/**
+ * Обратная совместимость для Sprint 0/1A вызовов.
+ */
+export function ratingFromAttempt(
+  isCorrect: boolean,
+  usedHint: boolean,
+  isRetry: boolean
+): ReviewRating {
   if (!isCorrect) return 'again';
   if (isRetry || usedHint) return 'hard';
   return 'good';

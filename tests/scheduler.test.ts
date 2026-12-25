@@ -90,7 +90,10 @@ describe('session builder and streak calculation', () => {
 
     const drillTypes = new Set(
       session.items
-        .filter((i): i is Extract<typeof i, { drill: unknown }> => i.stage !== 'micro_rule')
+        .filter(
+          (i): i is Extract<typeof i, { drill: unknown }> =>
+            i.stage !== 'micro_rule' && i.stage !== 'dialogue'
+        )
         .map((i) => i.drill.type)
     );
     expect(drillTypes.size).toBe(5);
@@ -112,7 +115,7 @@ describe('session builder and streak calculation', () => {
     expect(updated.length).toBe(session.items.length + 1);
     const tail = updated[updated.length - 1];
     expect(tail?.stage).toBe('retry');
-    if (tail && tail.stage !== 'micro_rule') {
+    if (tail && tail.stage !== 'micro_rule' && tail.stage !== 'dialogue') {
       expect(tail.isRetry).toBe(true);
       expect(tail.drill.id).toBe(firstDrill!.id);
     }

@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
+import { SpeakButton } from '../audio/SpeakButton';
+import { VerbsView } from '../verbs/VerbsView';
 import { useAppStore } from '../../store/useAppStore';
 
 export function VocabularyView() {
   const lexemes = useAppStore((s) => s.catalog.lexemes);
   const cards = useAppStore((s) => s.cards);
+  const vocabSubTab = useAppStore((s) => s.vocabSubTab);
+  const setVocabSubTab = useAppStore((s) => s.setVocabSubTab);
   const [query, setQuery] = useState('');
 
   const trimmed = query.trim().toLowerCase();
@@ -20,85 +24,146 @@ export function VocabularyView() {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight">Словарь</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Базовые глаголы с формами V1 / V2 / V3 и прогрессом FSRS.
+      <header>
+        <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+          Словарь
+        </h1>
+        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          Лексика из активных паков и тренажёр глаголов.
         </p>
+      </header>
+
+      {/* Sub-tab switcher keeps mobile bottom bar at 5 icons */}
+      <div className="surface-subtle grid grid-cols-2 gap-1 rounded-2xl p-1">
+        {([
+          { id: 'lexemes', label: `Словарь (${lexemes.length})` },
+          { id: 'verbs', label: 'Глаголы V1–V3' },
+        ] as const).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setVocabSubTab(tab.id)}
+            className={`pressable min-h-11 rounded-xl px-2 text-xs font-semibold ${
+              vocabSubTab === tab.id
+                ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-xs'
+                : 'text-[var(--text-secondary)]'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      <label className="relative block">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Поиск глагола или перевода..."
-          className="min-h-11 w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-4 text-sm outline-none focus:border-orange-500 dark:border-slate-800 dark:bg-slate-900"
-        />
-      </label>
+      {vocabSubTab === 'verbs' ? (
+        <div key="verbs" className="animate-item-in">
+          <VerbsView />
+        </div>
+      ) : (
+        <div key="lexemes" className="animate-item-in space-y-3">
+          <label className="relative block">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Поиск слова или перевода…"
+              className="min-h-11 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors duration-150 focus:border-[var(--accent)]"
+            />
+          </label>
 
-      <div className="space-y-3">
-        {filtered.map((lexeme) => {
-          const card = cards.find((c) => c.entityType === 'lexeme' && c.entityId === lexeme.id);
-          return (
-            <article
-              key={lexeme.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-baseline gap-2">
-                    <h2 className="text-lg font-bold">{lexeme.lemma}</h2>
-                    {lexeme.transcription && (
-                      <span className="text-xs text-slate-400">{lexeme.transcription}</span>
-                    )}
+          <div className="surface-card divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl">
+            {filtered.map((lexeme) => {
+              const card = cards.find(
+                (c) => c.entityType === 'lexeme' && c.entityId === lexeme.id
+              );
+              const ipa = lexeme.ipa ?? lexeme.transcription;
+              return (
+                <article key={lexeme.id} className="space-y-2.5 p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <h2 className="text-lg font-bold leading-tight text-[var(--text-primary)]">
+                          {lexeme.lemma}
+                        </h2>
+                        {ipa && (
+                          <span className="text-xs font-medium text-[var(--text-muted)]">{ipa}</span>
+                        )}
+                      </div>
+                      <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+                        {lexeme.translationRu}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <span className="tabular-nums surface-subtle rounded-lg px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                        {lexeme.cefr} • {card ? `${card.reps}×` : 'нов.'}
+                      </span>
+                      <SpeakButton
+                        text={
+                          lexeme.pos === 'verb' &&
+                          lexeme.forms?.past &&
+                          lexeme.forms?.pastParticiple
+                            ? `${lexeme.lemma}. ${lexeme.forms.past}. ${lexeme.forms.pastParticiple}.`
+                            : lexeme.lemma
+                        }
+                        audioKey={
+                          lexeme.pos === 'verb' &&
+                          lexeme.forms?.past &&
+                          lexeme.forms?.pastParticiple
+                            ? `verb-${lexeme.id}-forms`
+                            : lexeme.audioKey
+                        }
+                        label={`Озвучить ${lexeme.lemma}`}
+                        compact
+                      />
+                    </div>
                   </div>
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
-                    {lexeme.translationRu}
-                  </p>
-                </div>
-                <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  {lexeme.cefr} • {card ? `reps: ${card.reps}` : 'новое'}
-                </span>
+
+                  {lexeme.forms && (
+                    <div className="flex flex-wrap gap-1.5 text-xs">
+                      {lexeme.forms.past && (
+                        <span className="rounded-lg bg-[var(--info-soft)] px-2.5 py-1 font-medium text-[var(--info-text)]">
+                          V2: {lexeme.forms.past}
+                        </span>
+                      )}
+                      {lexeme.forms.pastParticiple && (
+                        <span className="rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent-soft-text)]">
+                          V3: {lexeme.forms.pastParticiple}
+                        </span>
+                      )}
+                      {lexeme.forms.presentParticiple && (
+                        <span className="surface-subtle rounded-lg px-2.5 py-1 font-medium text-[var(--text-secondary)]">
+                          -ing: {lexeme.forms.presentParticiple}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="surface-subtle flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs">
+                    <div className="min-w-0">
+                      <div className="font-medium text-[var(--text-primary)]">
+                        {lexeme.exampleEn}
+                      </div>
+                      <div className="mt-0.5 text-[var(--text-secondary)]">{lexeme.exampleRu}</div>
+                    </div>
+                    <SpeakButton
+                      text={lexeme.exampleEn}
+                      audioKey={lexeme.audioKey ?? `lex-${lexeme.id}`}
+                      label={`Озвучить пример: ${lexeme.exampleEn}`}
+                      compact
+                    />
+                  </div>
+                </article>
+              );
+            })}
+
+            {filtered.length === 0 && (
+              <div className="px-4 py-8 text-center text-sm text-[var(--text-muted)]">
+                Ничего не найдено по запросу «{query}».
               </div>
-
-              {lexeme.forms && (
-                <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
-                  {lexeme.forms.past && (
-                    <span className="rounded-lg bg-sky-50 px-2.5 py-1 font-medium text-sky-700 dark:bg-sky-950/50 dark:text-sky-300">
-                      V2: {lexeme.forms.past}
-                    </span>
-                  )}
-                  {lexeme.forms.pastParticiple && (
-                    <span className="rounded-lg bg-orange-50 px-2.5 py-1 font-medium text-orange-700 dark:bg-orange-950/50 dark:text-orange-300">
-                      V3: {lexeme.forms.pastParticiple}
-                    </span>
-                  )}
-                  {lexeme.forms.presentParticiple && (
-                    <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      -ing: {lexeme.forms.presentParticiple}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="mt-3 rounded-xl bg-slate-50 p-2.5 text-xs dark:bg-slate-800/60">
-                <div className="font-medium text-slate-800 dark:text-slate-100">
-                  {lexeme.exampleEn}
-                </div>
-                <div className="mt-0.5 text-slate-500 dark:text-slate-400">{lexeme.exampleRu}</div>
-              </div>
-            </article>
-          );
-        })}
-
-        {filtered.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-            Ничего не найдено по запросу «{query}».
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
