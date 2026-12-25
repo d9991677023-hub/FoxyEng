@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { WritingFeedbackSchema } from '../writing/schemas';
-import { db, isSensitiveSettingKey, saveAppSettings } from './database';
+import { db, isExcludedFromBackupSettingKey, saveAppSettings } from './database';
 
 export const BACKUP_REMINDER_DAYS = 7;
 
@@ -155,8 +155,8 @@ export async function exportDatabaseBackup(now: Date = new Date()): Promise<{
     db.writingEntries.toArray(),
   ]);
 
-  // Никогда не включаем API-ключи в JSON-бэкап!
-  const safeSettings = rawSettings.filter((row) => !isSensitiveSettingKey(row.key));
+  // Никогда не включаем API-ключи и device-local pushClientId в JSON-бэкап!
+  const safeSettings = rawSettings.filter((row) => !isExcludedFromBackupSettingKey(row.key));
 
   const data: FoxyEngBackup = {
     app: 'FoxyEng',
@@ -179,7 +179,7 @@ export async function exportDatabaseBackup(now: Date = new Date()): Promise<{
 
 /**
  * Валидирует структуру JSON ДО очистки таблиц Dexie и атомарно восстанавливает бэкап.
- * Поддерживает старые v1-бэкапы без writingEntries и сохраняет локально заданный API-ключ.
+ * Поддерживает старые v1-бэкапы без writingEntries и сохраняет локально заданный API-ключ и pushClientId.
  */
 export async function importDatabaseBackup(rawJson: string): Promise<ImportSummary> {
   let parsedJson: unknown;
@@ -200,7 +200,7 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
 
   const backup = parsed.data;
   const sanitizedIncomingSettings = backup.tables.settings.filter(
-    (row) => !isSensitiveSettingKey(row.key)
+    (row) => !isExcludedFromBackupSettingKey(row.key)
   );
 
   await db.transaction(
@@ -211,9 +211,11 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
     db.dailyStats,
     db.writingEntries,
     async () => {
-      // Сохраняем локальные секретные ключи, чтобы восстановление бэкапа не затирало BYOK-ключ
+      // Сохраняем локальные секретные ключи и device-local pushClientId, чтобы импорт не затирал их
       const existingSettings = await db.settings.toArray();
-      const preservedSecrets = existingSettings.filter((row) => isSensitiveSettingKey(row.key));
+      const preservedLocalSettings = existingSettings.filter((row) =>
+        isExcludedFromBackupSettingKey(row.key)
+      );
 
       await db.cards.clear();
       await db.reviewLogs.clear();
@@ -227,7 +229,7 @@ export async function importDatabaseBackup(rawJson: string): Promise<ImportSumma
       if (backup.tables.reviewLogs.length > 0) {
         await db.reviewLogs.bulkPut(backup.tables.reviewLogs);
       }
-      const mergedSettings = [...sanitizedIncomingSettings, ...preservedSecrets];
+      const mergedSettings = [...sanitizedIncomingSettings, ...preservedLocalSettings];
       if (mergedSettings.length > 0) {
         await db.settings.bulkPut(mergedSettings);
       }

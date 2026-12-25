@@ -50,6 +50,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       registerType: 'prompt',
       manifest: {
         name: 'FoxyEng — Английский каждый день',
@@ -90,27 +93,9 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,json,woff2}'],
         globIgnores: ['audio/**/*.mp3'],
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        runtimeCaching: [
-          {
-            urlPattern: /\/audio\/.*\.mp3$/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'foxyeng-audio-v1',
-              expiration: {
-                maxEntries: 500,
-                maxAgeSeconds: 90 * 24 * 60 * 60,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-        ],
       },
     }),
   ],

@@ -41,6 +41,8 @@ jobs:
       - name: Build production PWA
         env:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_PUSH_SERVER_URL: ${{ secrets.VITE_PUSH_SERVER_URL }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.VITE_VAPID_PUBLIC_KEY }}
         run: npm run build
 
       - name: Upload Pages artifact

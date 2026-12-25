@@ -28,6 +28,7 @@ import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
 import type { DrillTemplate, DrillType } from '@/content/schemas';
 import { audioService } from '@/core/audio/audioService';
+import { hapticsService } from '@/core/feedback/hapticsService';
 import { resolveErrorSpottingSentence } from '@/core/evaluator/checker';
 import {
   formatIntervalRu,
@@ -528,7 +529,10 @@ export function SessionView() {
                           key={rating}
                           type="button"
                           variant="outline"
-                          onClick={() => selectPendingRating(rating)}
+                          onClick={() => {
+                            hapticsService.trigger('tap');
+                            selectPendingRating(rating);
+                          }}
                           className={cn(
                             'pressable flex h-auto min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center',
                             active
@@ -555,7 +559,10 @@ export function SessionView() {
               <Button
                 size="xl"
                 disabled={session.isCommittingStep}
-                onClick={() => void nextSessionStep()}
+                onClick={() => {
+                  hapticsService.trigger('tap');
+                  void nextSessionStep();
+                }}
                 className={cn(
                   'pressable mt-3.5 min-h-13 w-full rounded-2xl text-[15px] font-semibold',
                   session.lastResult.isCorrect

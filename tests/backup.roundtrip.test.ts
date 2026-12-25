@@ -114,6 +114,15 @@ async function seedRealisticDatabase(baseDate: Date) {
     dailyGoal: 15,
     lastBackupAt: '2026-12-20T12:00:00.000Z',
     activePackIds: ['core-tenses-a2', 'future-forms-a2-b1'],
+    notifications: {
+      pushEnabled: true,
+      pushClientId: 'device-local-uuid-must-not-export',
+      pushPromptDismissed: true,
+      nagLevel: 'drama',
+      reminderTime: '20:15',
+      quietHoursStart: '23:30',
+      quietHoursEnd: '08:00',
+    },
     llm: {
       provider: 'openai',
       baseUrl: 'https://api.openai.com/v1',
@@ -128,16 +137,21 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
     await clearAllTables();
   });
 
-  it('performs lossless round-trip across all 5 tables while stripping API keys from JSON export', async () => {
+  it('performs lossless round-trip across all 5 tables while stripping API keys and pushClientId from JSON export', async () => {
     const baseDate = new Date('2026-12-24T10:00:00.000Z');
     await seedRealisticDatabase(baseDate);
 
     const exportTime = new Date('2026-12-25T09:30:00.000Z');
     const { json, data } = await exportDatabaseBackup(exportTime);
 
-    // SECURITY: API key MUST never appear in exported backup JSON
+    // SECURITY: API key and device-local pushClientId MUST never appear in exported backup JSON
     expect(json).not.toContain('sk-super-secret-must-not-export');
+    expect(json).not.toContain('device-local-uuid-must-not-export');
     expect(data.tables.settings.some((s) => s.key === 'llmApiKey')).toBe(false);
+    expect(data.tables.settings.some((s) => s.key === 'pushClientId')).toBe(false);
+    // User notification preferences ARE exported
+    expect(data.tables.settings.find((s) => s.key === 'nagLevel')?.value).toBe('drama');
+    expect(data.tables.settings.find((s) => s.key === 'reminderTime')?.value).toBe('20:15');
     expect(data.tables.writingEntries.length).toBe(1);
 
     const beforeWipe = {
@@ -146,16 +160,22 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
       dailyStats: (await db.dailyStats.toArray()).sort((a, b) => a.date.localeCompare(b.date)),
       writingEntries: await db.writingEntries.toArray(),
       settingsNoSecrets: (await db.settings.toArray())
-        .filter((s) => s.key !== 'llmApiKey')
+        .filter((s) => s.key !== 'llmApiKey' && s.key !== 'pushClientId')
         .sort((a, b) => a.key.localeCompare(b.key)),
     };
 
     await clearAllTables();
+    // Target device already has its own local pushClientId that MUST NOT be overwritten
+    await db.settings.put({ key: 'pushClientId', value: 'target-phone-own-uuid' });
+
     const summary = await importDatabaseBackup(json);
     expect(summary.cardsCount).toBe(2);
     expect(summary.reviewLogsCount).toBe(2);
     expect(summary.dailyStatsCount).toBe(2);
     expect(summary.writingEntriesCount).toBe(1);
+
+    // Local device pushClientId is preserved across import
+    expect((await db.settings.get('pushClientId'))?.value).toBe('target-phone-own-uuid');
 
     const afterImport = {
       cards: (await db.cards.toArray()).sort((a, b) => a.id.localeCompare(b.id)),
@@ -163,7 +183,7 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
       dailyStats: (await db.dailyStats.toArray()).sort((a, b) => a.date.localeCompare(b.date)),
       writingEntries: await db.writingEntries.toArray(),
       settingsNoSecrets: (await db.settings.toArray())
-        .filter((s) => s.key !== 'llmApiKey')
+        .filter((s) => s.key !== 'llmApiKey' && s.key !== 'pushClientId')
         .sort((a, b) => a.key.localeCompare(b.key)),
     };
 

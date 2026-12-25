@@ -29,6 +29,7 @@ import {
   type VerbPatternFilter,
   type VerbTrainerMode,
 } from '@/core/verbs/trainer';
+import { hapticsService } from '@/core/feedback/hapticsService';
 import { SpeakButton } from '@/features/audio/SpeakButton';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -172,6 +173,7 @@ export function VerbsView() {
 
       if (current.mode === 'forms') {
         const res = checkVerbFormsAnswer(current.verb, inputV2, inputV3);
+        hapticsService.trigger(res.isCorrect ? 'success' : 'error');
         const expected = `${current.verb.v1} — ${res.expectedV2} — ${res.expectedV3}`;
         setFeedback({
           isCorrect: res.isCorrect,
@@ -194,6 +196,7 @@ export function VerbsView() {
         void recordVerbResult(current.verb.lexeme.id, res.isCorrect, 'forms', current.isRetry);
       } else {
         const res = checkVerbContextAnswer(current, inputContext);
+        hapticsService.trigger(res.isCorrect ? 'success' : 'error');
         setFeedback({
           isCorrect: res.isCorrect,
           expected: res.expectedForm,
@@ -213,6 +216,7 @@ export function VerbsView() {
     };
 
     const handleNext = () => {
+      hapticsService.trigger('tap');
       setIndex((i) => i + 1);
       setInputV2('');
       setInputV3('');

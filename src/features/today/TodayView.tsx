@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Flame,
   Play,
@@ -15,6 +16,7 @@ import {
   Share,
   PlusSquare,
   Compass,
+  Bell,
 } from 'lucide-react';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -23,6 +25,7 @@ import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
 import { Progress, ProgressTrack, ProgressIndicator } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Mascot } from '@/components/Mascot';
+import { hapticsService } from '@/core/feedback/hapticsService';
 import { detectBrowserIosInstallEligible } from '@/core/pwa/iosInstall';
 import { SESSION_LENGTH_PRESETS } from '@/core/session/builder';
 import { cn } from '@/lib/utils';
@@ -34,9 +37,13 @@ export function TodayView() {
   const dueCardsCount = useAppStore((s) => s.dueCardsCount);
   const newCardsCount = useAppStore((s) => s.newCardsCount);
   const todayCompletedDrills = useAppStore((s) => s.todayCompletedDrills);
+  const dailyStats = useAppStore((s) => s.dailyStats);
   const dailyGoal = useAppStore((s) => s.settings.dailyGoal);
   const sessionLength = useAppStore((s) => s.settings.sessionLength);
   const iosInstallDismissed = useAppStore((s) => s.settings.iosInstallDismissed);
+  const pushPromptDismissed = useAppStore((s) => s.settings.notifications.pushPromptDismissed);
+  const pushCapability = useAppStore((s) => s.pushCapability);
+  const isUpdatingPush = useAppStore((s) => s.isUpdatingPush);
   const sessionDraft = useAppStore((s) => s.sessionDraft);
   const grammarNodesCount = useAppStore((s) => s.catalog.grammarNodes.length);
   const lexemesCount = useAppStore((s) => s.catalog.lexemes.length);
@@ -49,18 +56,37 @@ export function TodayView() {
   const resumeSessionDraft = useAppStore((s) => s.resumeSessionDraft);
   const discardSessionDraft = useAppStore((s) => s.discardSessionDraft);
   const dismissIosInstall = useAppStore((s) => s.dismissIosInstall);
+  const toggleWebPush = useAppStore((s) => s.toggleWebPush);
+  const dismissPushPrompt = useAppStore((s) => s.dismissPushPrompt);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const openVerbsTrainer = useAppStore((s) => s.openVerbsTrainer);
   const openWriting = useAppStore((s) => s.openWriting);
   const togglePack = useAppStore((s) => s.togglePack);
   const exportBackup = useAppStore((s) => s.exportBackup);
 
+  const [pushPromptError, setPushPromptError] = useState<string | null>(null);
+
   const goalPct = Math.min(100, Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100));
   const goalReached = todayCompletedDrills >= dailyGoal;
   const preset = SESSION_LENGTH_PRESETS[sessionLength];
   const showIosInstallHint = detectBrowserIosInstallEligible(iosInstallDismissed);
+  const hasCompletedWorkout = dailyStats.some((s) => s.sessionsCompleted > 0);
+  const showPushPrompt =
+    pushCapability === 'ready' && hasCompletedWorkout && !pushPromptDismissed;
   const draftStepNumber = sessionDraft ? sessionDraft.currentIndex + 1 : 0;
   const draftTotalSteps = sessionDraft ? sessionDraft.items.length : 0;
+
+  const handleEnablePushFromToday = () => {
+    setPushPromptError(null);
+    hapticsService.trigger('tap');
+    void toggleWebPush(true).then((result) => {
+      if (result.ok) {
+        hapticsService.trigger('success');
+      } else if (result.error) {
+        setPushPromptError(result.error);
+      }
+    });
+  };
 
   return (
     <div className="space-y-4">
@@ -128,6 +154,59 @@ export function TodayView() {
             </div>
           </AlertDescription>
         </Alert>
+      )}
+
+      {/* Gentle Web Push prompt after first completed session */}
+      {showPushPrompt && (
+        <Card className="animate-panel-in rounded-2xl border-[var(--primary-border)] bg-card p-4">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)]">
+              <Bell className="h-4 w-4" />
+            </span>
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="text-sm font-semibold leading-snug text-foreground">
+                Включить напоминания лисички, чтобы не потерять стрик?
+              </div>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Пришлём мягкий пуш вечером, только если цель дня ещё не закрыта.
+              </p>
+            </div>
+          </div>
+
+          {pushPromptError && (
+            <p className="mt-2 text-xs font-medium text-destructive-foreground">
+              {pushPromptError}
+            </p>
+          )}
+
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button
+              size="sm"
+              disabled={isUpdatingPush}
+              onClick={handleEnablePushFromToday}
+              className="pressable min-h-11 rounded-xl text-xs font-semibold"
+            >
+              {isUpdatingPush ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Bell className="h-3.5 w-3.5" />
+              )}
+              Включить
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isUpdatingPush}
+              onClick={() => {
+                hapticsService.trigger('tap');
+                void dismissPushPrompt();
+              }}
+              className="pressable min-h-11 rounded-xl text-xs font-semibold"
+            >
+              Позже
+            </Button>
+          </div>
+        </Card>
       )}
 
       {/* Interrupted session recovery card */}

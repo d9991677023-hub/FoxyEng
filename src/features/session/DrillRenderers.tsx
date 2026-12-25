@@ -12,6 +12,7 @@ import type {
   TileBuilderDrill,
 } from '@/content/schemas';
 import type { CheckResult, DiffToken, DrillAnswer } from '@/core/evaluator/checker';
+import { hapticsService } from '@/core/feedback/hapticsService';
 
 export interface HotkeyCommand {
   seq: number;
@@ -178,7 +179,10 @@ function ContrastClozeRenderer({
               key={option.id}
               type="button"
               disabled={disabled}
-              onClick={() => setSelectedId(option.id)}
+              onClick={() => {
+                hapticsService.trigger('tap');
+                setSelectedId(option.id);
+              }}
               className={cn(
                 'pressable flex min-h-13 w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 classes
@@ -354,6 +358,7 @@ function TileBuilderRenderer({
 
   const toggleSelect = (key: string) => {
     if (disabled) return;
+    hapticsService.trigger('tap');
     setSelectedKeys((prev) =>
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
     );
@@ -472,6 +477,7 @@ function ErrorSpottingRenderer({
 
   const handleTokenClick = (idx: number) => {
     if (disabled) return;
+    hapticsService.trigger('tap');
     setSelectedRange((prev) => {
       if (!prev) {
         return { start: idx, end: idx };
@@ -585,7 +591,10 @@ function ErrorSpottingRenderer({
                   type="button"
                   variant={active ? 'default' : 'outline'}
                   disabled={disabled}
-                  onClick={() => setSelectedCorrection(option)}
+                  onClick={() => {
+                    hapticsService.trigger('tap');
+                    setSelectedCorrection(option);
+                  }}
                   className="pressable min-h-12 rounded-xl px-2 text-sm font-semibold"
                 >
                   <span className="truncate">{option}</span>

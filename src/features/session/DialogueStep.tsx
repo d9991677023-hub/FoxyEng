@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import type { Dialogue, DialogueTurn } from '@/content/schemas';
 import { checkDialogueGap, type CheckResult } from '@/core/evaluator/checker';
+import { hapticsService } from '@/core/feedback/hapticsService';
 import { SpeakButton } from '@/features/audio/SpeakButton';
 import { DiffPreview } from './DrillRenderers';
 
@@ -41,6 +42,7 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
   const submitChoice = (turn: DialogueTurn, optionId: string) => {
     if (!turn.gap || turn.gap.mode !== 'choice' || resultsByTurn[turn.id]) return;
     const res = checkDialogueGap(turn.gap, { mode: 'choice', optionId });
+    hapticsService.trigger(res.isCorrect ? 'success' : 'error');
     setResultsByTurn((prev) => ({ ...prev, [turn.id]: res }));
   };
 
@@ -50,6 +52,7 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
     const text = (inputDrafts[turn.id] ?? '').trim();
     if (!text) return;
     const res = checkDialogueGap(turn.gap, { mode: 'input', text });
+    hapticsService.trigger(res.isCorrect ? 'success' : 'error');
     setResultsByTurn((prev) => ({ ...prev, [turn.id]: res }));
   };
 
@@ -59,6 +62,7 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
       return;
     }
     if (!currentNeedsAnswer && revealedCount < dialogue.turns.length) {
+      hapticsService.trigger('tap');
       setRevealedCount((prev) => prev + 1);
     }
   };

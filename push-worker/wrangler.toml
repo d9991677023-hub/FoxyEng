@@ -1,0 +1,16 @@
+name = "foxyeng-push-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+# Замените на origin вашего GitHub Pages (без завершающего /), например:
+# https://username.github.io
+ALLOWED_ORIGIN = "https://d9991677023-hub.github.io"
+
+# Замените id после выполнения `npx wrangler kv namespace create FOXY_PUSH_KV`
+[[kv_namespaces]]
+binding = "FOXY_PUSH_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[triggers]
+crons = ["*/30 * * * *"]

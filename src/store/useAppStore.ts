@@ -76,6 +76,22 @@ import {
   toSessionDraftItems,
   type SessionDraft,
 } from '../core/session/draft';
+import { computeWeakSpots } from '../core/analytics/metrics';
+import { hapticsService } from '../core/feedback/hapticsService';
+import type { NotificationSchedulePreferences } from '../core/notifications/escalation';
+import {
+  buildPushSyncPayload,
+  clearAppBadgeSafely,
+  disableWebPush,
+  enableWebPush,
+  generatePushClientId,
+  getPushCapability,
+  resolvePushCapability,
+  sendTestPush,
+  syncPushState,
+  type EnableWebPushResult,
+  type PushCapability,
+} from '../core/notifications/pushClient';
 import { requestPersistentStorage, type StoragePersistenceStatus } from '../core/pwa/storagePersistence';
 import type { VerbTrainerMode } from '../core/verbs/trainer';
 import type { LlmConfig } from '../core/writing/llmClient';
@@ -150,6 +166,8 @@ interface AppStore {
   /** Ещё не изученные карточки (FSRS State.New). */
   newCardsCount: number;
   storagePersistence: StoragePersistenceStatus;
+  pushCapability: PushCapability;
+  isUpdatingPush: boolean;
   todayCompletedDrills: number;
   drillMistakeCounts: Record<string, number>;
   selectedGrammarId: string | null;
@@ -182,6 +200,14 @@ interface AppStore {
   setAudioAccent: (accent: AudioAccent) => Promise<void>;
   setAudioRate: (rate: AudioRate) => Promise<void>;
   setAutoPlayAudio: (enabled: boolean) => Promise<void>;
+  setHapticsEnabled: (enabled: boolean) => Promise<void>;
+  setUiSoundsEnabled: (enabled: boolean) => Promise<void>;
+  refreshPushCapability: () => Promise<PushCapability>;
+  toggleWebPush: (enable: boolean) => Promise<EnableWebPushResult>;
+  updateNotificationPreferences: (partial: Partial<NotificationSchedulePreferences>) => Promise<void>;
+  dismissPushPrompt: () => Promise<void>;
+  sendTestPushNotification: () => Promise<{ ok: boolean; error?: string }>;
+  syncPushNow: () => Promise<boolean>;
   updateLlmSettings: (partial: Partial<LlmConfig>) => Promise<void>;
   cacheOfflineAudio: () => Promise<PrecacheProgress>;
   togglePack: (packId: string) => Promise<void>;
@@ -353,6 +379,33 @@ const EMPTY_STREAK_STATUS: StreakStatus = {
   frozenDates: [],
 };
 
+function findWeakestTopicTitle(
+  catalog: ContentCatalog,
+  cards: StoredCard[],
+  reviewLogs: ReviewLogEntry[]
+): string | null {
+  if (catalog.grammarNodes.length === 0 || reviewLogs.length === 0) {
+    return null;
+  }
+  const weakSpots = computeWeakSpots(catalog.grammarNodes, catalog.drills, cards, reviewLogs);
+  const candidate =
+    weakSpots.find((w) => w.totalAttempts > 0 && w.status === 'critical') ??
+    weakSpots.find((w) => w.totalAttempts > 0 && w.status === 'needs_work') ??
+    null;
+  return candidate?.title ?? null;
+}
+
+function isDailyTargetCompleted(
+  dailyStats: DailyStatEntry[],
+  dailyGoal: number,
+  now: Date = new Date()
+): boolean {
+  const todayKey = formatLocalDate(now);
+  const todayStat = dailyStats.find((s) => s.date === todayKey);
+  if (!todayStat) return false;
+  return todayStat.completedDrills >= dailyGoal || todayStat.sessionsCompleted > 0;
+}
+
 export const useAppStore = create<AppStore>((set, get) => ({
   isReady: false,
   isLoading: false,
@@ -385,6 +438,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
   dueCardsCount: 0,
   newCardsCount: 0,
   storagePersistence: 'unknown',
+  pushCapability: getPushCapability({ isSubscribed: false }),
+  isUpdatingPush: false,
   todayCompletedDrills: 0,
   drillMistakeCounts: {},
   selectedGrammarId: null,
@@ -396,6 +451,10 @@ export const useAppStore = create<AppStore>((set, get) => ({
     try {
       const settings = await getAppSettings();
       applyThemeToDocument(settings.theme);
+      hapticsService.configure({
+        hapticsEnabled: settings.hapticsEnabled,
+        uiSoundsEnabled: settings.uiSoundsEnabled,
+      });
 
       const catalog = await loadPacks(settings.activePackIds);
       const grammarIds = catalog.grammarNodes.map((g) => g.id);
@@ -425,8 +484,9 @@ export const useAppStore = create<AppStore>((set, get) => ({
         totalReviewLogs: snapshot.reviewLogsCount,
       });
 
+      const derived = deriveProgressState(snapshot, now);
       set({
-        ...deriveProgressState(snapshot, now),
+        ...derived,
         catalog,
         activePackIds: catalog.packs.map((p) => p.id),
         sessionDraft,
@@ -434,6 +494,27 @@ export const useAppStore = create<AppStore>((set, get) => ({
         placementMode: 'welcome',
         isReady: true,
         isLoading: false,
+      });
+
+      if (isDailyTargetCompleted(snapshot.dailyStats, snapshot.settings.dailyGoal, now)) {
+        void clearAppBadgeSafely();
+      }
+
+      void resolvePushCapability().then(async (capability) => {
+        const shouldBeEnabled = capability === 'subscribed';
+        set({ pushCapability: capability });
+        if (snapshot.settings.notifications.pushEnabled !== shouldBeEnabled && capability !== 'unconfigured') {
+          const syncedSettings = await saveAppSettings({
+            notifications: {
+              ...snapshot.settings.notifications,
+              pushEnabled: shouldBeEnabled,
+            },
+          });
+          set({ settings: syncedSettings });
+        }
+        if (capability === 'subscribed') {
+          void get().syncPushNow();
+        }
       });
     } catch (err) {
       set({
@@ -447,7 +528,15 @@ export const useAppStore = create<AppStore>((set, get) => ({
   refreshData: async () => {
     const snapshot = await loadProgressSnapshot();
     applyThemeToDocument(snapshot.settings.theme);
-    set(deriveProgressState(snapshot, new Date()));
+    hapticsService.configure({
+      hapticsEnabled: snapshot.settings.hapticsEnabled,
+      uiSoundsEnabled: snapshot.settings.uiSoundsEnabled,
+    });
+    const now = new Date();
+    set(deriveProgressState(snapshot, now));
+    if (isDailyTargetCompleted(snapshot.dailyStats, snapshot.settings.dailyGoal, now)) {
+      void clearAppBadgeSafely();
+    }
   },
 
   clearError: () => set({ error: null }),
@@ -566,6 +655,151 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setAutoPlayAudio: async (autoPlayAudio) => {
     const updated = await saveAppSettings({ autoPlayAudio });
     set({ settings: updated });
+  },
+
+  setHapticsEnabled: async (hapticsEnabled) => {
+    hapticsService.configure({ hapticsEnabled });
+    const updated = await saveAppSettings({ hapticsEnabled });
+    set({ settings: updated });
+  },
+
+  setUiSoundsEnabled: async (uiSoundsEnabled) => {
+    hapticsService.configure({ uiSoundsEnabled });
+    const updated = await saveAppSettings({ uiSoundsEnabled });
+    set({ settings: updated });
+  },
+
+  refreshPushCapability: async () => {
+    const capability = await resolvePushCapability();
+    set({ pushCapability: capability });
+    return capability;
+  },
+
+  syncPushNow: async () => {
+    const state = get();
+    const { notifications, dailyGoal } = state.settings;
+    const now = new Date();
+    const completedToday = isDailyTargetCompleted(state.dailyStats, dailyGoal, now);
+    if (completedToday) {
+      void clearAppBadgeSafely();
+    }
+    if (!notifications.pushEnabled || !notifications.pushClientId) {
+      return false;
+    }
+
+    const weakTopic = findWeakestTopicTitle(state.catalog, state.cards, state.reviewLogs);
+    const payload = buildPushSyncPayload({
+      clientId: notifications.pushClientId,
+      completedToday,
+      streak: state.streak,
+      dueCount: state.dueCardsCount,
+      weakTopic,
+      nagLevel: notifications.nagLevel,
+      reminderTime: notifications.reminderTime,
+      quietHoursStart: notifications.quietHoursStart,
+      quietHoursEnd: notifications.quietHoursEnd,
+      now,
+    });
+    return syncPushState(payload);
+  },
+
+  toggleWebPush: async (enable) => {
+    const state = get();
+    const { notifications, dailyGoal } = state.settings;
+
+    if (!enable) {
+      set({ isUpdatingPush: true });
+      try {
+        await disableWebPush(notifications.pushClientId);
+        const updated = await saveAppSettings({
+          notifications: { ...notifications, pushEnabled: false },
+        });
+        const nextCap = await resolvePushCapability();
+        set({ settings: updated, pushCapability: nextCap });
+        return { ok: true, permission: typeof Notification !== 'undefined' ? Notification.permission : 'default' };
+      } finally {
+        set({ isUpdatingPush: false });
+      }
+    }
+
+    // ВАЖНО (iOS 16.4+): никаких await до вызова enableWebPush -> Notification.requestPermission()!
+    const clientId = notifications.pushClientId || generatePushClientId();
+    const now = new Date();
+    const completedToday = isDailyTargetCompleted(state.dailyStats, dailyGoal, now);
+    const weakTopic = findWeakestTopicTitle(state.catalog, state.cards, state.reviewLogs);
+    const payload = buildPushSyncPayload({
+      clientId,
+      completedToday,
+      streak: state.streak,
+      dueCount: state.dueCardsCount,
+      weakTopic,
+      nagLevel: notifications.nagLevel,
+      reminderTime: notifications.reminderTime,
+      quietHoursStart: notifications.quietHoursStart,
+      quietHoursEnd: notifications.quietHoursEnd,
+      now,
+    });
+
+    const resultPromise = enableWebPush(payload);
+    set({ isUpdatingPush: true });
+
+    try {
+      const result = await resultPromise;
+      if (result.ok) {
+        const updated = await saveAppSettings({
+          notifications: {
+            ...notifications,
+            pushClientId: clientId,
+            pushEnabled: true,
+            pushPromptDismissed: true,
+          },
+        });
+        set({
+          settings: updated,
+          pushCapability: 'subscribed',
+        });
+      } else {
+        const nextCap = await resolvePushCapability();
+        const updated = await saveAppSettings({
+          notifications: {
+            ...notifications,
+            pushClientId: clientId,
+            pushEnabled: false,
+          },
+        });
+        set({
+          settings: updated,
+          pushCapability: nextCap,
+        });
+      }
+      return result;
+    } finally {
+      set({ isUpdatingPush: false });
+    }
+  },
+
+  updateNotificationPreferences: async (partial) => {
+    const current = get().settings.notifications;
+    const updated = await saveAppSettings({
+      notifications: { ...current, ...partial },
+    });
+    set({ settings: updated });
+    if (updated.notifications.pushEnabled) {
+      void get().syncPushNow();
+    }
+  },
+
+  dismissPushPrompt: async () => {
+    const current = get().settings.notifications;
+    const updated = await saveAppSettings({
+      notifications: { ...current, pushPromptDismissed: true },
+    });
+    set({ settings: updated });
+  },
+
+  sendTestPushNotification: async () => {
+    const clientId = get().settings.notifications.pushClientId;
+    return sendTestPush(clientId);
   },
 
   updateLlmSettings: async (partial) => {
@@ -817,6 +1051,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
       createNewStoredCard('grammar', current.drill.grammarNodeId, now);
     const intervalPreview = previewNextIntervals(grammarCard, now);
 
+    hapticsService.trigger(result.isCorrect ? 'success' : 'error');
+
     if (settings.autoPlayAudio && audioService.isSupported()) {
       audioService.speak(getSpeakableReferenceText(current.drill), {
         accent: settings.audioAccent,
@@ -850,6 +1086,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (!session || session.isCommittingStep) return;
 
     audioService.stop();
+    hapticsService.trigger('celebrate');
     const firstGrammarId = dialogue.grammarNodeIds[0];
     set({ session: { ...session, isCommittingStep: true } });
 
@@ -859,6 +1096,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       }
       await markSessionCompleted();
       await get().refreshData();
+      void get().syncPushNow();
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Ошибка завершения диалога',
@@ -932,6 +1170,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
     const nextIndex = session.currentIndex + 1;
     const isFinished = nextIndex >= nextItems.length;
+    if (isFinished) {
+      hapticsService.trigger('celebrate');
+    }
+
+    const prevCompletedDrills = get().todayCompletedDrills;
+    const prevDailyGoal = get().settings.dailyGoal;
 
     set({
       session: {
@@ -957,6 +1201,14 @@ export const useAppStore = create<AppStore>((set, get) => ({
       }
 
       await get().refreshData();
+
+      const afterState = get();
+      const justReachedGoal =
+        prevCompletedDrills < prevDailyGoal &&
+        afterState.todayCompletedDrills >= afterState.settings.dailyGoal;
+      if (isFinished || justReachedGoal) {
+        void get().syncPushNow();
+      }
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Ошибка сохранения прогресса',

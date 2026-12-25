@@ -40,6 +40,7 @@ import { SESSION_LENGTH_PRESETS, type SessionLength } from '@/core/session/build
 import { testLlmConnection, type LlmProviderType } from '@/core/writing/llmClient';
 import { useAppStore } from '@/store/useAppStore';
 import { ProgressDashboard } from '@/features/progress/ProgressDashboard';
+import { NotificationsSection } from './NotificationsSection';
 import { VocabularyExportSection } from './VocabularyExportSection';
 
 export function SettingsView() {
@@ -361,6 +362,9 @@ export function SettingsView() {
               </div>
             </CardPanel>
           </Card>
+
+          {/* Notifications & Haptics */}
+          <NotificationsSection />
 
           {/* Audio settings */}
           <Card className="rounded-2xl">

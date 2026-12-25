@@ -11,6 +11,11 @@ import {
 } from '../fsrs/scheduler';
 import type { SessionLength } from '../session/builder';
 import type { PlacementSummary } from '../placement/evaluator';
+import {
+  DEFAULT_NOTIFICATION_PREFERENCES,
+  type NagLevel,
+  type NotificationSchedulePreferences,
+} from '../notifications/escalation';
 import { DEFAULT_LLM_CONFIG, type LlmConfig, type LlmProviderType } from '../writing/llmClient';
 import type { WritingFeedback } from '../writing/schemas';
 
@@ -60,6 +65,19 @@ export interface ActiveMistakeEntry {
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export interface NotificationSettings extends NotificationSchedulePreferences {
+  pushEnabled: boolean;
+  pushClientId: string;
+  pushPromptDismissed: boolean;
+}
+
+export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
+  ...DEFAULT_NOTIFICATION_PREFERENCES,
+  pushEnabled: false,
+  pushClientId: '',
+  pushPromptDismissed: false,
+};
+
 export interface AppSettings {
   theme: ThemeMode;
   dailyGoal: number;
@@ -72,6 +90,9 @@ export interface AppSettings {
   audioAccent: AudioAccent;
   audioRate: AudioRate;
   autoPlayAudio: boolean;
+  hapticsEnabled: boolean;
+  uiSoundsEnabled: boolean;
+  notifications: NotificationSettings;
   llm: LlmConfig;
 }
 
@@ -87,6 +108,9 @@ export const DEFAULT_SETTINGS: AppSettings = {
   audioAccent: 'en-US',
   audioRate: 1.0,
   autoPlayAudio: false,
+  hapticsEnabled: true,
+  uiSoundsEnabled: true,
+  notifications: DEFAULT_NOTIFICATION_SETTINGS,
   llm: DEFAULT_LLM_CONFIG,
 };
 
@@ -95,8 +119,17 @@ export const DEFAULT_SETTINGS: AppSettings = {
  */
 export const SENSITIVE_SETTING_KEYS = new Set<string>(['llmApiKey', 'apiKey']);
 
+/**
+ * Ключи, привязанные к конкретному устройству (не должны переноситься через JSON-бэкап).
+ */
+export const DEVICE_LOCAL_SETTING_KEYS = new Set<string>(['pushClientId']);
+
 export function isSensitiveSettingKey(key: string): boolean {
   return SENSITIVE_SETTING_KEYS.has(key) || /api[_-]?key/i.test(key);
+}
+
+export function isExcludedFromBackupSettingKey(key: string): boolean {
+  return isSensitiveSettingKey(key) || DEVICE_LOCAL_SETTING_KEYS.has(key);
 }
 
 const GRAMMAR_SELF_REVIEW_PREFIX = 'grammar-review:';
@@ -247,6 +280,40 @@ export async function getAppSettings(): Promise<AppSettings> {
   const audioRate: AudioRate =
     rateRaw === 0.85 || rateRaw === 1.0 ? rateRaw : DEFAULT_SETTINGS.audioRate;
   const autoPlayAudio = map.get('autoPlayAudio') === 'true';
+  const hapticsRaw = map.get('hapticsEnabled');
+  const hapticsEnabled = hapticsRaw === undefined ? DEFAULT_SETTINGS.hapticsEnabled : hapticsRaw === 'true';
+  const uiSoundsRaw = map.get('uiSoundsEnabled');
+  const uiSoundsEnabled =
+    uiSoundsRaw === undefined ? DEFAULT_SETTINGS.uiSoundsEnabled : uiSoundsRaw === 'true';
+
+  const nagRaw = map.get('nagLevel');
+  const nagLevel: NagLevel =
+    nagRaw === 'gentle' || nagRaw === 'duolingo' || nagRaw === 'drama'
+      ? nagRaw
+      : DEFAULT_NOTIFICATION_SETTINGS.nagLevel;
+
+  const isValidHhMm = (v: string | undefined): v is string =>
+    Boolean(v && /^([01]\d|2[0-3]):[0-5]\d$/.test(v.trim()));
+
+  const reminderTimeRaw = map.get('reminderTime');
+  const quietStartRaw = map.get('quietHoursStart');
+  const quietEndRaw = map.get('quietHoursEnd');
+
+  const notifications: NotificationSettings = {
+    pushEnabled: map.get('pushEnabled') === 'true',
+    pushClientId: map.get('pushClientId') || '',
+    pushPromptDismissed: map.get('pushPromptDismissed') === 'true',
+    nagLevel,
+    reminderTime: isValidHhMm(reminderTimeRaw)
+      ? reminderTimeRaw.trim()
+      : DEFAULT_NOTIFICATION_SETTINGS.reminderTime,
+    quietHoursStart: isValidHhMm(quietStartRaw)
+      ? quietStartRaw.trim()
+      : DEFAULT_NOTIFICATION_SETTINGS.quietHoursStart,
+    quietHoursEnd: isValidHhMm(quietEndRaw)
+      ? quietEndRaw.trim()
+      : DEFAULT_NOTIFICATION_SETTINGS.quietHoursEnd,
+  };
 
   const providerRaw = map.get('llmProvider');
   const provider: LlmProviderType =
@@ -273,6 +340,9 @@ export async function getAppSettings(): Promise<AppSettings> {
     audioAccent,
     audioRate,
     autoPlayAudio,
+    hapticsEnabled,
+    uiSoundsEnabled,
+    notifications,
     llm,
   };
 }
@@ -286,10 +356,13 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
       partial.activePackIds && partial.activePackIds.length > 0
         ? partial.activePackIds
         : current.activePackIds,
+    notifications: partial.notifications
+      ? { ...current.notifications, ...partial.notifications }
+      : current.notifications,
     llm: partial.llm ? { ...current.llm, ...partial.llm } : current.llm,
   };
 
-  await db.settings.bulkPut([
+  const entries: SettingEntry[] = [
     { key: 'theme', value: merged.theme },
     { key: 'dailyGoal', value: String(merged.dailyGoal) },
     { key: 'sessionLength', value: merged.sessionLength },
@@ -304,11 +377,25 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
     { key: 'audioAccent', value: merged.audioAccent },
     { key: 'audioRate', value: String(merged.audioRate) },
     { key: 'autoPlayAudio', value: String(merged.autoPlayAudio) },
+    { key: 'hapticsEnabled', value: String(merged.hapticsEnabled) },
+    { key: 'uiSoundsEnabled', value: String(merged.uiSoundsEnabled) },
+    { key: 'pushEnabled', value: String(merged.notifications.pushEnabled) },
+    { key: 'pushPromptDismissed', value: String(merged.notifications.pushPromptDismissed) },
+    { key: 'nagLevel', value: merged.notifications.nagLevel },
+    { key: 'reminderTime', value: merged.notifications.reminderTime },
+    { key: 'quietHoursStart', value: merged.notifications.quietHoursStart },
+    { key: 'quietHoursEnd', value: merged.notifications.quietHoursEnd },
     { key: 'llmProvider', value: merged.llm.provider },
     { key: 'llmBaseUrl', value: merged.llm.baseUrl },
     { key: 'llmModel', value: merged.llm.model },
     { key: 'llmApiKey', value: merged.llm.apiKey },
-  ]);
+  ];
+
+  if (merged.notifications.pushClientId) {
+    entries.push({ key: 'pushClientId', value: merged.notifications.pushClientId });
+  }
+
+  await db.settings.bulkPut(entries);
   return merged;
 }
 
