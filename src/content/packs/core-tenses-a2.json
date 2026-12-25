@@ -1,0 +1,692 @@
+{
+  "id": "core-tenses-a2",
+  "version": "1.1.0",
+  "title": "Контраст времён (A2)",
+  "descriptionRu": "Базовый пак для отработки двух главных пар времён: Past Simple vs Present Perfect и Present Simple vs Present Continuous.",
+  "level": "A2",
+  "grammarNodes": [
+    {
+      "id": "past-simple-vs-present-perfect",
+      "title": "Past Simple vs Present Perfect",
+      "cefr": "A2",
+      "summaryRu": "Выбираем Past Simple, когда важно КОГДА это случилось в прошлом. Выбираем Present Perfect, когда важен РЕЗУЛЬТАТ сейчас или жизненный опыт без точной даты.",
+      "formula": "V2 / did + V1  vs  have / has + V3",
+      "markers": ["yesterday", "last week", "ago", "ever", "never", "already", "yet", "just"],
+      "ruTrap": "В русском оба времени часто переводятся глаголом совершенного вида («я потерял», «он написал»). Русскоязычные автоматически тянутся к Past Simple или путают yesterday с Present Perfect.",
+      "contrast": {
+        "left": {
+          "label": "Past Simple",
+          "formula": "V2 / did + V1",
+          "usageRu": "Завершённое действие в конкретный момент прошлого.",
+          "exampleEn": "I lost my keys yesterday.",
+          "exampleRu": "Я потерял ключи вчера."
+        },
+        "right": {
+          "label": "Present Perfect",
+          "formula": "have / has + V3",
+          "usageRu": "Опыт или результат, который важен прямо сейчас (без точного времени).",
+          "exampleEn": "I have lost my keys.",
+          "exampleRu": "Я потерял ключи (и сейчас не могу войти)."
+        }
+      },
+      "signalWords": {
+        "left": ["yesterday", "last week", "ago", "in 2022", "when I was..."],
+        "right": ["ever", "never", "already", "yet", "just", "since", "for"]
+      },
+      "ruleStepsRu": [
+        "Найди в предложении маркер времени: есть точная дата или слово вроде yesterday / ago?",
+        "Если время в прошлом закрыто — ставь Past Simple (V2 или didn't + V1).",
+        "Если времени нет или важен итог на момент «сейчас» — ставь Present Perfect (have/has + V3)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I have seen him yesterday.",
+          "right": "I saw him yesterday.",
+          "noteRu": "Со словом yesterday нельзя использовать Present Perfect — период уже завершился."
+        },
+        {
+          "wrong": "Did you ever go to London?",
+          "right": "Have you ever been to London?",
+          "noteRu": "Опыт за всю жизнь (ever / never) в британском и учебном английском передаётся через Present Perfect."
+        }
+      ]
+    },
+    {
+      "id": "present-simple-vs-present-continuous",
+      "title": "Present Simple vs Present Continuous",
+      "cefr": "A2",
+      "summaryRu": "Present Simple описывает привычки, факты и расписание. Present Continuous — действие прямо сейчас или временную ситуацию вокруг настоящего момента.",
+      "formula": "V1 / V1 + -s  vs  am / is / are + V-ing",
+      "markers": ["usually", "always", "every day", "now", "right now", "at the moment", "this week"],
+      "ruTrap": "В русском языке одно настоящее время («я работаю» и прямо сейчас, и каждый день). Поэтому часто забывают глагол-связку am/is/are или ставят -ing с маркерами регулярности вроде every day.",
+      "contrast": {
+        "left": {
+          "label": "Present Simple",
+          "formula": "V1 / V1 + -s",
+          "usageRu": "Регулярность, привычки, постоянные факты и расписание.",
+          "exampleEn": "She works from home on Fridays.",
+          "exampleRu": "Она работает из дома по пятницам."
+        },
+        "right": {
+          "label": "Present Continuous",
+          "formula": "am / is / are + V-ing",
+          "usageRu": "Процесс в момент речи или временный проект «на этой неделе».",
+          "exampleEn": "She is working on a new report right now.",
+          "exampleRu": "Она работает над новым отчётом прямо сейчас."
+        }
+      },
+      "signalWords": {
+        "left": ["usually", "always", "often", "every day", "on Mondays"],
+        "right": ["now", "right now", "at the moment", "today", "this week"]
+      },
+      "ruleStepsRu": [
+        "Спроси себя: это «вообще / обычно» или «прямо сейчас / временно»?",
+        "Для регулярных действий не забывай окончание -s у he / she / it и do/does в вопросах и отрицаниях.",
+        "Для действия в процессе обязательно нужен глагол to be (am/is/are) + окончание -ing."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I am working here every day.",
+          "right": "I work here every day.",
+          "noteRu": "Every day указывает на регулярность, поэтому нужен Present Simple."
+        },
+        {
+          "wrong": "Look! It rains outside.",
+          "right": "Look! It is raining outside.",
+          "noteRu": "Слово Look! сигнализирует о действии прямо сейчас — нужен Present Continuous."
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "go",
+      "lemma": "go",
+      "pos": "verb",
+      "translationRu": "идти, ехать, ходить",
+      "transcription": "/ɡəʊ/",
+      "forms": {
+        "past": "went",
+        "pastParticiple": "gone",
+        "presentParticiple": "going",
+        "thirdPerson": "goes"
+      },
+      "exampleEn": "We went to the park last Sunday.",
+      "exampleRu": "Мы ходили в парк в прошлое воскресенье.",
+      "cefr": "A1",
+      "tags": ["irregular", "core", "motion"]
+    },
+    {
+      "id": "see",
+      "lemma": "see",
+      "pos": "verb",
+      "translationRu": "видеть, встречаться",
+      "transcription": "/siː/",
+      "forms": {
+        "past": "saw",
+        "pastParticiple": "seen",
+        "presentParticiple": "seeing",
+        "thirdPerson": "sees"
+      },
+      "exampleEn": "Have you seen my phone?",
+      "exampleRu": "Ты видел мой телефон?",
+      "cefr": "A1",
+      "tags": ["irregular", "core", "perception"]
+    },
+    {
+      "id": "lose",
+      "lemma": "lose",
+      "pos": "verb",
+      "translationRu": "терять, проигрывать",
+      "transcription": "/luːz/",
+      "forms": {
+        "past": "lost",
+        "pastParticiple": "lost",
+        "presentParticiple": "losing",
+        "thirdPerson": "loses"
+      },
+      "exampleEn": "I have lost my wallet!",
+      "exampleRu": "Я потерял свой кошелёк!",
+      "cefr": "A2",
+      "tags": ["irregular", "everyday"]
+    },
+    {
+      "id": "write",
+      "lemma": "write",
+      "pos": "verb",
+      "translationRu": "писать",
+      "transcription": "/raɪt/",
+      "forms": {
+        "past": "wrote",
+        "pastParticiple": "written",
+        "presentParticiple": "writing",
+        "thirdPerson": "writes"
+      },
+      "exampleEn": "She has already written two emails.",
+      "exampleRu": "Она уже написала два письма.",
+      "cefr": "A1",
+      "tags": ["irregular", "work"]
+    },
+    {
+      "id": "work",
+      "lemma": "work",
+      "pos": "verb",
+      "translationRu": "работать",
+      "transcription": "/wɜːk/",
+      "forms": {
+        "past": "worked",
+        "pastParticiple": "worked",
+        "presentParticiple": "working",
+        "thirdPerson": "works"
+      },
+      "exampleEn": "He usually works from nine to six.",
+      "exampleRu": "Он обычно работает с девяти до шести.",
+      "cefr": "A1",
+      "tags": ["regular", "work", "everyday"]
+    },
+    {
+      "id": "buy",
+      "lemma": "buy",
+      "pos": "verb",
+      "translationRu": "покупать",
+      "transcription": "/baɪ/",
+      "forms": {
+        "past": "bought",
+        "pastParticiple": "bought",
+        "presentParticiple": "buying",
+        "thirdPerson": "buys"
+      },
+      "exampleEn": "They bought a new laptop yesterday.",
+      "exampleRu": "Они купили новый ноутбук вчера.",
+      "cefr": "A1",
+      "tags": ["irregular", "everyday"]
+    },
+    {
+      "id": "make",
+      "lemma": "make",
+      "pos": "verb",
+      "translationRu": "делать, создавать, готовить",
+      "transcription": "/meɪk/",
+      "forms": {
+        "past": "made",
+        "pastParticiple": "made",
+        "presentParticiple": "making",
+        "thirdPerson": "makes"
+      },
+      "exampleEn": "He is making coffee right now.",
+      "exampleRu": "Он готовит кофе прямо сейчас.",
+      "cefr": "A1",
+      "tags": ["irregular", "core", "everyday"]
+    },
+    {
+      "id": "meet",
+      "lemma": "meet",
+      "pos": "verb",
+      "translationRu": "встречать, знакомиться",
+      "transcription": "/miːt/",
+      "forms": {
+        "past": "met",
+        "pastParticiple": "met",
+        "presentParticiple": "meeting",
+        "thirdPerson": "meets"
+      },
+      "exampleEn": "We met at a conference in 2023.",
+      "exampleRu": "Мы познакомились на конференции в 2023 году.",
+      "cefr": "A1",
+      "tags": ["irregular", "social"]
+    },
+    {
+      "id": "read",
+      "lemma": "read",
+      "pos": "verb",
+      "translationRu": "читать",
+      "transcription": "/riːd/",
+      "forms": {
+        "past": "read",
+        "pastParticiple": "read",
+        "presentParticiple": "reading",
+        "thirdPerson": "reads"
+      },
+      "exampleEn": "I have read that article twice.",
+      "exampleRu": "Я прочитал эту статью дважды.",
+      "cefr": "A1",
+      "tags": ["irregular", "study"]
+    },
+    {
+      "id": "finish",
+      "lemma": "finish",
+      "pos": "verb",
+      "translationRu": "заканчивать, завершать",
+      "transcription": "/ˈfɪnɪʃ/",
+      "forms": {
+        "past": "finished",
+        "pastParticiple": "finished",
+        "presentParticiple": "finishing",
+        "thirdPerson": "finishes"
+      },
+      "exampleEn": "Have you finished the task yet?",
+      "exampleRu": "Ты уже закончил задачу?",
+      "cefr": "A1",
+      "tags": ["regular", "work"]
+    },
+    {
+      "id": "take",
+      "lemma": "take",
+      "pos": "verb",
+      "translationRu": "брать, занимать (время)",
+      "transcription": "/teɪk/",
+      "forms": {
+        "past": "took",
+        "pastParticiple": "taken",
+        "presentParticiple": "taking",
+        "thirdPerson": "takes"
+      },
+      "exampleEn": "She usually takes the metro to work.",
+      "exampleRu": "Она обычно ездит на работу на метро.",
+      "cefr": "A1",
+      "tags": ["irregular", "core"]
+    },
+    {
+      "id": "drink",
+      "lemma": "drink",
+      "pos": "verb",
+      "translationRu": "пить",
+      "transcription": "/drɪŋk/",
+      "forms": {
+        "past": "drank",
+        "pastParticiple": "drunk",
+        "presentParticiple": "drinking",
+        "thirdPerson": "drinks"
+      },
+      "exampleEn": "They drink green tea every morning.",
+      "exampleRu": "Они пьют зелёный чай каждое утро.",
+      "cefr": "A1",
+      "tags": ["irregular", "everyday"]
+    }
+  ],
+  "drills": [
+    {
+      "id": "d-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["see"],
+      "difficulty": 1,
+      "promptRu": "Выбери правильную форму глагола see.",
+      "hintRu": "Обрати внимание на маркер yesterday.",
+      "sentenceBefore": "I",
+      "sentenceAfter": "Anna at the cafe yesterday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "saw",
+          "isCorrect": true,
+          "explanationRu": "Верно! Yesterday обозначает завершённое время в прошлом, поэтому нужен Past Simple."
+        },
+        {
+          "id": "b",
+          "text": "have seen",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Perfect не сочетается с закрытым временем вчера (yesterday)."
+        },
+        {
+          "id": "c",
+          "text": "am seeing",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: речь идёт о завершившемся прошлом, а не о действии сейчас или плане на будущее."
+        }
+      ],
+      "explanationRu": "Точный маркер прошлого (yesterday) всегда требует Past Simple: see → saw."
+    },
+    {
+      "id": "d-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["work"],
+      "difficulty": 1,
+      "promptRu": "Выбери подходящее время для ситуации прямо сейчас.",
+      "hintRu": "В предложении есть маркер at the moment.",
+      "sentenceBefore": "Don't call Mark now — he",
+      "sentenceAfter": "at the moment.",
+      "options": [
+        {
+          "id": "a",
+          "text": "works",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Simple описывает регулярную привычку, а не то, что происходит прямо сейчас."
+        },
+        {
+          "id": "b",
+          "text": "is working",
+          "isCorrect": true,
+          "explanationRu": "Верно! At the moment и слово now указывают на процесс в момент речи — Present Continuous."
+        },
+        {
+          "id": "c",
+          "text": "worked",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: это прошедшее время, а контекст «now / at the moment» говорит о настоящем."
+        }
+      ],
+      "explanationRu": "Действие в процессе прямо сейчас строится как am/is/are + V-ing."
+    },
+    {
+      "id": "d-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["finish"],
+      "difficulty": 2,
+      "promptRu": "Выбери форму, чтобы спросить о результате к настоящему моменту.",
+      "hintRu": "В конце вопроса стоит маркер yet («уже»).",
+      "sentenceBefore": "I'm ready to leave —",
+      "sentenceAfter": "the report yet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "did you finish",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: с маркером результата yet в британском и учебном стандарте требуется Present Perfect."
+        },
+        {
+          "id": "b",
+          "text": "do you finish",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Simple спрашивает о регулярной привычке, а не о готовности конкретного отчёта."
+        },
+        {
+          "id": "c",
+          "text": "have you finished",
+          "isCorrect": true,
+          "explanationRu": "Верно! Yet («уже» в вопросе) указывает на связь с настоящим моментом — Present Perfect."
+        }
+      ],
+      "explanationRu": "Вопросы о результате с маркером yet строятся через Have/Has + подлежащее + V3."
+    },
+    {
+      "id": "d-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["take"],
+      "difficulty": 1,
+      "promptRu": "Выбери время для описания привычного маршрута.",
+      "hintRu": "Обрати внимание на слово usually и подлежащее my sister.",
+      "sentenceBefore": "My sister usually",
+      "sentenceAfter": "the bus to the office.",
+      "options": [
+        {
+          "id": "a",
+          "text": "takes",
+          "isCorrect": true,
+          "explanationRu": "Верно! Usually — маркер регулярности, а для she нужен глагол с окончанием -s."
+        },
+        {
+          "id": "b",
+          "text": "is taking",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Continuous нужен для разового процесса сейчас, а не для привычки (usually)."
+        },
+        {
+          "id": "c",
+          "text": "take",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: подлежащее my sister (she) в Present Simple требует окончания -s."
+        }
+      ],
+      "explanationRu": "Привычка (usually) + 3-е лицо ед. числа (my sister) → Present Simple с окончанием -s."
+    },
+    {
+      "id": "d-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["buy"],
+      "difficulty": 2,
+      "promptRu": "Перестрой предложение в отрицание.",
+      "sourceSentence": "They bought a new laptop yesterday.",
+      "instructionRu": "Сделай отрицательное предложение в Past Simple.",
+      "canonicalAnswer": "They didn't buy a new laptop yesterday.",
+      "acceptedAnswers": [
+        "They didn't buy a new laptop yesterday.",
+        "They did not buy a new laptop yesterday."
+      ],
+      "hintRu": "После didn't глагол возвращается в первую форму (buy).",
+      "explanationRu": "В отрицании Past Simple используем didn't + V1 (buy, а не bought)."
+    },
+    {
+      "id": "d-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["work"],
+      "difficulty": 1,
+      "promptRu": "Преврати утверждение в общий вопрос.",
+      "sourceSentence": "She works from home on Fridays.",
+      "instructionRu": "Задай вопрос «Она работает из дома по пятницам?»",
+      "canonicalAnswer": "Does she work from home on Fridays?",
+      "acceptedAnswers": [
+        "Does she work from home on Fridays?"
+      ],
+      "hintRu": "Для he/she/it в Present Simple выносим Does вперёд, и -s уходит с глагола.",
+      "explanationRu": "В вопросе Present Simple окончание -s «переезжает» в Does: Does she work...?"
+    },
+    {
+      "id": "d-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["read"],
+      "difficulty": 2,
+      "promptRu": "Переделай в вопрос о жизненном опыте (Present Perfect).",
+      "sourceSentence": "You have read this book.",
+      "instructionRu": "Спроси «Ты когда-нибудь читал эту книгу?» (добавь ever).",
+      "canonicalAnswer": "Have you ever read this book?",
+      "acceptedAnswers": [
+        "Have you ever read this book?"
+      ],
+      "hintRu": "Вынеси Have на первое место, а ever поставь перед read.",
+      "explanationRu": "Вопрос об опыте в Present Perfect: Have + подлежащее + ever + V3 (read)."
+    },
+    {
+      "id": "d-morph-04",
+      "type": "morph_drill",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["make"],
+      "difficulty": 2,
+      "promptRu": "Преврати предложение в отрицание.",
+      "sourceSentence": "He is making dinner right now.",
+      "instructionRu": "Сделай отрицание в Present Continuous.",
+      "canonicalAnswer": "He isn't making dinner right now.",
+      "acceptedAnswers": [
+        "He isn't making dinner right now.",
+        "He is not making dinner right now."
+      ],
+      "hintRu": "В Present Continuous отрицание строится добавлением not к is (isn't).",
+      "explanationRu": "В Present Continuous вспомогательный do/does не нужен: просто is not (isn't) + V-ing."
+    },
+    {
+      "id": "d-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["lose"],
+      "difficulty": 1,
+      "promptRu": "Собери предложение: «Я уже потерял свой билет» (результат сейчас).",
+      "correctSequence": ["I", "have", "already", "lost", "my", "ticket"],
+      "distractors": ["did", "lose", "yesterday"],
+      "hintRu": "Already ставится между have и третьей формой глагола.",
+      "explanationRu": "Результат к настоящему моменту + already → Present Perfect: have already lost."
+    },
+    {
+      "id": "d-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["write"],
+      "difficulty": 1,
+      "promptRu": "Собери предложение: «Она пишет письмо прямо сейчас».",
+      "correctSequence": ["She", "is", "writing", "an", "email", "now"],
+      "distractors": ["writes", "does", "written"],
+      "hintRu": "Не забудь связку is перед глаголом с -ing.",
+      "explanationRu": "Процесс в момент речи (now) → Present Continuous: She is writing an email now."
+    },
+    {
+      "id": "d-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["meet"],
+      "difficulty": 2,
+      "promptRu": "Собери предложение: «Мы встретились с ней два дня назад».",
+      "correctSequence": ["We", "met", "her", "two", "days", "ago"],
+      "distractors": ["have", "meet", "since"],
+      "hintRu": "Маркер ago требует второй формы глагола met.",
+      "explanationRu": "Два дня назад (two days ago) — закрытый момент в прошлом → Past Simple: We met her."
+    },
+    {
+      "id": "d-tile-04",
+      "type": "tile_builder",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["drink"],
+      "difficulty": 1,
+      "promptRu": "Собери предложение: «Они не пьют кофе по вечерам».",
+      "correctSequence": ["They", "don't", "drink", "coffee", "at", "night"],
+      "distractors": ["aren't", "drinking", "doesn't"],
+      "hintRu": "Для they в Present Simple отрицание строится через don't.",
+      "explanationRu": "Постоянная привычка → Present Simple. Для they используется don't + V1."
+    },
+    {
+      "id": "d-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["go"],
+      "difficulty": 2,
+      "promptRu": "Найди слово с ошибкой и выбери исправление.",
+      "tokens": ["We", "have", "gone", "to", "Berlin", "last", "year."],
+      "errorIndex": 1,
+      "correctionOptions": ["went", "did", "go"],
+      "correctCorrection": "went",
+      "correctionExplanations": {
+        "did": "Не подходит: did используется в вопросах и отрицаниях, а здесь утвердительное предложение в Past Simple.",
+        "go": "Не подходит: go — это форма настоящего времени, а last year требует прошедшую форму went."
+      },
+      "hintRu": "Есть закрытый период прошлого — last year.",
+      "explanationRu": "С маркером last year нужен Past Simple (went), а не конструкция have gone."
+    },
+    {
+      "id": "d-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["go"],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в предложении о привычке.",
+      "tokens": ["He", "is", "going", "to", "the", "gym", "every", "Monday."],
+      "errorIndex": 2,
+      "correctionOptions": ["goes", "go", "went"],
+      "correctCorrection": "goes",
+      "correctionExplanations": {
+        "go": "Не подходит: для местоимения he в Present Simple необходимо окончание -es (goes).",
+        "went": "Не подходит: every Monday описывает регулярную привычку, а не прошедшее событие."
+      },
+      "hintRu": "Every Monday означает регулярное действие.",
+      "explanationRu": "Регулярная привычка требует Present Simple: для he это форма goes (без связки is)."
+    },
+    {
+      "id": "d-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["see"],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в вопросе о прошлом опыте.",
+      "tokens": ["Did", "you", "ever", "saw", "that", "movie?"],
+      "errorIndex": 3,
+      "correctionOptions": ["see", "seen", "seeing"],
+      "correctCorrection": "see",
+      "correctionExplanations": {
+        "seen": "Не подходит: V3 (seen) используется со вспомогательным have, а не с did.",
+        "seeing": "Не подходит: форма -ing не сочетается с вспомогательным глаголом did."
+      },
+      "hintRu": "После вспомогательного Did основной глагол всегда возвращается в первую форму.",
+      "explanationRu": "В вопросе с Did используем начальную форму V1: Did you ever see...? (а в более строгом Present Perfect: Have you ever seen...?)."
+    },
+    {
+      "id": "d-error-04",
+      "type": "error_spotting",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["drink"],
+      "difficulty": 1,
+      "promptRu": "Найди ошибку в описании действия прямо сейчас.",
+      "tokens": ["Look!", "She", "drinks", "my", "orange", "juice", "now!"],
+      "errorIndex": 2,
+      "correctionOptions": ["is drinking", "drink", "drank"],
+      "correctCorrection": "is drinking",
+      "correctionExplanations": {
+        "drink": "Не подходит: это базовая форма V1, она не передаёт процесс прямо сейчас и не согласуется с she.",
+        "drank": "Не подходит: маркеры Look! и now указывают на текущий момент, а не на прошлое."
+      },
+      "hintRu": "Маркеры Look! и now сигнализируют о процессе прямо в момент речи.",
+      "explanationRu": "Для действия в момент речи обязателен Present Continuous: is drinking."
+    },
+    {
+      "id": "d-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["write"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (важен результат сейчас).",
+      "sourceRu": "Я уже написал это письмо.",
+      "canonicalAnswer": "I have already written this email.",
+      "acceptedAnswers": [
+        "I have already written this email.",
+        "I've already written this email.",
+        "I have already written this letter.",
+        "I've already written this letter."
+      ],
+      "hintRu": "Используй Present Perfect: have + already + written.",
+      "explanationRu": "Слово «уже» (already) и фокус на результате сейчас → I've already written..."
+    },
+    {
+      "id": "d-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["buy"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (регулярное действие).",
+      "sourceRu": "Он не покупает кофе каждый день.",
+      "canonicalAnswer": "He doesn't buy coffee every day.",
+      "acceptedAnswers": [
+        "He doesn't buy coffee every day.",
+        "He does not buy coffee every day."
+      ],
+      "hintRu": "Отрицание в Present Simple для he строится через doesn't + V1.",
+      "explanationRu": "Every day → Present Simple. Отрицание: He doesn't buy coffee every day."
+    },
+    {
+      "id": "d-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "past-simple-vs-present-perfect",
+      "lexemeIds": ["finish"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (конкретный момент в прошлом).",
+      "sourceRu": "Она закончила проект вчера.",
+      "canonicalAnswer": "She finished the project yesterday.",
+      "acceptedAnswers": [
+        "She finished the project yesterday.",
+        "She finished this project yesterday.",
+        "She finished her project yesterday."
+      ],
+      "hintRu": "Есть маркер yesterday — значит нужен Past Simple (finished).",
+      "explanationRu": "Закрытое время yesterday всегда требует Past Simple: She finished the project yesterday."
+    },
+    {
+      "id": "d-trans-04",
+      "type": "micro_translate",
+      "grammarNodeId": "present-simple-vs-present-continuous",
+      "lexemeIds": ["make"],
+      "difficulty": 1,
+      "promptRu": "Переведи на английский (действие прямо сейчас).",
+      "sourceRu": "Я сейчас готовлю чай.",
+      "canonicalAnswer": "I am making tea now.",
+      "acceptedAnswers": [
+        "I am making tea now.",
+        "I'm making tea now.",
+        "I am making tea right now.",
+        "I'm making tea right now."
+      ],
+      "hintRu": "Для «сейчас» используй Present Continuous: I'm making...",
+      "explanationRu": "Действие в момент речи («сейчас») передаётся через I am / I'm making tea now."
+    }
+  ]
+}

@@ -1,0 +1,559 @@
+{
+  "id": "future-forms-a2-b1",
+  "version": "1.0.0",
+  "title": "Future Forms (A2–B1)",
+  "descriptionRu": "Выбор формы будущего времени: спонтанные решения и обещания (will), намерения и признаки (be going to) и точные договорённости (Present Continuous).",
+  "level": "A2-B1",
+  "grammarNodes": [
+    {
+      "id": "gram_future_will_vs_going_to",
+      "title": "will vs be going to",
+      "cefr": "A2",
+      "summaryRu": "Используй will для спонтанных решений в момент речи, обещаний и личных мнений о будущем. Используй be going to для заранее принятых намерений и прогнозов по очевидным признакам прямо сейчас.",
+      "formula": "will + V1  vs  am / is / are + going to + V1",
+      "markers": ["I think", "probably", "promise", "right now", "look at those clouds"],
+      "ruTrap": "В русском языке есть одно будущее время («я позвоню», «будет дождь»), поэтому русскоязычные почти везде ставят will — даже для очевидных фактов вроде «смотри, сейчас пойдёт дождь» или давних планов.",
+      "contrast": {
+        "left": {
+          "label": "will (Future Simple)",
+          "formula": "will + V1",
+          "usageRu": "Спонтанное решение сейчас, обещание, предложение помощи, мнение (I think / probably).",
+          "exampleEn": "Wait a second, I'll call you back.",
+          "exampleRu": "Подожди секунду, я тебе перезвоню (решение прямо сейчас)."
+        },
+        "right": {
+          "label": "be going to",
+          "formula": "am / is / are + going to + V1",
+          "usageRu": "Заранее продуманное намерение или предсказание по видимым признакам сейчас.",
+          "exampleEn": "Look at the sky! It's going to rain.",
+          "exampleRu": "Посмотри на небо! Сейчас пойдёт дождь (есть признак)."
+        }
+      },
+      "signalWords": {
+        "left": ["I think", "I promise", "probably", "maybe", "don't worry"],
+        "right": ["plan to", "decided", "look at...", "watch out!", "next month"]
+      },
+      "ruleStepsRu": [
+        "Решение родилось прямо во время разговора, или это обещание/помощь? → will.",
+        "Ты уже решил это раньше (намерение) или видишь явный признак прямо перед глазами? → be going to.",
+        "После I think / I'm sure / probably для мнения обычно выбираем will."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "Look at the dark clouds! It will rain.",
+          "right": "Look at the dark clouds! It's going to rain.",
+          "noteRu": "Есть видимое доказательство сейчас (тёмные тучи), поэтому естественнее going to."
+        },
+        {
+          "wrong": "The phone is ringing. — I'm going to answer it.",
+          "right": "The phone is ringing. — I'll answer it.",
+          "noteRu": "Это спонтанная реакция в момент речи, а не заранее составленный план — нужен will."
+        }
+      ]
+    },
+    {
+      "id": "gram_future_arrangements_pc_vs_going_to",
+      "title": "Present Continuous vs be going to (планы)",
+      "cefr": "B1",
+      "summaryRu": "Обе формы говорят о будущем плане, но Present Continuous подчёркивает фиксированную договорённость с датой, временем, билетами или другим человеком. Be going to — более широкое личное намерение.",
+      "formula": "am / is / are + V-ing  vs  am / is / are + going to + V1",
+      "markers": ["tonight", "tomorrow at 5", "on Friday", "booked", "next Tuesday", "someday"],
+      "ruTrap": "Русскоязычные часто избегают Present Continuous для будущего, считая, что оно работает только для «прямо сейчас», и вместо We're flying tomorrow говорят We will fly tomorrow.",
+      "contrast": {
+        "left": {
+          "label": "Present Continuous",
+          "formula": "am / is / are + V-ing (+ time)",
+          "usageRu": "Фиксированная договорённость: есть дата/место, бронь или согласие другого человека.",
+          "exampleEn": "We're flying to Rome on Friday morning.",
+          "exampleRu": "Мы летим в Рим в пятницу утром (билеты уже куплены)."
+        },
+        "right": {
+          "label": "be going to",
+          "formula": "am / is / are + going to + V1",
+          "usageRu": "Личное намерение или цель, даже без точной даты и брони.",
+          "exampleEn": "I'm going to move to a bigger flat someday.",
+          "exampleRu": "Я собираюсь переехать в квартиру побольше когда-нибудь."
+        }
+      },
+      "signalWords": {
+        "left": ["at 7 pm", "tomorrow morning", "on Saturday", "booked", "tickets"],
+        "right": ["someday", "one day", "intend to", "soon", "this year"]
+      },
+      "ruleStepsRu": [
+        "Проверь, есть ли уже точное время/дата или бронь (билеты, встреча с кем-то).",
+        "Если всё согласовано и записано в календарь → смело ставь Present Continuous.",
+        "Если это пока просто твоё решение/намерение без точного слота → выбирай be going to."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I will meet my dentist tomorrow at 10 am.",
+          "right": "I'm meeting my dentist tomorrow at 10 am.",
+          "noteRu": "Запись к врачу на точное время — это фиксированная договорённость, поэтому лучше Present Continuous."
+        },
+        {
+          "wrong": "She is going to flying on Monday.",
+          "right": "She is flying on Monday.",
+          "noteRu": "Не смешивай две формулы: либо is flying (PC), либо is going to fly (going to)."
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "call",
+      "lemma": "call",
+      "pos": "verb",
+      "translationRu": "звонить, называть",
+      "transcription": "/kɔːl/",
+      "forms": {
+        "past": "called",
+        "pastParticiple": "called",
+        "presentParticiple": "calling",
+        "thirdPerson": "calls"
+      },
+      "exampleEn": "I'll call you as soon as I arrive.",
+      "exampleRu": "Я позвоню тебе, как только приеду.",
+      "cefr": "A1",
+      "tags": ["regular", "communication"]
+    },
+    {
+      "id": "book",
+      "lemma": "book",
+      "pos": "verb",
+      "translationRu": "бронировать, заказывать",
+      "transcription": "/bʊk/",
+      "forms": {
+        "past": "booked",
+        "pastParticiple": "booked",
+        "presentParticiple": "booking",
+        "thirdPerson": "books"
+      },
+      "exampleEn": "I'm going to book a table for tonight.",
+      "exampleRu": "Я собираюсь забронировать столик на вечер.",
+      "cefr": "A2",
+      "tags": ["regular", "travel", "plans"]
+    },
+    {
+      "id": "fly",
+      "lemma": "fly",
+      "pos": "verb",
+      "translationRu": "летать, лететь",
+      "transcription": "/flaɪ/",
+      "forms": {
+        "past": "flew",
+        "pastParticiple": "flown",
+        "presentParticiple": "flying",
+        "thirdPerson": "flies"
+      },
+      "exampleEn": "They are flying to Lisbon next Monday.",
+      "exampleRu": "Они летят в Лиссабон в следующий понедельник.",
+      "cefr": "A2",
+      "tags": ["irregular", "travel"]
+    },
+    {
+      "id": "rain",
+      "lemma": "rain",
+      "pos": "verb",
+      "translationRu": "идти (о дожде)",
+      "transcription": "/reɪn/",
+      "forms": {
+        "past": "rained",
+        "pastParticiple": "rained",
+        "presentParticiple": "raining",
+        "thirdPerson": "rains"
+      },
+      "exampleEn": "Take an umbrella — it's going to rain.",
+      "exampleRu": "Возьми зонт — сейчас пойдёт дождь.",
+      "cefr": "A1",
+      "tags": ["regular", "weather"]
+    },
+    {
+      "id": "help",
+      "lemma": "help",
+      "pos": "verb",
+      "translationRu": "помогать",
+      "transcription": "/help/",
+      "forms": {
+        "past": "helped",
+        "pastParticiple": "helped",
+        "presentParticiple": "helping",
+        "thirdPerson": "helps"
+      },
+      "exampleEn": "Don't worry, I'll help you with those bags.",
+      "exampleRu": "Не переживай, я помогу тебе с этими сумками.",
+      "cefr": "A1",
+      "tags": ["regular", "core"]
+    },
+    {
+      "id": "visit",
+      "lemma": "visit",
+      "pos": "verb",
+      "translationRu": "посещать, навещать",
+      "transcription": "/ˈvɪzɪt/",
+      "forms": {
+        "past": "visited",
+        "pastParticiple": "visited",
+        "presentParticiple": "visiting",
+        "thirdPerson": "visits"
+      },
+      "exampleEn": "We are visiting my parents this weekend.",
+      "exampleRu": "Мы едем в гости к родителям на этих выходных.",
+      "cefr": "A1",
+      "tags": ["regular", "plans"]
+    },
+    {
+      "id": "start",
+      "lemma": "start",
+      "pos": "verb",
+      "translationRu": "начинать",
+      "transcription": "/stɑːt/",
+      "forms": {
+        "past": "started",
+        "pastParticiple": "started",
+        "presentParticiple": "starting",
+        "thirdPerson": "starts"
+      },
+      "exampleEn": "She's going to start a new course next month.",
+      "exampleRu": "Она собирается начать новый курс в следующем месяце.",
+      "cefr": "A1",
+      "tags": ["regular", "work", "study"]
+    },
+    {
+      "id": "move",
+      "lemma": "move",
+      "pos": "verb",
+      "translationRu": "переезжать, двигаться",
+      "transcription": "/muːv/",
+      "forms": {
+        "past": "moved",
+        "pastParticiple": "moved",
+        "presentParticiple": "moving",
+        "thirdPerson": "moves"
+      },
+      "exampleEn": "They are moving into a new apartment on Saturday.",
+      "exampleRu": "Они переезжают в новую квартиру в субботу.",
+      "cefr": "A2",
+      "tags": ["regular", "life"]
+    },
+    {
+      "id": "send",
+      "lemma": "send",
+      "pos": "verb",
+      "translationRu": "отправлять",
+      "transcription": "/send/",
+      "forms": {
+        "past": "sent",
+        "pastParticiple": "sent",
+        "presentParticiple": "sending",
+        "thirdPerson": "sends"
+      },
+      "exampleEn": "I promise I'll send the file tonight.",
+      "exampleRu": "Обещаю, я отправлю файл сегодня вечером.",
+      "cefr": "A1",
+      "tags": ["irregular", "work"]
+    },
+    {
+      "id": "cook",
+      "lemma": "cook",
+      "pos": "verb",
+      "translationRu": "готовить (еду)",
+      "transcription": "/kʊk/",
+      "forms": {
+        "past": "cooked",
+        "pastParticiple": "cooked",
+        "presentParticiple": "cooking",
+        "thirdPerson": "cooks"
+      },
+      "exampleEn": "I'm going to cook pasta for dinner.",
+      "exampleRu": "Я собираюсь приготовить пасту на ужин.",
+      "cefr": "A1",
+      "tags": ["regular", "everyday"]
+    }
+  ],
+  "drills": [
+    {
+      "id": "ff-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["rain"],
+      "difficulty": 1,
+      "promptRu": "Выбери форму для прогноза по очевидным признакам.",
+      "hintRu": "Ты прямо сейчас видишь чёрные тучи на небе.",
+      "sentenceBefore": "Look at those black clouds! It",
+      "sentenceAfter": "soon.",
+      "options": [
+        {
+          "id": "a",
+          "text": "is going to rain",
+          "isCorrect": true,
+          "explanationRu": "Верно! Когда есть видимый признак прямо сейчас (чёрные тучи), используется be going to."
+        },
+        {
+          "id": "b",
+          "text": "will rain",
+          "isCorrect": false,
+          "explanationRu": "Не лучший выбор: will подходит для личного мнения (I think), а здесь есть наглядное доказательство — тучи."
+        },
+        {
+          "id": "c",
+          "text": "rains",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Simple описывает повторяющийся факт, а не ближайшую погоду."
+        }
+      ],
+      "explanationRu": "Очевидное доказательство в настоящем (Look at those clouds!) → be going to."
+    },
+    {
+      "id": "ff-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["help"],
+      "difficulty": 1,
+      "promptRu": "Собеседник несет тяжёлые коробки — предложи помощь спонтанно.",
+      "hintRu": "Решение принято прямо в момент речи.",
+      "sentenceBefore": "Those boxes look heavy — wait, I",
+      "sentenceAfter": "you carry them.",
+      "options": [
+        {
+          "id": "a",
+          "text": "am helping",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Continuous означает заранее согласованный план с датой, а не мгновенное предложение помощи."
+        },
+        {
+          "id": "b",
+          "text": "will help",
+          "isCorrect": true,
+          "explanationRu": "Верно! Спонтанное решение и предложение помощи всегда передаём через will."
+        },
+        {
+          "id": "c",
+          "text": "am going to help",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: going to звучало бы как план, придуманный ещё вчера, а здесь реакция на ситуацию."
+        }
+      ],
+      "explanationRu": "Спонтанное предложение помощи в диалоге → will + V1."
+    },
+    {
+      "id": "ff-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_future_arrangements_pc_vs_going_to",
+      "lexemeIds": ["fly"],
+      "difficulty": 2,
+      "promptRu": "Билеты уже куплены — выбери точную форму договорённости.",
+      "hintRu": "Есть точный день (on Friday) и готовая бронь.",
+      "sentenceBefore": "We already bought the tickets — we",
+      "sentenceAfter": "to Madrid on Friday.",
+      "options": [
+        {
+          "id": "a",
+          "text": "will fly",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: билеты уже на руках, это не спонтанное решение и не прогноз."
+        },
+        {
+          "id": "b",
+          "text": "are flying",
+          "isCorrect": true,
+          "explanationRu": "Верно! Фиксированная договорённость с билетами и датой выражается через Present Continuous."
+        },
+        {
+          "id": "c",
+          "text": "fly",
+          "isCorrect": false,
+          "explanationRu": "Не подходит: Present Simple здесь использовался бы только для регулярного расписания рейсов, а не вашей поездки."
+        }
+      ],
+      "explanationRu": "Фиксированная поездка с билетами и датой → Present Continuous (are flying)."
+    },
+    {
+      "id": "ff-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["send"],
+      "difficulty": 1,
+      "promptRu": "Перестрой обещание в отрицание.",
+      "sourceSentence": "I will send the invoice tonight.",
+      "instructionRu": "Сделай отрицание с сокращением won't или will not.",
+      "canonicalAnswer": "I won't send the invoice tonight.",
+      "acceptedAnswers": [
+        "I won't send the invoice tonight.",
+        "I will not send the invoice tonight."
+      ],
+      "hintRu": "Отрицательная форма will not сокращается как won't.",
+      "explanationRu": "Отрицание в Future Simple: will not / won't + V1."
+    },
+    {
+      "id": "ff-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["cook"],
+      "difficulty": 2,
+      "promptRu": "Задай общий вопрос о намерении.",
+      "sourceSentence": "She is going to cook soup for lunch.",
+      "instructionRu": "Спроси «Она собирается приготовить суп на обед?»",
+      "canonicalAnswer": "Is she going to cook soup for lunch?",
+      "acceptedAnswers": [
+        "Is she going to cook soup for lunch?"
+      ],
+      "hintRu": "Вынеси глагол Is на первое место перед подлежащим.",
+      "explanationRu": "В вопросе с be going to выносим am/is/are вперёд: Is she going to cook...?"
+    },
+    {
+      "id": "ff-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_future_arrangements_pc_vs_going_to",
+      "lexemeIds": ["visit"],
+      "difficulty": 2,
+      "promptRu": "Преврати предложение в фиксированный план (Present Continuous).",
+      "sourceSentence": "We will visit our friends on Saturday.",
+      "instructionRu": "Перепиши предложение в Present Continuous, подчеркнув точную договорённость.",
+      "canonicalAnswer": "We are visiting our friends on Saturday.",
+      "acceptedAnswers": [
+        "We are visiting our friends on Saturday.",
+        "We're visiting our friends on Saturday."
+      ],
+      "hintRu": "Замени will visit на are visiting.",
+      "explanationRu": "Точная договорённость на субботу естественно передаётся через Present Continuous: We're visiting..."
+    },
+    {
+      "id": "ff-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["call"],
+      "difficulty": 1,
+      "promptRu": "Собери обещание: «Не волнуйся, я позвоню тебе завтра».",
+      "correctSequence": ["I", "promise", "I'll", "call", "you", "tomorrow"],
+      "distractors": ["calling", "going", "called"],
+      "hintRu": "После promise ставим will / 'll + V1.",
+      "explanationRu": "Обещания (promise) всегда выражаются через will + инфинитив."
+    },
+    {
+      "id": "ff-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_future_arrangements_pc_vs_going_to",
+      "lexemeIds": ["move"],
+      "difficulty": 2,
+      "promptRu": "Собери фиксированный план: «Мы переезжаем в пятницу».",
+      "correctSequence": ["We", "are", "moving", "to", "Berlin", "on", "Friday"],
+      "distractors": ["will", "move", "going"],
+      "hintRu": "Для точной даты (on Friday) используем are + moving.",
+      "explanationRu": "Переезд в конкретный день — договорённость в Present Continuous: We are moving..."
+    },
+    {
+      "id": "ff-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["start"],
+      "difficulty": 2,
+      "promptRu": "Собери намерение: «Он собирается начать новый курс».",
+      "correctSequence": ["He", "is", "going", "to", "start", "a", "course"],
+      "distractors": ["will", "starting", "starts"],
+      "hintRu": "Помни полную связку is + going + to + V1.",
+      "explanationRu": "Намерение на будущее строится как be going to + V1: He is going to start a course."
+    },
+    {
+      "id": "ff-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["book"],
+      "difficulty": 2,
+      "promptRu": "Найди лишнее/ошибочное слово в конструкции с going to.",
+      "tokens": ["I", "am", "going", "to", "booking", "a", "hotel."],
+      "errorIndex": 4,
+      "correctionOptions": ["book", "booked", "will book"],
+      "correctCorrection": "book",
+      "correctionExplanations": {
+        "booked": "Не подходит: после частицы to в going to нужен инфинитив V1, а не прошедшая форма.",
+        "will book": "Не подходит: нельзя смешивать going to и will в одном глагольном сказуемом."
+      },
+      "hintRu": "После конструкции going to всегда идёт чистый инфинитив V1.",
+      "explanationRu": "Правильная формула: am/is/are + going to + V1 (book, без окончания -ing)."
+    },
+    {
+      "id": "ff-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_future_arrangements_pc_vs_going_to",
+      "lexemeIds": ["visit"],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в предложении о фиксированной договорённости с точным временем.",
+      "tokens": ["We", "are", "visit", "our", "friends", "tomorrow", "at", "7", "pm."],
+      "errorIndex": 2,
+      "correctionOptions": ["visiting", "visited", "visits"],
+      "correctCorrection": "visiting",
+      "correctionExplanations": {
+        "visited": "Не подходит: visited — это прошедшее время, а tomorrow at 7 pm говорит о плане на завтра.",
+        "visits": "Не подходит: форма с -s не используется после связки are в Present Continuous."
+      },
+      "hintRu": "После связки are в Present Continuous для будущего плана нужен глагол с окончанием -ing.",
+      "explanationRu": "Фиксированная встреча с точным временем (tomorrow at 7 pm) → Present Continuous: We are visiting..."
+    },
+    {
+      "id": "ff-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["send"],
+      "difficulty": 1,
+      "promptRu": "Найди грамматическую ошибку после глагола will.",
+      "tokens": ["I", "will", "sends", "you", "the", "link", "later."],
+      "errorIndex": 2,
+      "correctionOptions": ["send", "sent", "sending"],
+      "correctCorrection": "send",
+      "correctionExplanations": {
+        "sent": "Не подходит: sent — это прошедшее время, а после will нужен инфинитив без окончаний.",
+        "sending": "Не подходит: после модального глагола will нельзя использовать форму на -ing."
+      },
+      "hintRu": "После will глагол всегда стоит в начальной форме V1 без -s.",
+      "explanationRu": "Модальный глагол will требует чистый инфинитив V1: I will send (без -s)."
+    },
+    {
+      "id": "ff-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["rain"],
+      "difficulty": 1,
+      "promptRu": "Переведи на английский (есть видимый признак — тучи).",
+      "sourceRu": "Сейчас пойдёт дождь.",
+      "canonicalAnswer": "It is going to rain.",
+      "acceptedAnswers": [
+        "It is going to rain.",
+        "It's going to rain."
+      ],
+      "hintRu": "Используй безличное подлежащее It + is going to rain.",
+      "explanationRu": "Прогноз по очевидным признакам прямо сейчас → It's going to rain."
+    },
+    {
+      "id": "ff-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_future_arrangements_pc_vs_going_to",
+      "lexemeIds": ["visit"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (точная договорённость на завтра).",
+      "sourceRu": "Мы навещаем Аню завтра.",
+      "canonicalAnswer": "We are visiting Anna tomorrow.",
+      "acceptedAnswers": [
+        "We are visiting Anna tomorrow.",
+        "We're visiting Anna tomorrow."
+      ],
+      "hintRu": "Для договорённости с точным днём используй Present Continuous.",
+      "explanationRu": "Запланированный визит завтра → We're visiting Anna tomorrow."
+    },
+    {
+      "id": "ff-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_future_will_vs_going_to",
+      "lexemeIds": ["help"],
+      "difficulty": 1,
+      "promptRu": "Переведи на английский (обещание / помощь прямо сейчас).",
+      "sourceRu": "Я помогу тебе завтра.",
+      "canonicalAnswer": "I will help you tomorrow.",
+      "acceptedAnswers": [
+        "I will help you tomorrow.",
+        "I'll help you tomorrow."
+      ],
+      "hintRu": "Для обещания используй will + help.",
+      "explanationRu": "Обещание помощи в диалоге → I'll help you tomorrow."
+    }
+  ]
+}

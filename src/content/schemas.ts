@@ -1,0 +1,157 @@
+import { z } from 'zod';
+
+export const CefrLevelSchema = z.enum(['A1', 'A2', 'B1', 'B2', 'C1']);
+export type CefrLevel = z.infer<typeof CefrLevelSchema>;
+
+export const PackLevelSchema = z.enum(['A1', 'A2', 'A2-B1', 'B1', 'B1-B2', 'B2', 'C1']);
+export type PackLevel = z.infer<typeof PackLevelSchema>;
+
+export const LexemePosSchema = z.enum(['verb', 'noun', 'adj', 'adv', 'phrase']);
+export type LexemePos = z.infer<typeof LexemePosSchema>;
+
+export const LexemeFormsSchema = z.object({
+  past: z.string().min(1).optional(),
+  pastParticiple: z.string().min(1).optional(),
+  presentParticiple: z.string().min(1).optional(),
+  thirdPerson: z.string().min(1).optional(),
+});
+
+export const LexemeSchema = z.object({
+  id: z.string().min(1),
+  lemma: z.string().min(1),
+  pos: LexemePosSchema,
+  translationRu: z.string().min(1),
+  transcription: z.string().min(1).optional(),
+  forms: LexemeFormsSchema.optional(),
+  exampleEn: z.string().min(1),
+  exampleRu: z.string().min(1),
+  cefr: CefrLevelSchema,
+  tags: z.array(z.string().min(1)).default([]),
+});
+export type Lexeme = z.infer<typeof LexemeSchema>;
+
+export const ContrastSideSchema = z.object({
+  label: z.string().min(1),
+  formula: z.string().min(1),
+  usageRu: z.string().min(1),
+  exampleEn: z.string().min(1),
+  exampleRu: z.string().min(1),
+});
+
+export const GrammarPitfallSchema = z.object({
+  wrong: z.string().min(1),
+  right: z.string().min(1),
+  noteRu: z.string().min(1),
+});
+
+export const GrammarNodeSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  cefr: CefrLevelSchema,
+  summaryRu: z.string().min(1),
+  formula: z.string().min(1),
+  markers: z.array(z.string().min(1)).min(1),
+  ruTrap: z.string().min(1),
+  contrast: z.object({
+    left: ContrastSideSchema,
+    right: ContrastSideSchema,
+  }),
+  signalWords: z.object({
+    left: z.array(z.string().min(1)).min(1),
+    right: z.array(z.string().min(1)).min(1),
+  }),
+  ruleStepsRu: z.array(z.string().min(1)).min(1),
+  pitfalls: z.array(GrammarPitfallSchema).default([]),
+});
+export type GrammarNode = z.infer<typeof GrammarNodeSchema>;
+
+const DrillBaseSchema = z.object({
+  id: z.string().min(1),
+  grammarNodeId: z.string().min(1),
+  lexemeIds: z.array(z.string().min(1)).min(1),
+  difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  promptRu: z.string().min(1),
+  hintRu: z.string().min(1).optional(),
+  explanationRu: z.string().min(1),
+});
+
+export const ContrastClozeOptionSchema = z.object({
+  id: z.string().min(1),
+  text: z.string().min(1),
+  isCorrect: z.boolean(),
+  explanationRu: z.string().min(1),
+});
+
+export const ContrastClozeDrillSchema = DrillBaseSchema.extend({
+  type: z.literal('contrast_cloze'),
+  sentenceBefore: z.string(),
+  sentenceAfter: z.string(),
+  options: z.array(ContrastClozeOptionSchema).min(2),
+}).refine((drill) => drill.options.filter((opt) => opt.isCorrect).length === 1, {
+  message: 'contrast_cloze должен содержать ровно один правильный вариант (isCorrect: true)',
+});
+
+export const MorphDrillSchema = DrillBaseSchema.extend({
+  type: z.literal('morph_drill'),
+  sourceSentence: z.string().min(1),
+  instructionRu: z.string().min(1),
+  canonicalAnswer: z.string().min(1),
+  acceptedAnswers: z.array(z.string().min(1)).min(1),
+});
+
+export const TileBuilderDrillSchema = DrillBaseSchema.extend({
+  type: z.literal('tile_builder'),
+  correctSequence: z.array(z.string().min(1)).min(2),
+  distractors: z.array(z.string().min(1)).default([]),
+});
+
+export const ErrorSpottingDrillSchema = DrillBaseSchema.extend({
+  type: z.literal('error_spotting'),
+  tokens: z.array(z.string().min(1)).min(2),
+  errorIndex: z.number().int().min(0),
+  correctionOptions: z.array(z.string().min(1)).min(2),
+  correctCorrection: z.string().min(1),
+  correctionExplanations: z.record(z.string(), z.string().min(1)).optional(),
+})
+  .refine((drill) => drill.errorIndex < drill.tokens.length, {
+    message: 'errorIndex должен быть меньше длины массива tokens',
+  })
+  .refine((drill) => drill.correctionOptions.includes(drill.correctCorrection), {
+    message: 'correctCorrection должен присутствовать в correctionOptions',
+  });
+
+export const MicroTranslateDrillSchema = DrillBaseSchema.extend({
+  type: z.literal('micro_translate'),
+  sourceRu: z.string().min(1),
+  canonicalAnswer: z.string().min(1),
+  acceptedAnswers: z.array(z.string().min(1)).min(1),
+});
+
+export const DrillTemplateSchema = z.discriminatedUnion('type', [
+  ContrastClozeDrillSchema,
+  MorphDrillSchema,
+  TileBuilderDrillSchema,
+  ErrorSpottingDrillSchema,
+  MicroTranslateDrillSchema,
+]);
+
+export type DrillTemplate = z.infer<typeof DrillTemplateSchema>;
+export type DrillType = DrillTemplate['type'];
+export type ContrastClozeDrill = z.infer<typeof ContrastClozeDrillSchema>;
+export type MorphDrill = z.infer<typeof MorphDrillSchema>;
+export type TileBuilderDrill = z.infer<typeof TileBuilderDrillSchema>;
+export type ErrorSpottingDrill = z.infer<typeof ErrorSpottingDrillSchema>;
+export type MicroTranslateDrill = z.infer<typeof MicroTranslateDrillSchema>;
+
+export const ContentPackSchema = z.object({
+  id: z.string().min(1),
+  version: z.string().min(1),
+  title: z.string().min(1),
+  descriptionRu: z.string().min(1),
+  level: PackLevelSchema,
+  grammarNodes: z.array(GrammarNodeSchema).min(1),
+  lexemes: z.array(LexemeSchema).min(1),
+  drills: z.array(DrillTemplateSchema).min(1),
+});
+
+export type ContentPack = z.infer<typeof ContentPackSchema>;
