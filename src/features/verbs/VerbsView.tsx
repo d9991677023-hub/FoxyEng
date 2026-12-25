@@ -9,6 +9,13 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardPanel } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
+import { Tabs, TabsList, TabsTab } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
 import {
   buildVerbTrainingSession,
   checkVerbContextAnswer,
@@ -19,9 +26,9 @@ import {
   type VerbDrillPrompt,
   type VerbPatternFilter,
   type VerbTrainerMode,
-} from '../../core/verbs/trainer';
-import { SpeakButton } from '../audio/SpeakButton';
-import { useAppStore } from '../../store/useAppStore';
+} from '@/core/verbs/trainer';
+import { SpeakButton } from '@/features/audio/SpeakButton';
+import { useAppStore } from '@/store/useAppStore';
 
 const PATTERN_FILTERS: ReadonlyArray<{ id: VerbPatternFilter; label: string }> = [
   { id: 'ALL', label: 'Все' },
@@ -99,48 +106,48 @@ export function VerbsView() {
 
     if (!current) {
       return (
-        <section className="animate-panel-in surface-card rounded-3xl p-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+        <Card className="animate-panel-in rounded-3xl p-6 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary-soft)] text-primary">
             <Trophy className="h-7 w-7" strokeWidth={1.9} />
           </div>
-          <h2 className="mt-4 text-xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h2 className="mt-4 text-xl font-bold tracking-tight text-foreground">
             Тренировка глаголов завершена
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-muted-foreground">
             Карточки FSRS обновлены для {correctCount + mistakeCount} попыток.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-2.5 text-sm">
             <div className="rounded-2xl bg-[var(--success-soft)] p-3.5">
-              <div className="tabular-nums text-2xl font-bold text-[var(--success-text)]">
+              <div className="tabular-nums text-2xl font-bold text-success-foreground">
                 {correctCount}
               </div>
-              <div className="text-xs text-[var(--text-secondary)]">верно</div>
+              <div className="text-xs text-muted-foreground">верно</div>
             </div>
-            <div className="rounded-2xl bg-[var(--danger-soft)] p-3.5">
-              <div className="tabular-nums text-2xl font-bold text-[var(--danger-text)]">
+            <div className="rounded-2xl bg-[var(--destructive-soft)] p-3.5">
+              <div className="tabular-nums text-2xl font-bold text-destructive-foreground">
                 {mistakeCount}
               </div>
-              <div className="text-xs text-[var(--text-secondary)]">ошибок</div>
+              <div className="text-xs text-muted-foreground">ошибок</div>
             </div>
           </div>
           <div className="mt-5 flex flex-col gap-2.5">
-            <button
-              type="button"
+            <Button
+              size="lg"
               onClick={exitTraining}
-              className="pressable btn-accent min-h-12 rounded-2xl text-sm font-semibold"
+              className="pressable min-h-12 rounded-2xl text-sm font-semibold"
             >
               К списку глаголов
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="outline"
               onClick={startTraining}
-              className="pressable flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] text-xs font-semibold text-[var(--text-primary)]"
+              className="pressable min-h-11 rounded-2xl text-xs font-semibold"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Ещё серия
-            </button>
+            </Button>
           </div>
-        </section>
+        </Card>
       );
     }
 
@@ -198,274 +205,273 @@ export function VerbsView() {
       setFeedback(null);
     };
 
-    const ratio = Math.min(1, (index + 1) / Math.max(1, queue.length));
+    const pct = Math.min(100, Math.round(((index + 1) / Math.max(1, queue.length)) * 100));
 
     return (
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="icon-xl"
             onClick={exitTraining}
             aria-label="Выйти из тренажёра"
-            className="pressable flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)]"
+            className="pressable shrink-0 rounded-xl"
           >
             <X className="h-5 w-5" />
-          </button>
-          <div className="flex-1">
-            <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-[var(--text-secondary)]">
+          </Button>
+          <Progress value={pct} className="min-w-0 flex-1 gap-1.5">
+            <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
               <span>{current.mode === 'forms' ? 'Три формы' : 'В контексте'}</span>
-              <span className="tabular-nums text-[var(--text-muted)]">
+              <span className="tabular-nums">
                 {index + 1} / {queue.length}
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-              <div
-                className="progress-fill h-full w-full rounded-full bg-[var(--accent)]"
-                style={{ transform: `scaleX(${ratio})` }}
-              />
-            </div>
-          </div>
+            <ProgressTrack className="h-2 bg-muted">
+              <ProgressIndicator className="rounded-full bg-primary" />
+            </ProgressTrack>
+          </Progress>
         </div>
 
-        <form
-          key={`${current.verb.lexeme.id}-${index}`}
-          onSubmit={handleCheck}
-          className={`animate-item-in surface-card space-y-4 rounded-2xl p-5 ${
-            feedback && !feedback.isCorrect ? 'animate-shake border-[var(--danger-border)]' : ''
-          }`}
+        <Card
+          className={cn(
+            'animate-item-in rounded-2xl',
+            feedback && !feedback.isCorrect && 'animate-shake border-[var(--destructive-border)]'
+          )}
         >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="surface-subtle rounded-md px-2 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
-                  {current.verb.pattern}
-                </span>
-                {current.isRetry && (
-                  <span className="rounded-md bg-[var(--warning-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warning-text)]">
-                    Повтор
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-[var(--text-primary)]">
-                {current.verb.v1}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                {current.verb.lexeme.translationRu}
-                {current.verb.ipa ? ` • ${current.verb.ipa}` : ''}
-              </p>
-            </div>
-            <SpeakButton
-              text={`${current.verb.v1}. ${current.verb.v2}. ${current.verb.v3}.`}
-              audioKey={current.verb.audioFormsKey}
-              label="Озвучить три формы"
-              compact
-            />
-          </div>
-
-          {current.mode === 'forms' ? (
-            <div className="grid grid-cols-2 gap-2.5">
-              <label className="space-y-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-                <span>V2 · Past Simple</span>
-                <input
-                  type="text"
-                  value={inputV2}
-                  disabled={Boolean(feedback)}
-                  onChange={(e) => setInputV2(e.target.value)}
-                  placeholder="broke"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  className="min-h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--accent)] disabled:opacity-70"
-                />
-              </label>
-              <label className="space-y-1.5 text-xs font-semibold text-[var(--text-secondary)]">
-                <span>V3 · Participle</span>
-                <input
-                  type="text"
-                  value={inputV3}
-                  disabled={Boolean(feedback)}
-                  onChange={(e) => setInputV3(e.target.value)}
-                  placeholder="broken"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  className="min-h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3 text-base text-[var(--text-primary)] outline-none focus:border-[var(--accent)] disabled:opacity-70"
-                />
-              </label>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div className="surface-subtle rounded-xl p-3.5">
-                <div className="text-[15px] font-semibold leading-snug text-[var(--text-primary)]">
-                  {current.gapSentence}
+          <form key={`${current.verb.lexeme.id}-${index}`} onSubmit={handleCheck} className="space-y-4 p-5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <Badge variant="secondary" className="font-semibold">
+                    {current.verb.pattern}
+                  </Badge>
+                  {current.isRetry && (
+                    <Badge variant="warning" className="font-semibold">
+                      Повтор
+                    </Badge>
+                  )}
                 </div>
-                <div className="mt-1 text-xs text-[var(--text-secondary)]">
-                  {current.translationRu}
-                </div>
+                <h3 className="mt-2.5 text-[28px] font-bold leading-none tracking-tight text-foreground">
+                  {current.verb.v1}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {current.verb.lexeme.translationRu}
+                  {current.verb.ipa ? ` • ${current.verb.ipa}` : ''}
+                </p>
               </div>
-              <input
-                type="text"
-                value={inputContext}
-                disabled={Boolean(feedback)}
-                onChange={(e) => setInputContext(e.target.value)}
-                placeholder="Введи V2 или V3…"
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                className="min-h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3.5 text-base text-[var(--text-primary)] outline-none focus:border-[var(--accent)] disabled:opacity-70"
+              <SpeakButton
+                text={`${current.verb.v1}. ${current.verb.v2}. ${current.verb.v3}.`}
+                audioKey={current.verb.audioFormsKey}
+                label="Озвучить три формы"
+                compact
               />
             </div>
-          )}
 
-          {!feedback ? (
-            <button
-              type="submit"
-              disabled={
-                current.mode === 'forms'
-                  ? !inputV2.trim() || !inputV3.trim()
-                  : !inputContext.trim()
-              }
-              className="pressable btn-accent min-h-12 w-full rounded-2xl text-[15px] font-semibold disabled:opacity-40"
-            >
-              Проверить
-            </button>
-          ) : (
-            <div
-              className={`animate-panel-in rounded-2xl p-3.5 text-xs ${
-                feedback.isCorrect
-                  ? 'bg-[var(--success-soft)] text-[var(--success-text)]'
-                  : 'bg-[var(--danger-soft)] text-[var(--danger-text)]'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 text-sm font-bold">
-                <span className="flex items-center gap-1.5">
-                  {feedback.isCorrect ? (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success)]" />
-                  ) : (
-                    <XCircle className="h-4 w-4 shrink-0 text-[var(--danger)]" />
-                  )}
-                  {feedback.isCorrect ? 'Верно' : 'Нужен повтор'}
-                </span>
-                <SpeakButton
-                  text={`${current.verb.v1}. ${current.verb.v2}. ${current.verb.v3}.`}
-                  audioKey={current.verb.audioFormsKey}
-                  label="Озвучить три формы"
-                  compact
+            {current.mode === 'forms' ? (
+              <div className="grid grid-cols-2 gap-2.5">
+                <label className="space-y-1.5 text-xs font-semibold text-muted-foreground">
+                  <span>V2 · Past Simple</span>
+                  <Input
+                    type="text"
+                    size="lg"
+                    value={inputV2}
+                    disabled={Boolean(feedback)}
+                    onChange={(e) => setInputV2(e.target.value)}
+                    placeholder="broke"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className="rounded-xl bg-background [&_input]:min-h-12 [&_input]:text-base"
+                  />
+                </label>
+                <label className="space-y-1.5 text-xs font-semibold text-muted-foreground">
+                  <span>V3 · Participle</span>
+                  <Input
+                    type="text"
+                    size="lg"
+                    value={inputV3}
+                    disabled={Boolean(feedback)}
+                    onChange={(e) => setInputV3(e.target.value)}
+                    placeholder="broken"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className="rounded-xl bg-background [&_input]:min-h-12 [&_input]:text-base"
+                  />
+                </label>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="rounded-xl bg-muted p-3.5">
+                  <div className="text-[15px] font-semibold leading-snug text-foreground">
+                    {current.gapSentence}
+                  </div>
+                  <div className="mt-1 text-xs text-muted-foreground">{current.translationRu}</div>
+                </div>
+                <Input
+                  type="text"
+                  size="lg"
+                  value={inputContext}
+                  disabled={Boolean(feedback)}
+                  onChange={(e) => setInputContext(e.target.value)}
+                  placeholder="Введи V2 или V3…"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  className="rounded-xl bg-background [&_input]:min-h-12 [&_input]:text-base"
                 />
               </div>
-              <p className="mt-1 text-[var(--text-primary)]/90">{feedback.message}</p>
-              <button
-                type="button"
-                onClick={handleNext}
-                className={`pressable mt-3 flex min-h-12 w-full items-center justify-center gap-1.5 rounded-xl text-sm font-semibold ${
-                  feedback.isCorrect
-                    ? 'bg-[var(--success)] text-[var(--success-fg)]'
-                    : 'bg-[var(--danger)] text-[var(--danger-fg)]'
-                }`}
+            )}
+
+            {!feedback ? (
+              <Button
+                type="submit"
+                size="lg"
+                disabled={
+                  current.mode === 'forms'
+                    ? !inputV2.trim() || !inputV3.trim()
+                    : !inputContext.trim()
+                }
+                className="pressable min-h-12 w-full rounded-2xl text-[15px] font-semibold"
               >
-                Далее
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-        </form>
+                Проверить
+              </Button>
+            ) : (
+              <div
+                className={cn(
+                  'animate-panel-in rounded-2xl p-3.5 text-xs',
+                  feedback.isCorrect
+                    ? 'bg-[var(--success-soft)] text-success-foreground'
+                    : 'bg-[var(--destructive-soft)] text-destructive-foreground'
+                )}
+              >
+                <div className="flex items-center justify-between gap-2 text-sm font-bold">
+                  <span className="flex items-center gap-1.5">
+                    {feedback.isCorrect ? (
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success)]" />
+                    ) : (
+                      <XCircle className="h-4 w-4 shrink-0 text-destructive" />
+                    )}
+                    {feedback.isCorrect ? 'Верно' : 'Нужен повтор'}
+                  </span>
+                  <SpeakButton
+                    text={`${current.verb.v1}. ${current.verb.v2}. ${current.verb.v3}.`}
+                    audioKey={current.verb.audioFormsKey}
+                    label="Озвучить три формы"
+                    compact
+                  />
+                </div>
+                <p className="mt-1 text-foreground/90">{feedback.message}</p>
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={handleNext}
+                  className={cn(
+                    'pressable mt-3 min-h-12 w-full rounded-xl text-sm font-semibold',
+                    feedback.isCorrect
+                      ? 'border-[var(--success)] bg-[var(--success)] text-[var(--success-solid-fg)] hover:bg-[var(--success)]/90'
+                      : 'border-destructive bg-destructive text-[var(--destructive-solid-fg)] hover:bg-destructive/90'
+                  )}
+                >
+                  Далее
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
+          </form>
+        </Card>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      {/* Mode & Launch card */}
-      <section className="surface-card space-y-3 rounded-2xl p-4">
-        <div>
-          <h2 className="text-sm font-bold text-[var(--text-primary)]">Быстрая тренировка</h2>
-          <p className="tabular-nums text-xs text-[var(--text-secondary)]">
-            Доступно глаголов: {patternVerbs.length} • серия по 8 шт.
-          </p>
-        </div>
+      <Card className="rounded-2xl">
+        <CardPanel className="space-y-3 p-4">
+          <div>
+            <h2 className="text-sm font-bold text-foreground">Быстрая тренировка</h2>
+            <p className="tabular-nums text-xs text-muted-foreground">
+              Доступно глаголов: {patternVerbs.length} • серия по 8 шт.
+            </p>
+          </div>
 
-        <div className="surface-subtle grid grid-cols-2 gap-1 rounded-xl p-1">
-          {([
-            { id: 'forms', label: 'Три формы (V2/V3)' },
-            { id: 'context', label: 'В контексте' },
-          ] as const).map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setMode(item.id)}
-              className={`pressable min-h-11 rounded-lg px-2 text-xs font-semibold ${
-                mode === item.id
-                  ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-secondary)]'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+          <Tabs
+            value={mode}
+            onValueChange={(value) => {
+              if (value === 'forms' || value === 'context') setMode(value);
+            }}
+          >
+            <TabsList className="grid w-full grid-cols-2 rounded-xl p-1">
+              <TabsTab value="forms" className="min-h-11 rounded-lg text-xs font-semibold">
+                Три формы (V2/V3)
+              </TabsTab>
+              <TabsTab value="context" className="min-h-11 rounded-lg text-xs font-semibold">
+                В контексте
+              </TabsTab>
+            </TabsList>
+          </Tabs>
 
-        <button
-          type="button"
-          disabled={patternVerbs.length === 0}
-          onClick={startTraining}
-          className="pressable btn-accent flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl text-sm font-semibold disabled:opacity-40"
-        >
-          <Play className="h-4 w-4 fill-current" />
-          Тренировать 3 минуты
-        </button>
-      </section>
+          <Button
+            size="lg"
+            disabled={patternVerbs.length === 0}
+            onClick={startTraining}
+            className="pressable min-h-12 w-full rounded-2xl text-sm font-semibold"
+          >
+            <Play className="h-4 w-4 fill-current" />
+            Тренировать 3 минуты
+          </Button>
+        </CardPanel>
+      </Card>
 
       {/* Pattern filter pills */}
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {PATTERN_FILTERS.map((f) => (
-          <button
+          <Button
             key={f.id}
             type="button"
+            variant={pattern === f.id ? 'default' : 'outline'}
             onClick={() => setPattern(f.id)}
-            className={`pressable min-h-11 shrink-0 rounded-full px-4 text-xs font-semibold ${
-              pattern === f.id
-                ? 'bg-[var(--text-primary)] text-[var(--surface-card)]'
-                : 'border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)]'
-            }`}
+            className={cn(
+              'pressable min-h-11 shrink-0 rounded-full px-4 text-xs font-semibold',
+              pattern === f.id && 'border-foreground bg-foreground text-background hover:bg-foreground/90'
+            )}
           >
             {f.label}
-          </button>
+          </Button>
         ))}
       </div>
 
       {/* Search */}
       <label className="relative block">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
-        <input
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
           type="search"
+          size="lg"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Найти глагол (V1, V2, V3 или перевод)…"
-          className="min-h-11 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
+          className="rounded-2xl bg-card [&_input]:min-h-11 [&_input]:pl-9"
         />
       </label>
 
-      {/* Flattened reference table with hairline dividers */}
-      <div className="surface-card divide-y divide-[var(--border-subtle)] overflow-hidden rounded-2xl">
+      {/* Reference list */}
+      <Card className="divide-y divide-border overflow-hidden rounded-2xl">
         {visibleVerbs.map((verb) => (
-          <div
-            key={verb.v1}
-            className="flex items-center justify-between gap-2 px-4 py-2.5"
-          >
+          <div key={verb.v1} className="flex items-center justify-between gap-2 px-4 py-2.5">
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-1.5 text-[15px] font-bold">
-                <span className="text-[var(--text-primary)]">{verb.v1}</span>
-                <span className="text-[var(--text-muted)]">·</span>
-                <span className="text-[var(--info-text)]">{verb.v2}</span>
-                <span className="text-[var(--text-muted)]">·</span>
-                <span className="text-[var(--accent-soft-text)]">{verb.v3}</span>
+                <span className="text-foreground">{verb.v1}</span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-info-foreground">{verb.v2}</span>
+                <span className="text-muted-foreground">·</span>
+                <span className="text-[var(--primary-soft-foreground)]">{verb.v3}</span>
               </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--text-secondary)]">
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                 <span>{verb.lexeme.translationRu}</span>
-                {verb.ipa && <span className="text-[var(--text-muted)]">{verb.ipa}</span>}
-                <span className="surface-subtle rounded px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]">
+                {verb.ipa && <span className="opacity-75">{verb.ipa}</span>}
+                <Badge variant="secondary" size="sm" className="font-semibold">
                   {verb.pattern}
-                </span>
+                </Badge>
               </div>
             </div>
             <SpeakButton
@@ -476,7 +482,7 @@ export function VerbsView() {
             />
           </div>
         ))}
-      </div>
+      </Card>
     </div>
   );
 }

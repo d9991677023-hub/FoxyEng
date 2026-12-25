@@ -11,8 +11,15 @@ import {
   PenLine,
   ArrowRightLeft,
 } from 'lucide-react';
-import { Mascot } from '../../components/Mascot';
-import { useAppStore } from '../../store/useAppStore';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
+import { Progress, ProgressTrack, ProgressIndicator } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+import { Mascot } from '@/components/Mascot';
+import { cn } from '@/lib/utils';
+import { useAppStore } from '@/store/useAppStore';
 
 export function TodayView() {
   const streak = useAppStore((s) => s.streak);
@@ -33,60 +40,64 @@ export function TodayView() {
   const togglePack = useAppStore((s) => s.togglePack);
   const exportBackup = useAppStore((s) => s.exportBackup);
 
-  const goalRatio = Math.min(1, todayCompletedDrills / Math.max(1, dailyGoal));
+  const goalPct = Math.min(100, Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100));
   const goalReached = todayCompletedDrills >= dailyGoal;
   const sessionDrillLabel = Math.min(drillsCount, 10);
 
   return (
     <div className="space-y-4">
-      {/* Backup reminder banner */}
+      {/* Backup reminder Alert */}
       {backupReminder.shouldRemind && (
-        <section className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3.5 py-2.5 text-[var(--warning-text)]">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--warning)]" />
-            <div className="min-w-0 text-xs">
-              <div className="font-semibold leading-snug">
-                {backupReminder.reason === 'never'
-                  ? 'Сохрани первую резервную копию'
-                  : `Бэкап не обновлялся ${backupReminder.daysSinceBackup ?? 7}+ дн.`}
-              </div>
-              <div className="text-[11px] opacity-85">Защита данных iOS Safari</div>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => void exportBackup()}
-            className="pressable inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[var(--warning)] px-3.5 text-xs font-semibold text-white"
-          >
-            <Download className="h-3.5 w-3.5" />
-            JSON
-          </button>
-        </section>
+        <Alert variant="warning" className="rounded-2xl">
+          <ShieldAlert className="h-4 w-4" />
+          <AlertTitle className="text-xs font-semibold">
+            {backupReminder.reason === 'never'
+              ? 'Сохрани первую резервную копию'
+              : `Бэкап не обновлялся ${backupReminder.daysSinceBackup ?? 7}+ дн.`}
+          </AlertTitle>
+          <AlertDescription className="text-[11px]">
+            Защита прогресса от очистки хранилища iOS Safari.
+          </AlertDescription>
+          <AlertAction>
+            <Button
+              size="sm"
+              onClick={() => void exportBackup()}
+              className="pressable min-h-11 rounded-xl bg-[var(--warning)] px-3.5 text-xs font-semibold text-white border-[var(--warning)] hover:bg-[var(--warning)]/90"
+            >
+              <Download className="h-3.5 w-3.5" />
+              JSON
+            </Button>
+          </AlertAction>
+        </Alert>
       )}
 
-      {/* Calm editorial Hero */}
-      <section className="surface-card rounded-3xl p-5">
+      {/* Editorial Hero Card */}
+      <Card className="rounded-3xl p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1 space-y-2.5">
             <div>
-              <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+              <h1 className="text-[26px] font-bold leading-tight tracking-tight text-foreground">
                 Сегодня
               </h1>
-              <p className="mt-1 text-sm leading-snug text-[var(--text-secondary)]">
+              <p className="mt-1 text-sm leading-snug text-muted-foreground">
                 {goalReached
                   ? 'Цель дня выполнена!'
                   : 'Разминка, правило, дрилл 5 типов и диалог'}
               </p>
             </div>
-            <div className="surface-subtle inline-flex items-center gap-1.5 rounded-2xl px-3 py-1.5">
-              <Flame className="h-4 w-4 text-[var(--accent)]" strokeWidth={2.2} />
-              <span className="tabular-nums text-base font-bold leading-none text-[var(--text-primary)]">
+            <Badge
+              variant="secondary"
+              size="lg"
+              className="gap-1.5 rounded-2xl px-3 py-1.5 h-auto"
+            >
+              <Flame className="h-4 w-4 text-primary" strokeWidth={2.2} />
+              <span className="tabular-nums text-base font-bold leading-none text-foreground">
                 {streak}
               </span>
-              <span className="text-xs font-medium leading-none text-[var(--text-muted)]">
+              <span className="text-xs font-medium leading-none text-muted-foreground">
                 дн. подряд
               </span>
-            </div>
+            </Badge>
           </div>
 
           <Mascot
@@ -96,110 +107,106 @@ export function TodayView() {
           />
         </div>
 
-        {/* Daily goal bar (GPU scaleX) */}
-        <div className="mt-5">
-          <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-medium text-[var(--text-secondary)]">Цель дня</span>
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+        {/* Daily goal progress */}
+        <Progress value={goalPct} className="mt-5 gap-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-muted-foreground">Цель дня</span>
+            <span className="tabular-nums font-semibold text-foreground">
               {todayCompletedDrills} / {dailyGoal}
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-            <div
-              className="progress-fill h-full w-full rounded-full bg-[var(--accent)]"
-              style={{ transform: `scaleX(${goalRatio})` }}
-            />
-          </div>
-        </div>
+          <ProgressTrack className="h-2 bg-muted">
+            <ProgressIndicator className="rounded-full bg-primary" />
+          </ProgressTrack>
+        </Progress>
 
-        <button
-          type="button"
+        <Button
+          size="xl"
           disabled={isSwitchingPacks || drillsCount === 0}
           onClick={() => startSession()}
-          className="pressable btn-accent mt-5 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-semibold disabled:opacity-55"
+          className="pressable mt-5 min-h-13 w-full rounded-2xl text-[15px] font-semibold"
         >
           <Play className="h-4 w-4 fill-current" />
           Начать сессию ({sessionDrillLabel})
-        </button>
-      </section>
+        </Button>
+      </Card>
 
-      {/* Compact status row */}
-      <section className="surface-card grid grid-cols-2 divide-x divide-[var(--border-subtle)] rounded-2xl">
+      {/* Compact status strip */}
+      <Card className="grid grid-cols-2 divide-x divide-border overflow-hidden rounded-2xl">
         <div className="p-4">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-            <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+            <Clock className="h-3.5 w-3.5 text-primary" />
             К повтору
           </div>
-          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-[var(--text-primary)]">
+          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-foreground">
             {dueCardsCount}
           </div>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 text-xs text-muted-foreground">
             {dueCardsCount > 0 ? 'готовы к разминке' : 'всё повторено'}
           </p>
         </div>
 
         <div className="p-4">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <Layers className="h-3.5 w-3.5 text-[var(--info)]" />
             В паках
           </div>
-          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-[var(--text-primary)]">
+          <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-foreground">
             {drillsCount}
           </div>
-          <p className="tabular-nums mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="tabular-nums mt-1 text-xs text-muted-foreground">
             {grammarNodesCount} тем • {lexemesCount} слов
           </p>
         </div>
-      </section>
+      </Card>
 
       {/* Quick launchers */}
       <section className="grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          onClick={openVerbsTrainer}
-          className="pressable surface-card hover-lift flex min-h-22 flex-col items-start justify-between rounded-2xl p-3.5 text-left"
+        <Card
+          render={<button type="button" onClick={openVerbsTrainer} />}
+          className="pressable hover-lift min-h-22 cursor-pointer items-start justify-between rounded-2xl p-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--info-soft)] text-[var(--info-text)]">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--info-soft)] text-info-foreground">
             <ArrowRightLeft className="h-4 w-4" />
           </span>
           <div className="mt-2.5">
-            <div className="text-sm font-semibold leading-tight text-[var(--text-primary)]">
+            <div className="text-sm font-semibold leading-tight text-foreground">
               Глаголы V1–V3
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-muted)]">3 мин • 4 паттерна</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">3 мин • 4 паттерна</div>
           </div>
-        </button>
+        </Card>
 
-        <button
-          type="button"
-          onClick={() => openWriting()}
-          className="pressable surface-card hover-lift flex min-h-22 flex-col items-start justify-between rounded-2xl p-3.5 text-left"
+        <Card
+          render={<button type="button" onClick={() => openWriting()} />}
+          className="pressable hover-lift min-h-22 cursor-pointer items-start justify-between rounded-2xl p-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--success-soft)] text-[var(--success-text)]">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--success-soft)] text-success-foreground">
             <PenLine className="h-4 w-4" />
           </span>
           <div className="mt-2.5">
-            <div className="text-sm font-semibold leading-tight text-[var(--text-primary)]">
+            <div className="text-sm font-semibold leading-tight text-foreground">
               Свободное письмо
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-muted)]">3–5 предложений</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">3–5 предложений</div>
           </div>
-        </button>
+        </Card>
       </section>
 
-      {/* Content packs switcher (flattened with hairline dividers) */}
-      <section className="surface-card overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3">
-          <h2 className="text-sm font-semibold text-[var(--text-primary)]">Активные паки</h2>
+      {/* Content packs switcher */}
+      <Card className="overflow-hidden rounded-2xl">
+        <CardHeader className="flex-row items-center justify-between gap-2 px-4 py-3">
+          <CardTitle className="text-sm font-semibold">Активные паки</CardTitle>
           {isSwitchingPacks ? (
-            <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
+            <Loader2 className="h-4 w-4 animate-spin text-primary" />
           ) : (
-            <span className="tabular-nums text-xs text-[var(--text-muted)]">
+            <span className="tabular-nums text-xs text-muted-foreground">
               {activePackIds.length} из {packRegistry.length}
             </span>
           )}
-        </div>
-        <div className="divide-y divide-[var(--border-subtle)]">
+        </CardHeader>
+        <Separator />
+        <div className="divide-y divide-border">
           {packRegistry.map((pack) => {
             const active = activePackIds.includes(pack.packId);
             const isLastActive = active && activePackIds.length === 1;
@@ -209,29 +216,29 @@ export function TodayView() {
                 type="button"
                 disabled={isSwitchingPacks || isLastActive}
                 onClick={() => void togglePack(pack.packId)}
-                className={`pressable flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left disabled:opacity-75 ${
-                  active ? 'bg-[var(--accent-soft)]/45' : 'bg-transparent hover:bg-[var(--surface-subtle)]/60'
-                }`}
+                className={cn(
+                  'pressable flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-75',
+                  active ? 'bg-[var(--primary-soft)]/50' : 'hover:bg-muted/60'
+                )}
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[var(--text-primary)]">
-                      {pack.title}
-                    </span>
-                    <span className="surface-subtle rounded-md px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-secondary)]">
+                    <span className="text-sm font-semibold text-foreground">{pack.title}</span>
+                    <Badge variant="secondary" size="sm" className="font-semibold">
                       {pack.level}
-                    </span>
+                    </Badge>
                   </div>
-                  <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {pack.topicsPreview.join(' • ')}
                   </p>
                 </div>
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150 ${
+                  className={cn(
+                    'flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150',
                     active
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                      : 'border-[var(--border-strong)] bg-[var(--surface-card)]'
-                  }`}
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-[var(--border-strong)] bg-card'
+                  )}
                 >
                   {active && <Check className="h-3.5 w-3.5" strokeWidth={2.5} />}
                 </span>
@@ -239,43 +246,46 @@ export function TodayView() {
             );
           })}
         </div>
-      </section>
+      </Card>
 
       {/* Session roadmap */}
-      <section className="surface-card rounded-2xl p-4">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-[var(--text-primary)]">Как строится сессия</h2>
-          <button
-            type="button"
+      <Card className="rounded-2xl">
+        <CardHeader className="flex-row items-center justify-between gap-2 px-4 pb-1 pt-3">
+          <CardTitle className="text-sm font-semibold">Как строится сессия</CardTitle>
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => setActiveTab('grammar')}
-            className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-xs font-semibold text-[var(--accent-soft-text)]"
+            className="pressable min-h-11 rounded-xl px-2.5 text-xs font-semibold text-[var(--primary-soft-foreground)]"
           >
             <BookOpenCheck className="h-4 w-4" />
             Правила
-          </button>
-        </div>
-        <ol className="mt-2 divide-y divide-[var(--border-subtle)] text-sm">
-          {[
-            { step: '1', title: 'FSRS-разминка', desc: 'Короткое повторение просроченных тем и слов' },
-            { step: '2', title: 'Микро-правило', desc: 'Контраст двух конструкций на одном экране' },
-            { step: '3', title: 'Активный дрилл', desc: 'Выбор, трансформация, сборка, ошибка, перевод' },
-            { step: '4', title: 'Повтор в хвосте', desc: 'Промахи возвращаются до конца сессии' },
-            { step: '5', title: 'Мини-диалог', desc: 'Закрепление в живой переписке' },
-          ].map((item) => (
-            <li key={item.step} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-0">
-              <span className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--text-secondary)]">
-                {item.step}
-              </span>
-              <div className="min-w-0">
-                <div className="text-[13px] font-semibold leading-tight text-[var(--text-primary)]">
-                  {item.title}
+          </Button>
+        </CardHeader>
+        <CardPanel className="px-4 pb-4 pt-1">
+          <ol className="divide-y divide-border text-sm">
+            {[
+              { step: '1', title: 'FSRS-разминка', desc: 'Короткое повторение просроченных тем и слов' },
+              { step: '2', title: 'Микро-правило', desc: 'Контраст двух конструкций на одном экране' },
+              { step: '3', title: 'Активный дрилл', desc: 'Выбор, трансформация, сборка, ошибка, перевод' },
+              { step: '4', title: 'Повтор в хвосте', desc: 'Промахи возвращаются до конца сессии' },
+              { step: '5', title: 'Мини-диалог', desc: 'Закрепление в живой переписке' },
+            ].map((item) => (
+              <li key={item.step} className="flex items-center gap-3 py-2.5 first:pt-1 last:pb-0">
+                <span className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">
+                  {item.step}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[13px] font-semibold leading-tight text-foreground">
+                    {item.title}
+                  </div>
+                  <div className="mt-0.5 text-xs text-muted-foreground">{item.desc}</div>
                 </div>
-                <div className="mt-0.5 text-xs text-[var(--text-muted)]">{item.desc}</div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+              </li>
+            ))}
+          </ol>
+        </CardPanel>
+      </Card>
     </div>
   );
 }

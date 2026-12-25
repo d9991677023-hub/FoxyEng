@@ -1,5 +1,10 @@
 import { useEffect } from 'react';
 import { Flame, BookOpen, Languages, AlertCircle, BarChart3, Loader2 } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Mascot } from '@/components/Mascot';
+import { cn } from '@/lib/utils';
 import { useAppStore, type AppTab } from './store/useAppStore';
 import { TodayView } from './features/today/TodayView';
 import { GrammarView } from './features/grammar/GrammarView';
@@ -36,27 +41,78 @@ export default function App() {
 
   if (!isReady) {
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-[var(--surface-canvas)] text-[var(--text-secondary)]">
-        <Loader2 className="h-6 w-6 animate-spin text-[var(--accent)]" />
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-background text-muted-foreground">
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
         <span className="text-sm font-medium">Загружаем FoxyEng…</span>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--surface-canvas)] text-[var(--text-primary)]">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground lg:flex-row">
+      {/* Desktop sidebar navigation */}
+      {!session && (
+        <aside
+          aria-label="Основная навигация"
+          className="hidden shrink-0 border-r border-border bg-card/80 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:flex-col lg:p-4"
+        >
+          <div className="flex items-center gap-2.5 px-2 pb-5 pt-1">
+            <Mascot mood="idle" size="sm" alt="FoxyEng" className="h-10 max-w-10" />
+            <div>
+              <div className="text-base font-bold leading-tight tracking-tight text-foreground">
+                FoxyEng
+              </div>
+              <div className="text-[11px] text-muted-foreground">Offline-first PWA</div>
+            </div>
+          </div>
+
+          <nav className="flex flex-1 flex-col gap-1">
+            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+              const active = !isWritingOpen && activeTab === id;
+              const showBadge = id === 'mistakes' && activeMistakesCount > 0;
+              return (
+                <Button
+                  key={id}
+                  variant={active ? 'secondary' : 'ghost'}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setActiveTab(id)}
+                  className={cn(
+                    'pressable min-h-11 w-full justify-between rounded-xl px-3 text-sm',
+                    active
+                      ? 'bg-[var(--primary-soft)] font-semibold text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)]'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon className="h-4.5 w-4.5" strokeWidth={active ? 2.2 : 1.8} />
+                    <span>{label}</span>
+                  </span>
+                  {showBadge && (
+                    <Badge variant="destructive" size="sm" className="tabular-nums rounded-full px-1.5">
+                      {activeMistakesCount > 99 ? '99+' : activeMistakesCount}
+                    </Badge>
+                  )}
+                </Button>
+              );
+            })}
+          </nav>
+        </aside>
+      )}
+
+      {/* Main viewport */}
       <main
-        className={`mx-auto flex w-full max-w-lg flex-1 flex-col px-4 pt-4 pt-safe ${
-          session ? 'pb-4' : 'pb-safe-nav'
-        }`}
+        className={cn(
+          'mx-auto flex w-full flex-1 flex-col px-4 pt-4 pt-safe sm:px-6 lg:py-6',
+          session ? 'max-w-lg pb-4 lg:max-w-xl' : 'max-w-lg pb-safe-nav lg:max-w-2xl lg:pb-8'
+        )}
       >
         {error && (
-          <div
-            role="alert"
-            className="animate-panel-in mb-4 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-xs font-medium text-[var(--danger-text)]"
-          >
-            {error}
-          </div>
+          <Alert variant="error" className="animate-panel-in mb-4 rounded-2xl">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription className="text-xs font-medium text-destructive-foreground">
+              {error}
+            </AlertDescription>
+          </Alert>
         )}
 
         {session ? (
@@ -76,10 +132,11 @@ export default function App() {
         )}
       </main>
 
+      {/* Mobile bottom tab bar (≤5 icons for 375px + safe-area) */}
       {!session && (
         <nav
-          aria-label="Основная навигация"
-          className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--border-subtle)] bg-[var(--surface-nav)] backdrop-blur-md pb-safe"
+          aria-label="Мобильная навигация"
+          className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-[var(--surface-nav)] backdrop-blur-md pb-safe lg:hidden"
         >
           <div className="mx-auto grid max-w-lg grid-cols-5 px-1 py-1.5">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
@@ -91,25 +148,31 @@ export default function App() {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setActiveTab(id)}
-                  className={`pressable relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium ${
+                  className={cn(
+                    'pressable relative flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     active
-                      ? 'text-[var(--accent-soft-text)]'
-                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                  }`}
+                      ? 'text-[var(--primary-soft-foreground)]'
+                      : 'text-muted-foreground hover:text-foreground'
+                  )}
                 >
                   <span
-                    className={`relative flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
-                      active ? 'bg-[var(--accent-soft)]' : 'bg-transparent'
-                    }`}
+                    className={cn(
+                      'relative flex h-7 w-11 items-center justify-center rounded-full transition-colors duration-150',
+                      active ? 'bg-[var(--primary-soft)]' : 'bg-transparent'
+                    )}
                   >
                     <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.8} />
                     {showBadge && (
-                      <span className="tabular-nums absolute -right-0.5 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--danger)] px-1 text-[10px] font-bold leading-none text-[var(--danger-fg)]">
+                      <Badge
+                        variant="destructive"
+                        size="sm"
+                        className="tabular-nums absolute -right-1 -top-1.5 h-4 min-w-4 rounded-full px-1 text-[10px] font-bold leading-none"
+                      >
                         {activeMistakesCount > 99 ? '99+' : activeMistakesCount}
-                      </span>
+                      </Badge>
                     )}
                   </span>
-                  <span className={`leading-none ${active ? 'font-semibold' : ''}`}>{label}</span>
+                  <span className={cn('leading-none', active && 'font-semibold')}>{label}</span>
                 </button>
               );
             })}

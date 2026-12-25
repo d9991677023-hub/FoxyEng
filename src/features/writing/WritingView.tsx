@@ -10,14 +10,22 @@ import {
   Sparkles,
   Trash2,
 } from 'lucide-react';
-import { checkWritingWithLlm } from '../../core/writing/llmClient';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
+import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
+import { checkWritingWithLlm } from '@/core/writing/llmClient';
 import {
   analyzeWritingLocally,
   buildExternalCheckPrompt,
-} from '../../core/writing/localAnalyzer';
-import { WRITING_PROMPTS } from '../../core/writing/prompts';
-import type { WritingFeedback } from '../../core/writing/schemas';
-import { useAppStore } from '../../store/useAppStore';
+} from '@/core/writing/localAnalyzer';
+import { WRITING_PROMPTS } from '@/core/writing/prompts';
+import type { WritingFeedback } from '@/core/writing/schemas';
+import { useAppStore } from '@/store/useAppStore';
 
 export function WritingView() {
   const writingInitialGrammarId = useAppStore((s) => s.writingInitialGrammarId);
@@ -99,94 +107,95 @@ export function WritingView() {
 
   return (
     <div className="space-y-4">
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         onClick={closeWriting}
-        className="pressable -ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)]"
+        className="pressable -ml-2 min-h-11 rounded-xl px-2.5 text-sm font-medium text-muted-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
         Назад
-      </button>
+      </Button>
 
       <header>
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--info-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--info-text)]">
+        <Badge variant="info" className="gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold">
           <PenLine className="h-3.5 w-3.5" />
           Свободное письмо
-        </div>
-        <h1 className="mt-2 text-[26px] font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+        </Badge>
+        <h1 className="mt-2 text-[26px] font-bold leading-tight tracking-tight text-foreground">
           Письменная практика
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1 text-sm text-muted-foreground">
           3–5 предложений с живой офлайн-проверкой маркеров. LLM-проверка (BYOK) — опционально.
         </p>
       </header>
 
-      {/* Prompt selector */}
-      <label className="block space-y-1.5">
-        <span className="text-xs font-semibold text-[var(--text-secondary)]">Тема</span>
-        <select
+      {/* Prompt selector (coss/ui Select on Base UI) */}
+      <div className="space-y-1.5">
+        <span className="text-xs font-semibold text-muted-foreground">Тема</span>
+        <Select
           value={selectedPromptId}
-          onChange={(e) => {
-            setSelectedPromptId(e.target.value);
+          onValueChange={(value) => {
+            if (!value) return;
+            setSelectedPromptId(value);
             setAiFeedback(null);
             setLlmError(null);
             setCheckedRubric([false, false, false]);
           }}
-          className="min-h-12 w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-card)] px-3.5 text-sm font-medium text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
         >
-          {WRITING_PROMPTS.map((p) => (
-            <option key={p.id} value={p.id}>
-              [{p.level}] {p.titleRu}
-            </option>
-          ))}
-        </select>
-      </label>
+          <SelectTrigger size="lg" className="min-h-12 w-full rounded-2xl bg-card text-sm font-medium">
+            <SelectValue>
+              {`[${prompt.level}] ${prompt.titleRu}`}
+            </SelectValue>
+          </SelectTrigger>
+          <SelectPopup>
+            {WRITING_PROMPTS.map((p) => (
+              <SelectItem key={p.id} value={p.id}>
+                [{p.level}] {p.titleRu}
+              </SelectItem>
+            ))}
+          </SelectPopup>
+        </Select>
+      </div>
 
       {/* Task card */}
-      <section className="surface-card space-y-3 rounded-2xl p-4">
-        <p className="text-sm leading-relaxed text-[var(--text-primary)]">{prompt.taskRu}</p>
-        {grammarNode && (
-          <div className="surface-subtle inline-block rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
-            {grammarNode.title} • {grammarNode.formula}
-          </div>
-        )}
+      <Card className="rounded-2xl">
+        <CardPanel className="space-y-3 p-4">
+          <p className="text-sm leading-relaxed text-foreground">{prompt.taskRu}</p>
+          {grammarNode && (
+            <Badge variant="secondary" className="h-auto whitespace-normal px-2.5 py-1 text-xs font-medium">
+              {grammarNode.title} • {grammarNode.formula}
+            </Badge>
+          )}
 
-        {/* Target markers */}
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
-          {prompt.targetMarkers.map((marker) => {
-            const found = analysis.foundMarkers.includes(marker);
-            return (
-              <span
-                key={marker}
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors duration-150 ${
-                  found
-                    ? 'bg-[var(--success-soft)] text-[var(--success-text)]'
-                    : 'surface-subtle text-[var(--text-muted)]'
-                }`}
-              >
-                {found && <Check className="h-3 w-3" />}
-                {marker}
-              </span>
-            );
-          })}
-        </div>
-      </section>
+          <div className="flex flex-wrap gap-1.5 pt-0.5">
+            {prompt.targetMarkers.map((marker) => {
+              const found = analysis.foundMarkers.includes(marker);
+              return (
+                <Badge
+                  key={marker}
+                  variant={found ? 'success' : 'secondary'}
+                  className="gap-1 px-2 py-1 text-xs font-medium"
+                >
+                  {found && <Check className="h-3 w-3" />}
+                  {marker}
+                </Badge>
+              );
+            })}
+          </div>
+        </CardPanel>
+      </Card>
 
       {/* Editor */}
       <section className="space-y-2">
-        <textarea
+        <Textarea
           rows={5}
           value={userText}
           onChange={(e) => setUserText(e.target.value)}
           placeholder="Write 3–5 sentences in English…"
-          className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] p-4 text-[15px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]"
+          className="rounded-2xl bg-card text-[15px] [&_textarea]:min-h-32 [&_textarea]:p-4 [&_textarea]:leading-relaxed"
         />
-        <div className="tabular-nums flex items-center justify-between px-1 text-xs text-[var(--text-muted)]">
-          <span
-            className={
-              analysis.meetsMinWords ? 'font-semibold text-[var(--success-text)]' : ''
-            }
-          >
+        <div className="tabular-nums flex items-center justify-between px-1 text-xs text-muted-foreground">
+          <span className={cn(analysis.meetsMinWords && 'font-semibold text-success-foreground')}>
             Слов: {analysis.wordCount} / {prompt.minWords}+ • Предложений: {analysis.sentenceCount}
           </span>
           <span>
@@ -196,48 +205,51 @@ export function WritingView() {
       </section>
 
       {/* Self-check rubric */}
-      <section className="surface-card rounded-2xl p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-          Самопроверка (3 пункта)
-        </h2>
-        <div className="mt-2 divide-y divide-[var(--border-subtle)]">
-          {prompt.rubricRu.map((item, idx) => (
-            <label
-              key={item}
-              className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-xs leading-relaxed text-[var(--text-primary)] first:pt-1 last:pb-0"
-            >
-              <input
-                type="checkbox"
-                checked={checkedRubric[idx]}
-                onChange={(e) => {
-                  const next: [boolean, boolean, boolean] = [...checkedRubric];
-                  next[idx] = e.target.checked;
-                  setCheckedRubric(next);
-                }}
-                className="h-5 w-5 shrink-0 accent-[var(--accent)]"
-              />
-              <span>{item}</span>
-            </label>
-          ))}
-        </div>
-      </section>
+      <Card className="rounded-2xl">
+        <CardPanel className="p-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Самопроверка (3 пункта)
+          </h2>
+          <div className="mt-2 divide-y divide-border">
+            {prompt.rubricRu.map((item, idx) => (
+              <label
+                key={item}
+                className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-xs leading-relaxed text-foreground first:pt-1 last:pb-0"
+              >
+                <input
+                  type="checkbox"
+                  checked={checkedRubric[idx]}
+                  onChange={(e) => {
+                    const next: [boolean, boolean, boolean] = [...checkedRubric];
+                    next[idx] = e.target.checked;
+                    setCheckedRubric(next);
+                  }}
+                  className="h-5 w-5 shrink-0 accent-[var(--primary)]"
+                />
+                <span>{item}</span>
+              </label>
+            ))}
+          </div>
+        </CardPanel>
+      </Card>
 
       {/* Actions */}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <button
-          type="button"
+        <Button
+          size="lg"
           disabled={!userText.trim() || !hasApiKey || isCheckingLlm}
           onClick={() => void handleCheckLlm()}
-          className="pressable btn-accent flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 text-sm font-semibold disabled:opacity-45"
+          className="pressable min-h-12 rounded-2xl text-sm font-semibold"
         >
           {isCheckingLlm ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
           {hasApiKey ? 'Проверить через LLM' : 'LLM (ключ в Настройках)'}
-        </button>
+        </Button>
 
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="lg"
           onClick={() => void handleCopyPrompt()}
-          className="pressable flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-sm font-semibold text-[var(--text-primary)]"
+          className="pressable min-h-12 rounded-2xl text-sm font-semibold"
         >
           {copiedNotice ? (
             <CheckCircle2 className="h-4 w-4 text-[var(--success)]" />
@@ -245,113 +257,119 @@ export function WritingView() {
             <Copy className="h-4 w-4" />
           )}
           {copiedNotice ? 'Промпт скопирован' : 'Скопировать промпт'}
-        </button>
+        </Button>
       </div>
 
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        size="lg"
         disabled={!userText.trim()}
         onClick={() => void handleSave()}
-        className="pressable flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--success-soft)] px-3 text-sm font-semibold text-[var(--success-text)] disabled:opacity-40"
+        className="pressable min-h-12 w-full rounded-2xl bg-[var(--success-soft)] text-sm font-semibold text-success-foreground hover:bg-[var(--success-soft)]/80"
       >
         <Save className="h-4 w-4" />
         {savedNotice ? 'Сохранено в историю' : 'Сохранить запись'}
-      </button>
+      </Button>
 
       {llmError && (
-        <div className="animate-panel-in rounded-2xl bg-[var(--danger-soft)] px-4 py-3 text-xs font-medium text-[var(--danger-text)]">
-          {llmError}
-        </div>
+        <Alert variant="error" className="animate-panel-in rounded-2xl">
+          <AlertDescription className="text-xs font-medium text-destructive-foreground">
+            {llmError}
+          </AlertDescription>
+        </Alert>
       )}
 
-      {/* AI Feedback (flattened surface + hairline dividers) */}
+      {/* AI Feedback */}
       {aiFeedback && (
-        <section className="animate-panel-in space-y-3 rounded-2xl bg-[var(--info-soft)] p-4">
+        <section className="animate-panel-in space-y-3 rounded-2xl border border-[var(--info-border)] bg-[var(--info-soft)] p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-bold text-[var(--info-text)]">Разбор текста</span>
-            <span className="tabular-nums rounded-lg bg-[var(--info)] px-2.5 py-1 text-xs font-bold text-white">
+            <span className="text-sm font-bold text-info-foreground">Разбор текста</span>
+            <Badge className="tabular-nums bg-[var(--info)] text-white font-bold">
               {aiFeedback.grammarScore}/100
-            </span>
+            </Badge>
           </div>
-          <p className="text-xs leading-relaxed text-[var(--text-primary)]">{aiFeedback.summaryRu}</p>
+          <p className="text-xs leading-relaxed text-foreground">{aiFeedback.summaryRu}</p>
 
-          <div className="space-y-2.5 rounded-xl bg-[var(--surface-card)] p-3.5 text-xs">
+          <Card className="rounded-xl p-3.5 text-xs">
             <div>
-              <div className="font-semibold text-[var(--success-text)]">Исправлено</div>
-              <div className="mt-0.5 text-sm leading-relaxed text-[var(--text-primary)]">
+              <div className="font-semibold text-success-foreground">Исправлено</div>
+              <div className="mt-0.5 text-sm leading-relaxed text-foreground">
                 {aiFeedback.correctedText}
               </div>
             </div>
-            <div className="border-t border-[var(--border-subtle)] pt-2.5">
-              <div className="font-semibold text-[var(--info-text)]">Естественный вариант</div>
-              <div className="mt-0.5 text-sm leading-relaxed text-[var(--text-primary)]">
+            <Separator className="my-2.5" />
+            <div>
+              <div className="font-semibold text-info-foreground">Естественный вариант</div>
+              <div className="mt-0.5 text-sm leading-relaxed text-foreground">
                 {aiFeedback.naturalAlternative}
               </div>
             </div>
-          </div>
+          </Card>
 
           {aiFeedback.errors.length > 0 && (
-            <div className="divide-y divide-[var(--border-subtle)] rounded-xl bg-[var(--surface-card)] px-3.5">
+            <Card className="divide-y divide-border overflow-hidden rounded-xl px-3.5">
               {aiFeedback.errors.map((err, idx) => (
                 <div key={`${err.original}-${idx}`} className="py-3 text-xs">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-[var(--danger-soft)] px-1.5 py-0.5 font-semibold text-[var(--danger-text)] line-through">
+                    <Badge variant="error" className="font-semibold line-through">
                       {err.original}
-                    </span>
-                    <span className="text-[var(--text-muted)]">→</span>
-                    <span className="rounded bg-[var(--success-soft)] px-1.5 py-0.5 font-semibold text-[var(--success-text)]">
+                    </Badge>
+                    <span className="text-muted-foreground">→</span>
+                    <Badge variant="success" className="font-semibold">
                       {err.correction}
-                    </span>
-                    <span className="surface-subtle rounded px-1.5 py-0.5 text-[11px] text-[var(--text-muted)]">
+                    </Badge>
+                    <Badge variant="secondary" size="sm">
                       {err.category}
-                    </span>
+                    </Badge>
                   </div>
-                  <p className="mt-1.5 leading-relaxed text-[var(--text-secondary)]">
+                  <p className="mt-1.5 leading-relaxed text-muted-foreground">
                     {err.explanationRu}
                   </p>
                 </div>
               ))}
-            </div>
+            </Card>
           )}
         </section>
       )}
 
-      {/* Saved history (flattened hairline list) */}
+      {/* Saved history */}
       {writingEntries.length > 0 && (
-        <section className="surface-card overflow-hidden rounded-2xl">
-          <div className="border-b border-[var(--border-subtle)] px-4 py-3">
-            <h2 className="tabular-nums text-sm font-bold text-[var(--text-primary)]">
+        <Card className="overflow-hidden rounded-2xl">
+          <CardHeader className="px-4 py-3">
+            <CardTitle className="tabular-nums text-sm font-bold">
               История записей ({writingEntries.length})
-            </h2>
-          </div>
-          <div className="divide-y divide-[var(--border-subtle)]">
+            </CardTitle>
+          </CardHeader>
+          <Separator />
+          <div className="divide-y divide-border">
             {writingEntries.slice(0, 6).map((entry) => {
               const p = WRITING_PROMPTS.find((item) => item.id === entry.promptId);
               return (
                 <div key={entry.id} className="px-4 py-3 text-xs">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 font-semibold text-[var(--text-primary)]">
+                    <div className="min-w-0 font-semibold text-foreground">
                       {p?.titleRu ?? entry.promptId}
                     </div>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="icon-xl"
                       aria-label="Удалить запись"
                       onClick={() => void removeWritingEntry(entry.id)}
-                      className="pressable -mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[var(--text-muted)] hover:text-[var(--danger)]"
+                      className="pressable -mr-2 -mt-2 shrink-0 rounded-xl text-muted-foreground hover:text-destructive"
                     >
                       <Trash2 className="h-4 w-4" />
-                    </button>
+                    </Button>
                   </div>
-                  <p className="line-clamp-3 leading-relaxed text-[var(--text-secondary)]">
+                  <p className="line-clamp-3 leading-relaxed text-muted-foreground">
                     {entry.userText}
                   </p>
-                  <div className="tabular-nums mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                  <div className="tabular-nums mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
                     <span>{new Date(entry.createdAt).toLocaleDateString('ru-RU')}</span>
                     {entry.selfCheckPassed && (
-                      <span className="font-medium text-[var(--success-text)]">✓ самопроверка</span>
+                      <span className="font-medium text-success-foreground">✓ самопроверка</span>
                     )}
                     {entry.aiFeedback && (
-                      <span className="font-medium text-[var(--info-text)]">
+                      <span className="font-medium text-info-foreground">
                         AI: {entry.aiFeedback.grammarScore}/100
                       </span>
                     )}
@@ -360,7 +378,7 @@ export function WritingView() {
               );
             })}
           </div>
-        </section>
+        </Card>
       )}
     </div>
   );

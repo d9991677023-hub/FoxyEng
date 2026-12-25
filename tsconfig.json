@@ -16,6 +16,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "types": ["node", "vite/client", "vite-plugin-pwa/client"]
   },
   "include": ["src", "tests", "vite.config.ts"]

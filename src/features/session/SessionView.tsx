@@ -7,18 +7,25 @@ import {
   ArrowRight,
   RotateCcw,
 } from 'lucide-react';
-import type { DrillTemplate, DrillType } from '../../content/schemas';
-import { audioService } from '../../core/audio/audioService';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+import { Mascot } from '@/components/Mascot';
+import { cn } from '@/lib/utils';
+import type { DrillTemplate, DrillType } from '@/content/schemas';
+import { audioService } from '@/core/audio/audioService';
 import {
   formatIntervalRu,
   RATING_LABELS_RU,
   REVIEW_RATINGS,
   type ReviewRating,
-} from '../../core/fsrs/scheduler';
-import { SpeakButton } from '../audio/SpeakButton';
-import { Mascot } from '../../components/Mascot';
-import { GrammarRuleCard } from '../grammar/GrammarView';
-import { useAppStore } from '../../store/useAppStore';
+} from '@/core/fsrs/scheduler';
+import { SpeakButton } from '@/features/audio/SpeakButton';
+import { GrammarRuleCard } from '@/features/grammar/GrammarView';
+import { useAppStore } from '@/store/useAppStore';
 import { DialogueStep } from './DialogueStep';
 import { DiffPreview, DrillRenderer, type HotkeyCommand } from './DrillRenderers';
 import { useSessionHotkeys } from './useSessionHotkeys';
@@ -40,10 +47,10 @@ const DRILL_TYPE_LABELS: Record<DrillType, string> = {
 };
 
 const RATING_ACTIVE_CLASSES: Readonly<Record<ReviewRating, string>> = {
-  again: 'border-[var(--danger)] bg-[var(--danger)] text-[var(--danger-fg)]',
-  hard: 'border-[var(--warning)] bg-[var(--warning)] text-white',
-  good: 'border-[var(--success)] bg-[var(--success)] text-[var(--success-fg)]',
-  easy: 'border-[var(--info)] bg-[var(--info)] text-white',
+  again: 'border-destructive bg-destructive text-[var(--destructive-solid-fg)] hover:bg-destructive/90',
+  hard: 'border-[var(--warning)] bg-[var(--warning)] text-[var(--warning-solid-fg)] hover:bg-[var(--warning)]/90',
+  good: 'border-[var(--success)] bg-[var(--success)] text-[var(--success-solid-fg)] hover:bg-[var(--success)]/90',
+  easy: 'border-[var(--info)] bg-[var(--info)] text-white hover:bg-[var(--info)]/90',
 };
 
 function getSpeakableText(drill: DrillTemplate): string {
@@ -151,57 +158,52 @@ export function SessionView() {
 
     return (
       <div className="animate-panel-in flex flex-1 flex-col items-center justify-center px-2 py-8 text-center">
-        <Mascot
-          mood="celebrate"
-          size="lg"
-          alt="Foxy празднует завершение сессии"
-        />
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <Mascot mood="celebrate" size="lg" alt="Foxy празднует завершение сессии" />
+        <h1 className="mt-4 text-2xl font-bold tracking-tight text-foreground">
           {session.mode === 'mistakes' ? 'Работа над ошибками завершена' : 'Сессия завершена'}
         </h1>
-        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1.5 text-sm text-muted-foreground">
           FSRS обновил интервалы по темам и глаголам.
         </p>
 
-        <div className="surface-card mt-6 grid w-full grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-2xl">
+        <Card className="mt-6 grid w-full grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl">
           <div className="p-4">
-            <div className="tabular-nums text-2xl font-bold text-[var(--success-text)]">
+            <div className="tabular-nums text-2xl font-bold text-success-foreground">
               {session.correctCount}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-muted)]">верно</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">верно</div>
           </div>
           <div className="p-4">
-            <div className="tabular-nums text-2xl font-bold text-[var(--danger-text)]">
+            <div className="tabular-nums text-2xl font-bold text-destructive-foreground">
               {session.mistakeCount}
             </div>
-            <div className="mt-0.5 text-xs text-[var(--text-muted)]">ошибок</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">ошибок</div>
           </div>
           <div className="p-4">
-            <div className="tabular-nums text-2xl font-bold text-[var(--text-primary)]">
-              {accuracy}%
-            </div>
-            <div className="mt-0.5 text-xs text-[var(--text-muted)]">точность</div>
+            <div className="tabular-nums text-2xl font-bold text-foreground">{accuracy}%</div>
+            <div className="mt-0.5 text-xs text-muted-foreground">точность</div>
           </div>
-        </div>
+        </Card>
 
         <div className="mt-7 flex w-full flex-col gap-2.5 pb-safe">
-          <button
-            type="button"
+          <Button
+            size="xl"
             onClick={() => void exitSession()}
-            className="pressable btn-accent min-h-13 w-full rounded-2xl text-[15px] font-semibold"
+            className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             На главный экран
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
             onClick={() =>
               session.mode === 'mistakes' ? startMistakesSession() : startSession()
             }
-            className="pressable flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] text-sm font-semibold text-[var(--text-primary)]"
+            className="pressable min-h-12 w-full rounded-2xl text-sm font-semibold"
           >
             <RotateCcw className="h-4 w-4" />
             Пройти ещё раз
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -209,49 +211,47 @@ export function SessionView() {
 
   if (!currentItem) return null;
 
-  const progressRatio = Math.min(1, (session.currentIndex + 1) / Math.max(1, session.items.length));
-  const selectedRating =
-    session.selectedRating ?? session.pendingDefaultRating ?? 'good';
+  const progressPct = Math.min(100, Math.round(((session.currentIndex + 1) / Math.max(1, session.items.length)) * 100));
+  const selectedRating = session.selectedRating ?? session.pendingDefaultRating ?? 'good';
   const previewNow = session.pendingCheckedAt ? new Date(session.pendingCheckedAt) : new Date();
   const activeIntervalText = session.pendingIntervalPreview
     ? formatIntervalRu(session.pendingIntervalPreview[selectedRating], previewNow)
     : null;
 
-  const progressColor =
+  const progressIndicatorClass =
     session.mode === 'mistakes'
-      ? 'bg-[var(--danger)]'
+      ? 'bg-destructive'
       : currentItem.stage === 'dialogue'
         ? 'bg-[var(--info)]'
-        : 'bg-[var(--accent)]';
+        : 'bg-primary';
 
   return (
     <div className="flex flex-1 flex-col">
-      {/* Sticky compact top session bar */}
+      {/* Top session bar */}
       <header className="flex items-center gap-3 pb-4">
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="icon-xl"
           onClick={() => void exitSession()}
           aria-label="Выйти из сессии"
-          className="pressable flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+          className="pressable shrink-0 rounded-xl"
         >
           <X className="h-5 w-5" />
-        </button>
-        <div className="min-w-0 flex-1">
-          <div className="mb-1.5 flex items-center justify-between gap-2 text-xs font-medium text-[var(--text-secondary)]">
+        </Button>
+
+        <Progress value={progressPct} className="min-w-0 flex-1 gap-1.5">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted-foreground">
             <span className="truncate">
               {session.mode === 'mistakes' ? 'Работа над ошибками' : STAGE_LABELS[currentItem.stage]}
             </span>
-            <span className="tabular-nums shrink-0 text-[var(--text-muted)]">
+            <span className="tabular-nums shrink-0">
               {session.currentIndex + 1} / {session.items.length}
             </span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-[var(--surface-subtle)]">
-            <div
-              className={`progress-fill h-full w-full rounded-full ${progressColor}`}
-              style={{ transform: `scaleX(${progressRatio})` }}
-            />
-          </div>
-        </div>
+          <ProgressTrack className="h-2 bg-muted">
+            <ProgressIndicator className={cn('rounded-full', progressIndicatorClass)} />
+          </ProgressTrack>
+        </Progress>
       </header>
 
       {/* Micro-rule stage */}
@@ -260,18 +260,18 @@ export function SessionView() {
           <div className="flex-1">
             <GrammarRuleCard node={currentItem.grammarNode} />
           </div>
-          <div className="sticky bottom-0 -mx-4 mt-auto border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-            <button
-              type="button"
+          <div className="sticky bottom-0 -mx-4 mt-auto border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+            <Button
+              size="xl"
               onClick={() => void nextSessionStep()}
-              className="pressable btn-accent flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold"
+              className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
             >
               <span>Понятно, к упражнениям</span>
               <ArrowRight className="h-4 w-4" />
               <kbd className="hidden rounded border border-current/30 bg-black/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold sm:inline-flex">
                 Enter
               </kbd>
-            </button>
+            </Button>
           </div>
         </div>
       ) : currentItem.stage === 'dialogue' ? (
@@ -284,51 +284,61 @@ export function SessionView() {
         />
       ) : (
         <div key={currentItem.uid} className="animate-item-in flex flex-1 flex-col">
-          {/* Prompt zone with generous breathing room */}
+          {/* Prompt zone */}
           <div className="flex-1 space-y-5 pb-6">
             <div className="space-y-2.5 pt-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                    currentItem.stage === 'retry'
-                      ? 'bg-[var(--danger-soft)] text-[var(--danger-text)]'
-                      : 'bg-[var(--surface-subtle)] text-[var(--text-secondary)]'
-                  }`}
+                <Badge
+                  variant={currentItem.stage === 'retry' ? 'error' : 'secondary'}
+                  className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                 >
                   {DRILL_TYPE_LABELS[currentItem.drill.type]}
-                </span>
+                </Badge>
                 {currentItem.isRetry && (
-                  <span className="rounded-full bg-[var(--warning-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--warning-text)]">
+                  <Badge
+                    variant="warning"
+                    className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                  >
                     Повтор из хвоста
-                  </span>
+                  </Badge>
                 )}
               </div>
 
-              <h2 className="text-xl font-bold leading-snug tracking-tight text-[var(--text-primary)]">
+              <h2 className="text-xl font-bold leading-snug tracking-tight text-foreground">
                 {currentItem.drill.promptRu}
               </h2>
 
               {currentItem.drill.hintRu && !session.lastResult && (
-                <div>
-                  {session.hintVisible ? (
-                    <div className="animate-panel-in flex items-start gap-2 rounded-2xl bg-[var(--warning-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--warning-text)]">
-                      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" />
-                      <span>{currentItem.drill.hintRu}</span>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={revealHint}
-                      className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-xl px-1 text-xs font-semibold text-[var(--warning-text)] hover:underline"
+                <Collapsible
+                  open={session.hintVisible}
+                  onOpenChange={(open) => {
+                    if (open && !session.hintVisible) revealHint();
+                  }}
+                >
+                  {!session.hintVisible && (
+                    <CollapsibleTrigger
+                      render={
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="pressable -ml-2 min-h-11 rounded-xl px-2.5 text-xs font-semibold text-warning-foreground"
+                        />
+                      }
                     >
                       <Lightbulb className="h-4 w-4 text-[var(--warning)]" />
                       <span>Показать подсказку</span>
                       <kbd className="hidden rounded border border-[var(--warning-border)] bg-[var(--warning-soft)] px-1.5 py-0.5 font-sans text-[10px] font-semibold sm:inline-flex">
                         H
                       </kbd>
-                    </button>
+                    </CollapsibleTrigger>
                   )}
-                </div>
+                  <CollapsiblePanel>
+                    <div className="flex items-start gap-2 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-warning-foreground">
+                      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-[var(--warning)]" />
+                      <span>{currentItem.drill.hintRu}</span>
+                    </div>
+                  </CollapsiblePanel>
+                </Collapsible>
               )}
             </div>
 
@@ -344,22 +354,21 @@ export function SessionView() {
           {/* Stable thumb-zone feedback & FSRS rating dock */}
           {session.lastResult && (
             <div
-              className={`sticky bottom-0 -mx-4 mt-auto border-t px-4 pb-4 pt-4 pb-safe ${
+              className={cn(
+                'animate-panel-in sticky bottom-0 -mx-4 mt-auto border-t px-4 pb-4 pt-4 pb-safe sm:-mx-6 sm:px-6',
                 session.lastResult.isCorrect
-                  ? 'animate-panel-in border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success-text)]'
-                  : 'animate-panel-in border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger-text)]'
-              }`}
+                  ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-success-foreground'
+                  : 'border-[var(--destructive-border)] bg-[var(--destructive-soft)] text-destructive-foreground'
+              )}
             >
               <div
-                className={`flex items-center justify-between gap-2.5 ${
-                  session.lastResult.isCorrect ? 'animate-success-pop' : ''
-                }`}
+                className={cn(
+                  'flex items-center justify-between gap-2.5',
+                  session.lastResult.isCorrect && 'animate-success-pop'
+                )}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <Mascot
-                    mood={session.lastResult.isCorrect ? 'happy' : 'oops'}
-                    size="sm"
-                  />
+                  <Mascot mood={session.lastResult.isCorrect ? 'happy' : 'oops'} size="sm" />
                   <div className="flex min-w-0 items-center gap-1.5 text-[15px] font-bold leading-snug">
                     {session.lastResult.isCorrect ? (
                       <>
@@ -368,7 +377,7 @@ export function SessionView() {
                       </>
                     ) : (
                       <>
-                        <XCircle className="h-5 w-5 shrink-0 text-[var(--danger)]" />
+                        <XCircle className="h-5 w-5 shrink-0 text-destructive" />
                         <span>Ошибка — вернём в хвост</span>
                       </>
                     )}
@@ -386,7 +395,7 @@ export function SessionView() {
               {!session.lastResult.isCorrect && (
                 <div className="mt-2 text-xs">
                   <div className="opacity-80">Правильный ответ:</div>
-                  <div className="mt-0.5 text-[15px] font-bold text-[var(--text-primary)]">
+                  <div className="mt-0.5 text-[15px] font-bold text-foreground">
                     {session.lastResult.expectedDisplay}
                   </div>
                 </div>
@@ -396,17 +405,18 @@ export function SessionView() {
                 <DiffPreview diff={session.lastResult.diff} />
               )}
 
-              <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]/90">
+              <p className="mt-2 text-xs leading-relaxed text-foreground/90">
                 {session.lastResult.feedbackRu}
               </p>
 
               {/* FSRS preview & soft rating override (single write on Next) */}
               {session.pendingIntervalPreview && (
-                <div className="mt-3.5 border-t border-black/10 pt-3 dark:border-white/10">
-                  <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                <div className="mt-3.5">
+                  <Separator className="mb-3 bg-foreground/10" />
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-[11px] font-medium text-muted-foreground">
                     <span>
                       Оценка:{' '}
-                      <strong className="text-[var(--text-primary)]">
+                      <strong className="text-foreground">
                         {RATING_LABELS_RU[selectedRating]}
                       </strong>
                       {selectedRating === session.pendingDefaultRating ? ' (авто)' : ''}
@@ -423,45 +433,48 @@ export function SessionView() {
                         previewNow
                       );
                       return (
-                        <button
+                        <Button
                           key={rating}
                           type="button"
+                          variant="outline"
                           onClick={() => selectPendingRating(rating)}
-                          className={`pressable flex min-h-12 flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center ${
+                          className={cn(
+                            'pressable flex h-auto min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center',
                             active
                               ? RATING_ACTIVE_CLASSES[rating]
-                              : 'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)]'
-                          }`}
+                              : 'border-border bg-card text-foreground'
+                          )}
                         >
                           <span className="text-xs font-semibold leading-tight">
                             {RATING_LABELS_RU[rating]}
                           </span>
-                          <span className="tabular-nums mt-0.5 text-[11px] leading-tight opacity-85">
+                          <span className="tabular-nums text-[11px] font-normal leading-tight opacity-85">
                             {intervalLabel}
                           </span>
-                        </button>
+                        </Button>
                       );
                     })}
                   </div>
                 </div>
               )}
 
-              <button
-                type="button"
+              <Button
+                size="xl"
                 disabled={session.isCommittingStep}
                 onClick={() => void nextSessionStep()}
-                className={`pressable mt-3.5 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:opacity-60 ${
+                className={cn(
+                  'pressable mt-3.5 min-h-13 w-full rounded-2xl text-[15px] font-semibold',
                   session.lastResult.isCorrect
-                    ? 'bg-[var(--success)] text-[var(--success-fg)] hover:bg-[var(--success-hover)]'
-                    : 'bg-[var(--danger)] text-[var(--danger-fg)] hover:bg-[var(--danger-hover)]'
-                }`}
+                    ? 'border-[var(--success)] bg-[var(--success)] text-[var(--success-solid-fg)] hover:bg-[var(--success)]/90'
+                    : 'border-destructive bg-destructive text-[var(--destructive-solid-fg)] hover:bg-destructive/90'
+                )}
               >
                 <span>Далее</span>
                 <ArrowRight className="h-4 w-4" />
                 <kbd className="hidden rounded border border-current/30 bg-black/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold sm:inline-flex">
                   Enter
                 </kbd>
-              </button>
+              </Button>
             </div>
           )}
         </div>

@@ -8,19 +8,20 @@
 - **Mobile-first (iOS Safari PWA):** управление одной рукой (нижняя навигация — не более 5 иконок для 375 px, крупные tap targets ≥ 44 px), корректные safe-area отступы, светлая и тёмная темы, регулярный экспорт/импорт JSON-бэкапа (напоминание раз в 7 дней).
 
 ## 2. Технологический стек
-- Vite + React 19 + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`).
-- Tailwind CSS v4 (`@tailwindcss/vite`) + `lucide-react` (никаких тяжёлых библиотек графиков — только чистый адаптивный SVG).
+- Vite + React 19 + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`, алиас `@/*` → `./src/*`).
+- Tailwind CSS v4 (`@tailwindcss/vite`, `@theme inline`, переключение темы через `.dark` / `@custom-variant dark (&:is(.dark *));`) + **coss/ui** (`src/components/ui/`, **Base UI** `@base-ui/react`, `clsx`, `tailwind-merge`, `class-variance-authority`) + `lucide-react` (никаких тяжёлых библиотек графиков — только чистый адаптивный SVG).
 - Хранение: `dexie` (IndexedDB v2 с таблицей `writingEntries`). Состояние UI и сессии: `zustand`.
 - Интервальные повторения и `retrievability`: `ts-fsrs`.
 - Валидация контента, бэкапов и ответов LLM: `zod`.
 - Тесты: `vitest` + `fake-indexeddb`.
-- Генерация растровых PNG-иконок: `@resvg/resvg-js` (`scripts/generate-icons.mjs`).
+- Генерация растровых PNG-иконок и оптимизация 3D-маскота: `sharp` (`scripts/generate-icons.mjs`, `scripts/optimize-mascot.mjs`).
 - Предгенерация офлайн-MP3: `scripts/generate-audio.mjs` (Edge TTS CLI, `--dry-run`, `--only-missing`, `--accent`).
 
 ## 3. Архитектурные границы (строгие правила)
-1. **`src/features/**` (UI-слой) НЕ импортирует напрямую `dexie` или `ts-fsrs`.**
-   - Вся работа с БД, FSRS-планировщиком, аналитикой, проверкой ответов, письмом, экспортом и тренажёром глаголов идёт исключительно через `src/core/**` и `src/store/useAppStore.ts`.
-   - Запрещены прямые обращения к `db` (`FoxyEngDatabase`) из React-компонентов.
+1. **UI-слой (`src/components/ui/**` и `src/features/**`):**
+   - Все базовые примитивы (кнопки, карточки, поля, бейджи, табы, переключатели, прогресс, `Select`, `Dialog`, `Sheet`, `Collapsible`, `Alert`, `Separator`) берутся из `src/components/ui/` (реестр `@coss` в `components.json`, **только Base UI**).
+   - **Запрещено добавлять `@radix-ui/*`.** Композиция элементов в Base UI выполняется через проп `render` (а не `asChild`).
+   - **`src/features/**` НЕ импортирует напрямую `dexie` или `ts-fsrs`.** Вся работа с БД, FSRS-планировщиком, аналитикой, проверкой ответов, письмом, экспортом и тренажёром глаголов идёт исключительно через `src/core/**` и `src/store/useAppStore.ts`. Запрещены прямые обращения к `db` (`FoxyEngDatabase`) из React-компонентов.
 2. **`src/content/**` (слой данных и контрактов)** содержит:
    - строгие Zod-схемы (`schemas.ts`);
    - легковесный реестр с ленивыми `import()` (`registry.ts`);

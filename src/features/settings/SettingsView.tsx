@@ -11,14 +11,34 @@ import {
   Flame,
   Target,
   ChevronDown,
-  ChevronUp,
   KeyRound,
   Loader2,
 } from 'lucide-react';
-import type { ThemeMode } from '../../core/db/database';
-import { testLlmConnection, type LlmProviderType } from '../../core/writing/llmClient';
-import { useAppStore } from '../../store/useAppStore';
-import { ProgressDashboard } from '../progress/ProgressDashboard';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
+import {
+  Dialog,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
+import type { ThemeMode } from '@/core/db/database';
+import { testLlmConnection, type LlmProviderType } from '@/core/writing/llmClient';
+import { useAppStore } from '@/store/useAppStore';
+import { ProgressDashboard } from '@/features/progress/ProgressDashboard';
 import { VocabularyExportSection } from './VocabularyExportSection';
 
 export function SettingsView() {
@@ -49,6 +69,7 @@ export function SettingsView() {
     null
   );
   const [llmOpen, setLlmOpen] = useState(false);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
   const [isTestingLlm, setIsTestingLlm] = useState(false);
   const [llmTestStatus, setLlmTestStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null
@@ -110,8 +131,9 @@ export function SettingsView() {
     }
   };
 
-  const handleReset = async () => {
+  const handleResetConfirm = async () => {
     await resetProgress();
+    setResetDialogOpen(false);
     setStatusMessage({ type: 'ok', text: 'Прогресс сброшен, карточки созданы заново.' });
   };
 
@@ -124,72 +146,65 @@ export function SettingsView() {
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-[26px] font-bold leading-tight tracking-tight text-[var(--text-primary)]">
+        <h1 className="text-[26px] font-bold leading-tight tracking-tight text-foreground">
           Прогресс
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Аналитика FSRS, экспорт словаря, бэкап и настройки.
         </p>
       </header>
 
-      {/* Sub-tab switcher */}
-      <div className="surface-subtle grid grid-cols-2 gap-1 rounded-2xl p-1">
-        {([
-          { id: 'analytics', label: 'Аналитика FSRS' },
-          { id: 'settings', label: 'Настройки и экспорт' },
-        ] as const).map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setProgressSubTab(tab.id)}
-            className={`pressable min-h-11 rounded-xl px-2 text-xs font-semibold ${
-              progressSubTab === tab.id
-                ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-xs'
-                : 'text-[var(--text-secondary)]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        value={progressSubTab}
+        onValueChange={(value) => {
+          if (value === 'analytics' || value === 'settings') setProgressSubTab(value);
+        }}
+        className="gap-4"
+      >
+        <TabsList size="lg" className="grid w-full grid-cols-2 rounded-2xl p-1">
+          <TabsTab value="analytics" className="min-h-11 rounded-xl text-xs font-semibold">
+            Аналитика FSRS
+          </TabsTab>
+          <TabsTab value="settings" className="min-h-11 rounded-xl text-xs font-semibold">
+            Настройки и экспорт
+          </TabsTab>
+        </TabsList>
 
-      {/* Unified hairline stats strip */}
-      <section className="surface-card grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-2xl">
-        <div className="p-3.5 text-center">
-          <Flame className="mx-auto h-4 w-4 text-[var(--accent)]" />
-          <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-[var(--text-primary)]">
-            {streak}
+        {/* Unified stats strip */}
+        <Card className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-2xl">
+          <div className="p-3.5 text-center">
+            <Flame className="mx-auto h-4 w-4 text-primary" />
+            <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-foreground">
+              {streak}
+            </div>
+            <div className="text-xs text-muted-foreground">стрик</div>
           </div>
-          <div className="text-xs text-[var(--text-muted)]">стрик</div>
-        </div>
-        <div className="p-3.5 text-center">
-          <Target className="mx-auto h-4 w-4 text-[var(--success)]" />
-          <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-[var(--text-primary)]">
-            {accuracy}%
+          <div className="p-3.5 text-center">
+            <Target className="mx-auto h-4 w-4 text-[var(--success)]" />
+            <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-foreground">
+              {accuracy}%
+            </div>
+            <div className="text-xs text-muted-foreground">точность</div>
           </div>
-          <div className="text-xs text-[var(--text-muted)]">точность</div>
-        </div>
-        <div className="p-3.5 text-center">
-          <CheckCircle2 className="mx-auto h-4 w-4 text-[var(--info)]" />
-          <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-[var(--text-primary)]">
-            {totalCompleted}
+          <div className="p-3.5 text-center">
+            <CheckCircle2 className="mx-auto h-4 w-4 text-[var(--info)]" />
+            <div className="tabular-nums mt-1 text-xl font-bold leading-tight text-foreground">
+              {totalCompleted}
+            </div>
+            <div className="text-xs text-muted-foreground">дриллов</div>
           </div>
-          <div className="text-xs text-[var(--text-muted)]">дриллов</div>
-        </div>
-      </section>
+        </Card>
 
-      {progressSubTab === 'analytics' ? (
-        <div key="analytics" className="animate-item-in space-y-4">
+        <TabsPanel value="analytics" className="animate-item-in space-y-4">
           <ProgressDashboard />
 
           {topMistakes.length > 0 && (
-            <section className="surface-card overflow-hidden rounded-2xl">
-              <div className="border-b border-[var(--border-subtle)] px-4 py-3">
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                  Частые ошибки (drillId)
-                </h2>
-              </div>
-              <ul className="divide-y divide-[var(--border-subtle)] text-xs">
+            <Card className="overflow-hidden rounded-2xl">
+              <CardHeader className="px-4 py-3">
+                <CardTitle className="text-sm font-semibold">Частые ошибки (drillId)</CardTitle>
+              </CardHeader>
+              <Separator />
+              <ul className="divide-y divide-border text-xs">
                 {topMistakes.map(([drillId, count]) => {
                   const drill = drillById.get(drillId);
                   return (
@@ -197,353 +212,412 @@ export function SettingsView() {
                       key={drillId}
                       className="flex items-center justify-between gap-3 px-4 py-3"
                     >
-                      <span className="truncate font-medium text-[var(--text-primary)]">
+                      <span className="truncate font-medium text-foreground">
                         {drill ? drill.promptRu : drillId}
                       </span>
-                      <span className="tabular-nums shrink-0 rounded-full bg-[var(--danger-soft)] px-2.5 py-0.5 font-bold text-[var(--danger-text)]">
+                      <Badge variant="error" className="tabular-nums shrink-0 rounded-full font-bold">
                         {count}×
-                      </span>
+                      </Badge>
                     </li>
                   );
                 })}
               </ul>
-            </section>
+            </Card>
           )}
-        </div>
-      ) : (
-        <div key="settings" className="animate-item-in space-y-4">
-          {/* Theme & Goal */}
-          <section className="surface-card rounded-2xl p-4">
-            <h2 className="text-sm font-semibold text-[var(--text-primary)]">Оформление</h2>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {themes.map(({ id, label, icon: Icon }) => {
-                const active = settings.theme === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => void setTheme(id)}
-                    className={`pressable flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl border text-xs font-semibold ${
-                      active
-                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]'
-                        : 'border-[var(--border-subtle)] text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+        </TabsPanel>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
-              <span className="text-sm font-medium text-[var(--text-primary)]">Дневная цель</span>
-              <div className="flex items-center gap-1.5">
-                {[5, 10, 15].map((goal) => (
-                  <button
-                    key={goal}
-                    type="button"
-                    onClick={() => void setDailyGoal(goal)}
-                    className={`pressable tabular-nums min-h-11 min-w-11 rounded-xl px-3 text-xs font-semibold ${
-                      settings.dailyGoal === goal
-                        ? 'bg-[var(--text-primary)] text-[var(--surface-card)]'
-                        : 'surface-subtle text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {goal}
-                  </button>
-                ))}
+        <TabsPanel value="settings" className="animate-item-in space-y-4">
+          {/* Theme & Goal */}
+          <Card className="rounded-2xl">
+            <CardPanel className="space-y-4 p-4">
+              <div>
+                <h2 className="text-sm font-semibold text-foreground">Оформление</h2>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  {themes.map(({ id, label, icon: Icon }) => {
+                    const active = settings.theme === id;
+                    return (
+                      <Button
+                        key={id}
+                        type="button"
+                        variant="outline"
+                        onClick={() => void setTheme(id)}
+                        className={cn(
+                          'pressable flex h-auto min-h-13 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold',
+                          active &&
+                            'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)]'
+                        )}
+                      >
+                        <Icon className="h-4 w-4" />
+                        {label}
+                      </Button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          </section>
+
+              <Separator />
+
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-medium text-foreground">Дневная цель</span>
+                <div className="flex items-center gap-1.5">
+                  {[5, 10, 15].map((goal) => (
+                    <Button
+                      key={goal}
+                      type="button"
+                      variant={settings.dailyGoal === goal ? 'default' : 'secondary'}
+                      onClick={() => void setDailyGoal(goal)}
+                      className={cn(
+                        'pressable tabular-nums min-h-11 min-w-11 rounded-xl px-3 text-xs font-semibold',
+                        settings.dailyGoal === goal &&
+                          'border-foreground bg-foreground text-background hover:bg-foreground/90'
+                      )}
+                    >
+                      {goal}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            </CardPanel>
+          </Card>
 
           {/* Audio settings */}
-          <section className="surface-card space-y-3 rounded-2xl p-4">
-            <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-              Озвучка (MP3 + Web Speech)
-            </h2>
+          <Card className="rounded-2xl">
+            <CardPanel className="space-y-3 p-4">
+              <h2 className="text-sm font-semibold text-foreground">Озвучка (MP3 + Web Speech)</h2>
 
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-[var(--text-secondary)]">Акцент</span>
-              <div className="flex gap-1.5">
-                {([
-                  { id: 'en-US', label: 'US' },
-                  { id: 'en-GB', label: 'UK' },
-                ] as const).map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => void setAudioAccent(item.id)}
-                    className={`pressable min-h-11 min-w-14 rounded-xl px-3 text-xs font-semibold ${
-                      settings.audioAccent === item.id
-                        ? 'btn-accent'
-                        : 'surface-subtle text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-muted-foreground">Акцент</span>
+                <Select
+                  value={settings.audioAccent}
+                  onValueChange={(value) => {
+                    if (value === 'en-US' || value === 'en-GB') void setAudioAccent(value);
+                  }}
+                >
+                  <SelectTrigger className="min-h-11 w-40 rounded-xl bg-background text-xs font-semibold">
+                    <SelectValue>
+                      {settings.audioAccent === 'en-US' ? 'US (en-US)' : 'UK (en-GB)'}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectPopup>
+                    <SelectItem value="en-US">US (en-US)</SelectItem>
+                    <SelectItem value="en-GB">UK (en-GB)</SelectItem>
+                  </SelectPopup>
+                </Select>
               </div>
-            </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-medium text-[var(--text-secondary)]">Скорость</span>
-              <div className="flex gap-1.5">
-                {([0.85, 1.0] as const).map((rate) => (
-                  <button
-                    key={rate}
-                    type="button"
-                    onClick={() => void setAudioRate(rate)}
-                    className={`pressable tabular-nums min-h-11 min-w-14 rounded-xl px-3 text-xs font-semibold ${
-                      settings.audioRate === rate
-                        ? 'bg-[var(--text-primary)] text-[var(--surface-card)]'
-                        : 'surface-subtle text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {rate === 1.0 ? '1.0×' : '0.85×'}
-                  </button>
-                ))}
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-muted-foreground">Скорость</span>
+                <div className="flex gap-1.5">
+                  {([0.85, 1.0] as const).map((rate) => (
+                    <Button
+                      key={rate}
+                      type="button"
+                      variant={settings.audioRate === rate ? 'default' : 'secondary'}
+                      onClick={() => void setAudioRate(rate)}
+                      className={cn(
+                        'pressable tabular-nums min-h-11 min-w-14 rounded-xl px-3 text-xs font-semibold',
+                        settings.audioRate === rate &&
+                          'border-foreground bg-foreground text-background hover:bg-foreground/90'
+                      )}
+                    >
+                      {rate === 1.0 ? '1.0×' : '0.85×'}
+                    </Button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+              <Separator />
+
+              <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-semibold text-foreground">
+                    Автоозвучивание после ответа
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    Выключено по умолчанию для iOS Safari.
+                  </div>
+                </div>
+                <Switch
+                  checked={settings.autoPlayAudio}
+                  onCheckedChange={(checked) => void setAutoPlayAudio(checked)}
+                />
+              </label>
+
+              <Separator />
+
               <div>
-                <div className="text-xs font-semibold text-[var(--text-primary)]">
-                  Автоозвучивание после ответа
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-foreground">Офлайн-аудио (MP3)</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {audioManifestStats.total} (US: {audioManifestStats['en-US']} / UK:{' '}
+                    {audioManifestStats['en-GB']})
+                  </span>
                 </div>
-                <div className="text-xs text-[var(--text-muted)]">
-                  Выключено по умолчанию для iOS Safari.
-                </div>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {audioManifestStats.total > 0
+                    ? 'Сохрани MP3 в Cache Storage для офлайна.'
+                    : 'MP3 ещё не сгенерированы — работает Web Speech API.'}
+                </p>
+                <Button
+                  variant="secondary"
+                  disabled={isCachingAudio || audioManifestStats.total === 0}
+                  onClick={() => void cacheOfflineAudio()}
+                  className="pressable mt-2.5 min-h-11 w-full rounded-xl text-xs font-semibold"
+                >
+                  <Download className="h-4 w-4" />
+                  {isCachingAudio && audioCacheProgress
+                    ? `Кэширование: ${audioCacheProgress.done} / ${audioCacheProgress.total}`
+                    : 'Кэшировать аудио для офлайна'}
+                </Button>
               </div>
-              <input
-                type="checkbox"
-                checked={settings.autoPlayAudio}
-                onChange={(e) => void setAutoPlayAudio(e.target.checked)}
-                className="h-5 w-5 shrink-0 accent-[var(--accent)]"
-              />
-            </label>
-
-            <div className="border-t border-[var(--border-subtle)] pt-3">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-[var(--text-primary)]">Офлайн-аудио (MP3)</span>
-                <span className="tabular-nums text-[var(--text-muted)]">
-                  {audioManifestStats.total} (US: {audioManifestStats['en-US']} / UK:{' '}
-                  {audioManifestStats['en-GB']})
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
-                {audioManifestStats.total > 0
-                  ? 'Сохрани MP3 в Cache Storage для офлайна.'
-                  : 'MP3 ещё не сгенерированы — работает Web Speech API.'}
-              </p>
-              <button
-                type="button"
-                disabled={isCachingAudio || audioManifestStats.total === 0}
-                onClick={() => void cacheOfflineAudio()}
-                className="pressable mt-2.5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl surface-subtle px-3 text-xs font-semibold text-[var(--text-primary)] disabled:opacity-45"
-              >
-                <Download className="h-4 w-4" />
-                {isCachingAudio && audioCacheProgress
-                  ? `Кэширование: ${audioCacheProgress.done} / ${audioCacheProgress.total}`
-                  : 'Кэшировать аудио для офлайна'}
-              </button>
-            </div>
-          </section>
+            </CardPanel>
+          </Card>
 
           {/* Collapsible BYOK LLM section */}
-          <section className="surface-card rounded-2xl p-4">
-            <button
-              type="button"
-              onClick={() => setLlmOpen((v) => !v)}
-              className="pressable flex min-h-11 w-full items-center justify-between gap-2 text-left"
-            >
-              <span className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-                <KeyRound className="h-4 w-4 text-[var(--accent)]" />
-                Свой API-ключ для письма
-              </span>
-              {llmOpen ? (
-                <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
-              ) : (
-                <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
-              )}
-            </button>
+          <Card className="rounded-2xl">
+            <Collapsible open={llmOpen} onOpenChange={setLlmOpen}>
+              <CollapsibleTrigger
+                render={
+                  <button
+                    type="button"
+                    className="pressable flex min-h-13 w-full items-center justify-between gap-2 px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  />
+                }
+              >
+                <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <KeyRound className="h-4 w-4 text-primary" />
+                  Свой API-ключ для письма
+                </span>
+                <ChevronDown
+                  className={cn(
+                    'h-4 w-4 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none',
+                    llmOpen && 'rotate-180'
+                  )}
+                />
+              </CollapsibleTrigger>
 
-            {llmOpen && (
-              <div className="animate-panel-in mt-3 space-y-3 border-t border-[var(--border-subtle)] pt-3 text-xs">
-                <div className="rounded-xl bg-[var(--warning-soft)] p-3 leading-relaxed text-[var(--warning-text)]">
-                  Ключ хранится локально в браузере, запросы уходят напрямую на выбранный URL и{' '}
-                  <strong>никогда не попадают</strong> в JSON-бэкап.
-                </div>
+              <CollapsiblePanel>
+                <Separator />
+                <div className="space-y-3 p-4 text-xs">
+                  <Alert variant="warning" className="rounded-xl py-2.5">
+                    <AlertDescription className="text-xs leading-relaxed text-warning-foreground">
+                      Ключ хранится локально в браузере, запросы уходят напрямую на выбранный URL и{' '}
+                      <strong>никогда не попадают</strong> в JSON-бэкап.
+                    </AlertDescription>
+                  </Alert>
 
-                <div className="grid grid-cols-2 gap-2">
-                  {([
-                    { id: 'openai', label: 'OpenAI-compatible' },
-                    { id: 'gemini', label: 'Google Gemini' },
-                  ] as const).map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => {
-                        const nextModel = p.id === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini';
+                  <div className="space-y-1">
+                    <span className="font-medium text-muted-foreground">Провайдер</span>
+                    <Select
+                      value={settings.llm.provider}
+                      onValueChange={(value) => {
+                        if (value !== 'openai' && value !== 'gemini') return;
+                        const nextModel = value === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini';
                         void updateLlmSettings({
-                          provider: p.id as LlmProviderType,
+                          provider: value as LlmProviderType,
                           model: nextModel,
                         });
                       }}
-                      className={`pressable min-h-11 rounded-xl border px-2 text-xs font-semibold ${
-                        settings.llm.provider === p.id
-                          ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]'
-                          : 'border-[var(--border-subtle)] text-[var(--text-secondary)]'
-                      }`}
                     >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
+                      <SelectTrigger className="min-h-11 w-full rounded-xl bg-background text-xs font-semibold">
+                        <SelectValue>
+                          {settings.llm.provider === 'gemini'
+                            ? 'Google Gemini'
+                            : 'OpenAI-compatible'}
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectPopup>
+                        <SelectItem value="openai">OpenAI-compatible</SelectItem>
+                        <SelectItem value="gemini">Google Gemini</SelectItem>
+                      </SelectPopup>
+                    </Select>
+                  </div>
 
-                {settings.llm.provider === 'openai' && (
+                  {settings.llm.provider === 'openai' && (
+                    <label className="block space-y-1">
+                      <span className="font-medium text-muted-foreground">Base URL</span>
+                      <Input
+                        type="url"
+                        value={settings.llm.baseUrl}
+                        onChange={(e) => void updateLlmSettings({ baseUrl: e.target.value })}
+                        placeholder="https://api.openai.com/v1"
+                        className="rounded-xl bg-background [&_input]:min-h-11 [&_input]:text-xs"
+                      />
+                    </label>
+                  )}
+
                   <label className="block space-y-1">
-                    <span className="font-medium text-[var(--text-secondary)]">Base URL</span>
-                    <input
-                      type="url"
-                      value={settings.llm.baseUrl}
-                      onChange={(e) => void updateLlmSettings({ baseUrl: e.target.value })}
-                      placeholder="https://api.openai.com/v1"
-                      className="min-h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
+                    <span className="font-medium text-muted-foreground">Модель</span>
+                    <Input
+                      type="text"
+                      value={settings.llm.model}
+                      onChange={(e) => void updateLlmSettings({ model: e.target.value })}
+                      placeholder={
+                        settings.llm.provider === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini'
+                      }
+                      className="rounded-xl bg-background [&_input]:min-h-11 [&_input]:text-xs"
                     />
                   </label>
-                )}
 
-                <label className="block space-y-1">
-                  <span className="font-medium text-[var(--text-secondary)]">Модель</span>
-                  <input
-                    type="text"
-                    value={settings.llm.model}
-                    onChange={(e) => void updateLlmSettings({ model: e.target.value })}
-                    placeholder={
-                      settings.llm.provider === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini'
-                    }
-                    className="min-h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
-                  />
-                </label>
+                  <label className="block space-y-1">
+                    <span className="font-medium text-muted-foreground">API-ключ</span>
+                    <Input
+                      type="password"
+                      value={settings.llm.apiKey}
+                      onChange={(e) => void updateLlmSettings({ apiKey: e.target.value })}
+                      placeholder="sk-… / AIza…"
+                      autoComplete="off"
+                      className="rounded-xl bg-background [&_input]:min-h-11 [&_input]:text-xs"
+                    />
+                  </label>
 
-                <label className="block space-y-1">
-                  <span className="font-medium text-[var(--text-secondary)]">API-ключ</span>
-                  <input
-                    type="password"
-                    value={settings.llm.apiKey}
-                    onChange={(e) => void updateLlmSettings({ apiKey: e.target.value })}
-                    placeholder="sk-… / AIza…"
-                    autoComplete="off"
-                    className="min-h-11 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--surface-canvas)] px-3 text-xs text-[var(--text-primary)] outline-none focus:border-[var(--accent)]"
-                  />
-                </label>
-
-                <button
-                  type="button"
-                  disabled={!settings.llm.apiKey.trim() || isTestingLlm}
-                  onClick={() => void handleTestLlm()}
-                  className="pressable surface-subtle flex min-h-11 w-full items-center justify-center gap-2 rounded-xl text-xs font-semibold text-[var(--text-primary)] disabled:opacity-45"
-                >
-                  {isTestingLlm && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  Проверить соединение
-                </button>
-
-                {llmTestStatus && (
-                  <div
-                    className={`animate-panel-in rounded-xl px-3 py-2 text-xs font-medium ${
-                      llmTestStatus.type === 'ok'
-                        ? 'bg-[var(--success-soft)] text-[var(--success-text)]'
-                        : 'bg-[var(--danger-soft)] text-[var(--danger-text)]'
-                    }`}
+                  <Button
+                    variant="secondary"
+                    disabled={!settings.llm.apiKey.trim() || isTestingLlm}
+                    onClick={() => void handleTestLlm()}
+                    className="pressable min-h-11 w-full rounded-xl text-xs font-semibold"
                   >
-                    {llmTestStatus.text}
-                  </div>
-                )}
-              </div>
-            )}
-          </section>
+                    {isTestingLlm && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                    Проверить соединение
+                  </Button>
+
+                  {llmTestStatus && (
+                    <Alert
+                      variant={llmTestStatus.type === 'ok' ? 'success' : 'error'}
+                      className="animate-panel-in rounded-xl py-2.5"
+                    >
+                      <AlertDescription
+                        className={cn(
+                          'text-xs font-medium',
+                          llmTestStatus.type === 'ok'
+                            ? 'text-success-foreground'
+                            : 'text-destructive-foreground'
+                        )}
+                      >
+                        {llmTestStatus.text}
+                      </AlertDescription>
+                    </Alert>
+                  )}
+                </div>
+              </CollapsiblePanel>
+            </Collapsible>
+          </Card>
 
           {/* Vocabulary Anki / CSV export */}
           <VocabularyExportSection />
 
           {/* JSON Backup */}
-          <section className="surface-card space-y-3 rounded-2xl p-4">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                  Резервная копия JSON
-                </h2>
-                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  {settings.lastBackupAt
-                    ? `Экспорт: ${new Date(settings.lastBackupAt).toLocaleString('ru-RU')}`
-                    : 'Экспорт ещё не выполнялся'}
-                </p>
-                {backupReminder.shouldRemind && (
-                  <p className="mt-1 text-xs font-medium text-[var(--warning-text)]">
-                    {backupReminder.reason === 'never'
-                      ? 'Рекомендуем сделать первый бэкап прогресса.'
-                      : `Прошло ${backupReminder.daysSinceBackup} дн. — пора обновить копию.`}
+          <Card className="rounded-2xl">
+            <CardPanel className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-semibold text-foreground">Резервная копия JSON</h2>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {settings.lastBackupAt
+                      ? `Экспорт: ${new Date(settings.lastBackupAt).toLocaleString('ru-RU')}`
+                      : 'Экспорт ещё не выполнялся'}
                   </p>
-                )}
+                  {backupReminder.shouldRemind && (
+                    <p className="mt-1 text-xs font-medium text-warning-foreground">
+                      {backupReminder.reason === 'never'
+                        ? 'Рекомендуем сделать первый бэкап прогресса.'
+                        : `Прошло ${backupReminder.daysSinceBackup} дн. — пора обновить копию.`}
+                    </p>
+                  )}
+                </div>
+                <ShieldAlert
+                  className={cn(
+                    'h-4 w-4 shrink-0',
+                    backupReminder.shouldRemind ? 'text-[var(--warning)]' : 'text-[var(--success)]'
+                  )}
+                />
               </div>
-              <ShieldAlert
-                className={`h-4 w-4 shrink-0 ${
-                  backupReminder.shouldRemind ? 'text-[var(--warning)]' : 'text-[var(--success)]'
-                }`}
-              />
-            </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => void handleExport()}
-                className="pressable btn-accent flex min-h-12 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold"
-              >
-                <Download className="h-4 w-4" />
-                Экспорт
-              </button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Button
+                  size="lg"
+                  onClick={() => void handleExport()}
+                  className="pressable min-h-12 rounded-xl text-sm font-semibold"
+                >
+                  <Download className="h-4 w-4" />
+                  Экспорт
+                </Button>
 
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="pressable flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-3 text-sm font-semibold text-[var(--text-primary)]"
-              >
-                <Upload className="h-4 w-4" />
-                Импорт
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json,.json"
-                onChange={(e) => void handleFileChange(e)}
-                className="hidden"
-              />
-            </div>
-
-            {statusMessage && (
-              <div
-                className={`animate-panel-in rounded-xl px-3 py-2 text-xs font-medium ${
-                  statusMessage.type === 'ok'
-                    ? 'bg-[var(--success-soft)] text-[var(--success-text)]'
-                    : 'bg-[var(--danger-soft)] text-[var(--danger-text)]'
-                }`}
-              >
-                {statusMessage.text}
+                <Button
+                  variant="outline"
+                  size="lg"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="pressable min-h-12 rounded-xl text-sm font-semibold"
+                >
+                  <Upload className="h-4 w-4" />
+                  Импорт
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={(e) => void handleFileChange(e)}
+                  className="hidden"
+                />
               </div>
-            )}
-          </section>
 
-          <button
-            type="button"
-            onClick={() => void handleReset()}
-            className="pressable flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-soft)]/50 px-4 text-xs font-semibold text-[var(--danger-text)]"
-          >
-            <Trash2 className="h-4 w-4" />
-            Сбросить весь прогресс
-          </button>
-        </div>
-      )}
+              {statusMessage && (
+                <Alert
+                  variant={statusMessage.type === 'ok' ? 'success' : 'error'}
+                  className="animate-panel-in rounded-xl py-2.5"
+                >
+                  <AlertDescription
+                    className={cn(
+                      'text-xs font-medium',
+                      statusMessage.type === 'ok'
+                        ? 'text-success-foreground'
+                        : 'text-destructive-foreground'
+                    )}
+                  >
+                    {statusMessage.text}
+                  </AlertDescription>
+                </Alert>
+              )}
+            </CardPanel>
+          </Card>
+
+          {/* Reset progress confirmation Dialog (Base UI) */}
+          <Dialog open={resetDialogOpen} onOpenChange={setResetDialogOpen}>
+            <DialogTrigger
+              render={
+                <Button
+                  variant="destructive-outline"
+                  className="pressable min-h-12 w-full rounded-2xl text-xs font-semibold"
+                />
+              }
+            >
+              <Trash2 className="h-4 w-4" />
+              Сбросить весь прогресс
+            </DialogTrigger>
+            <DialogPopup>
+              <DialogHeader>
+                <DialogTitle>Сбросить весь прогресс?</DialogTitle>
+                <DialogDescription>
+                  Все интервалы FSRS, история повторений, статистика и активные ошибки будут удалены.
+                  Рекомендуем заранее скачать резервную копию JSON.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <DialogClose render={<Button variant="outline" className="min-h-11 rounded-xl" />}>
+                  Отмена
+                </DialogClose>
+                <Button
+                  variant="destructive"
+                  onClick={() => void handleResetConfirm()}
+                  className="min-h-11 rounded-xl"
+                >
+                  Сбросить
+                </Button>
+              </DialogFooter>
+            </DialogPopup>
+          </Dialog>
+        </TabsPanel>
+      </Tabs>
     </div>
   );
 }

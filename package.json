@@ -18,10 +18,14 @@
     "audio:generate": "node scripts/generate-audio.mjs --only-missing"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "dexie": "^4.4.7",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
     "ts-fsrs": "^5.4.2",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"

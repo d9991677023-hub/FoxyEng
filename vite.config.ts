@@ -1,3 +1,4 @@
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -7,6 +8,11 @@ const base = process.env.VITE_BASE_PATH || './';
 
 export default defineConfig({
   base,
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
   build: {
     rollupOptions: {
       output: {
@@ -14,11 +20,18 @@ export default defineConfig({
           if (!id.includes('node_modules')) {
             return undefined;
           }
+          if (
+            id.includes('/@base-ui/react/') ||
+            id.includes('/@base-ui-components/react/') ||
+            id.includes('/lucide-react/') ||
+            id.includes('/clsx/') ||
+            id.includes('/tailwind-merge/') ||
+            id.includes('/class-variance-authority/')
+          ) {
+            return 'vendor-ui';
+          }
           if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
             return 'vendor-react';
-          }
-          if (id.includes('/lucide-react/')) {
-            return 'vendor-ui';
           }
           if (
             id.includes('/dexie/') ||

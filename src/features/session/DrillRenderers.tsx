@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 import type {
   ContrastClozeDrill,
   DrillTemplate,
@@ -6,8 +10,8 @@ import type {
   MicroTranslateDrill,
   MorphDrill,
   TileBuilderDrill,
-} from '../../content/schemas';
-import type { CheckResult, DiffToken, DrillAnswer } from '../../core/evaluator/checker';
+} from '@/content/schemas';
+import type { CheckResult, DiffToken, DrillAnswer } from '@/core/evaluator/checker';
 
 export interface HotkeyCommand {
   seq: number;
@@ -61,7 +65,7 @@ export function DiffPreview({ diff }: { diff: DiffToken[] }) {
           return (
             <span
               key={`${token.text}-${idx}`}
-              className="rounded-lg bg-[var(--surface-card)] px-2 py-1 text-xs font-medium text-[var(--text-primary)]"
+              className="rounded-lg bg-card px-2 py-1 text-xs font-medium text-foreground"
             >
               {token.text}
             </span>
@@ -71,7 +75,7 @@ export function DiffPreview({ diff }: { diff: DiffToken[] }) {
           return (
             <span
               key={`${token.text}-${idx}`}
-              className="rounded-lg border border-dashed border-[var(--success)] bg-[var(--success-soft)] px-2 py-1 text-xs font-semibold text-[var(--success-text)]"
+              className="rounded-lg border border-dashed border-[var(--success)] bg-[var(--success-soft)] px-2 py-1 text-xs font-semibold text-success-foreground"
               title="Пропущенное слово"
             >
               + {token.text}
@@ -81,7 +85,7 @@ export function DiffPreview({ diff }: { diff: DiffToken[] }) {
         return (
           <span
             key={`${token.text}-${idx}`}
-            className="rounded-lg bg-[var(--surface-card)] px-2 py-1 text-xs font-semibold text-[var(--danger-text)] line-through decoration-2"
+            className="rounded-lg bg-card px-2 py-1 text-xs font-semibold text-destructive-foreground line-through decoration-2"
             title="Лишнее слово"
           >
             {token.text}
@@ -123,45 +127,47 @@ function ContrastClozeRenderer({
 
   return (
     <div className="space-y-5">
-      <div
-        className={`surface-card rounded-2xl p-5 text-[19px] font-semibold leading-relaxed text-[var(--text-primary)] ${
-          isWrong ? 'animate-shake border-[var(--danger-border)]' : ''
-        }`}
+      <Card
+        className={cn(
+          'rounded-2xl p-5 text-[19px] font-semibold leading-relaxed text-foreground',
+          isWrong && 'animate-shake border-[var(--destructive-border)]'
+        )}
       >
-        {drill.sentenceBefore}{' '}
-        <span
-          className={`inline-block min-w-24 rounded-lg px-2.5 py-0.5 text-center underline decoration-2 underline-offset-4 transition-colors duration-150 ${
-            result
-              ? result.isCorrect
-                ? 'bg-[var(--success-soft)] text-[var(--success-text)] decoration-[var(--success)]'
-                : 'bg-[var(--danger-soft)] text-[var(--danger-text)] decoration-[var(--danger)]'
-              : 'bg-[var(--accent-soft)] text-[var(--accent-soft-text)] decoration-[var(--accent)]'
-          }`}
-        >
-          {selectedOpt ? selectedOpt.text : '___'}
-        </span>{' '}
-        {drill.sentenceAfter}
-      </div>
+        <div>
+          {drill.sentenceBefore}{' '}
+          <span
+            className={cn(
+              'inline-block min-w-24 rounded-lg px-2.5 py-0.5 text-center underline decoration-2 underline-offset-4 transition-colors duration-150',
+              result
+                ? result.isCorrect
+                  ? 'bg-[var(--success-soft)] text-success-foreground decoration-[var(--success)]'
+                  : 'bg-[var(--destructive-soft)] text-destructive-foreground decoration-destructive'
+                : 'bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] decoration-primary'
+            )}
+          >
+            {selectedOpt ? selectedOpt.text : '___'}
+          </span>{' '}
+          {drill.sentenceAfter}
+        </div>
+      </Card>
 
       <div className="space-y-2.5">
         {drill.options.map((option, idx) => {
           const isSelected = selectedId === option.id;
-          let classes =
-            'border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--text-primary)] hover:border-[var(--accent-border)]';
+          let classes = 'border-border bg-card text-foreground hover:border-[var(--primary-border)]';
           if (result) {
             if (option.isCorrect) {
               classes =
-                'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-text)]';
+                'border-[var(--success)] bg-[var(--success-soft)] text-success-foreground';
             } else if (isSelected) {
               classes =
-                'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger-text)]';
+                'border-destructive bg-[var(--destructive-soft)] text-destructive-foreground';
             } else {
-              classes =
-                'border-[var(--border-subtle)] bg-[var(--surface-subtle)]/60 text-[var(--text-muted)]';
+              classes = 'border-border bg-muted/60 text-muted-foreground';
             }
           } else if (isSelected) {
             classes =
-              'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]';
+              'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)]';
           }
 
           return (
@@ -170,14 +176,17 @@ function ContrastClozeRenderer({
               type="button"
               disabled={disabled}
               onClick={() => setSelectedId(option.id)}
-              className={`pressable flex min-h-13 w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left ${classes}`}
+              className={cn(
+                'pressable flex min-h-13 w-full flex-col justify-center rounded-2xl border px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                classes
+              )}
             >
               <div className="flex w-full items-center justify-between gap-2">
                 <span className="text-[15px] font-semibold">{option.text}</span>
                 {!result && idx < 4 && <KeyHint label={String(idx + 1)} />}
               </div>
               {result && (isSelected || option.isCorrect) && (
-                <span className="mt-1.5 text-xs font-normal leading-relaxed text-[var(--text-primary)]/90">
+                <span className="mt-1.5 text-xs font-normal leading-relaxed text-foreground/90">
                   {option.isCorrect && !isSelected
                     ? `Правильный вариант: ${option.explanationRu.replace(/^Верно!\s*/i, '')}`
                     : option.explanationRu}
@@ -189,16 +198,16 @@ function ContrastClozeRenderer({
       </div>
 
       {!result && (
-        <div className="sticky bottom-0 -mx-4 border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-          <button
-            type="button"
+        <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+          <Button
+            size="xl"
             disabled={!selectedId || disabled}
             onClick={() => selectedId && onSubmit({ type: 'contrast_cloze', optionId: selectedId })}
-            className="pressable btn-accent flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -236,17 +245,18 @@ function MorphDrillRenderer({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="surface-card rounded-2xl p-5">
-        <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <Card className="rounded-2xl p-5">
+        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {drill.instructionRu}
         </div>
-        <div className="mt-2 text-[19px] font-semibold leading-snug text-[var(--text-primary)]">
+        <div className="mt-2 text-[19px] font-semibold leading-snug text-foreground">
           {drill.sourceSentence}
         </div>
-      </div>
+      </Card>
 
-      <input
+      <Input
         type="text"
+        size="lg"
         value={text}
         disabled={disabled}
         onChange={(e) => setText(e.target.value)}
@@ -254,25 +264,24 @@ function MorphDrillRenderer({
         autoCapitalize="sentences"
         autoCorrect="off"
         spellCheck={false}
-        className={`min-h-13 w-full rounded-2xl border bg-[var(--surface-card)] px-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors duration-150 disabled:opacity-75 ${
-          isWrong
-            ? 'animate-shake border-[var(--danger)]'
-            : result?.isCorrect
-              ? 'border-[var(--success)]'
-              : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
-        }`}
+        className={cn(
+          'rounded-2xl bg-card px-1 [&_input]:min-h-13 [&_input]:px-3 [&_input]:text-base',
+          isWrong && 'animate-shake border-destructive',
+          result?.isCorrect && 'border-[var(--success)]'
+        )}
       />
 
       {!result && (
-        <div className="sticky bottom-0 -mx-4 border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-          <button
+        <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+          <Button
             type="submit"
+            size="xl"
             disabled={!text.trim() || disabled}
-            className="pressable btn-accent flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
-          </button>
+          </Button>
         </div>
       )}
     </form>
@@ -334,30 +343,31 @@ function TileBuilderRenderer({
   return (
     <div className="space-y-5">
       <div
-        className={`min-h-24 rounded-2xl border-2 border-dashed p-3.5 transition-colors duration-150 ${
+        className={cn(
+          'min-h-24 rounded-2xl border-2 border-dashed p-3.5 transition-colors duration-150',
           isWrong
-            ? 'animate-shake border-[var(--danger)] bg-[var(--danger-soft)]/50'
+            ? 'animate-shake border-destructive bg-[var(--destructive-soft)]/50'
             : result?.isCorrect
               ? 'border-[var(--success)] bg-[var(--success-soft)]/50'
-              : 'border-[var(--border-strong)] bg-[var(--surface-subtle)]/70'
-        }`}
+              : 'border-[var(--border-strong)] bg-muted/70'
+        )}
       >
         {selectedTiles.length === 0 ? (
-          <p className="py-5 text-center text-xs font-medium text-[var(--text-muted)]">
+          <p className="py-5 text-center text-xs font-medium text-muted-foreground">
             Нажимай на слова ниже, чтобы собрать фразу
           </p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {selectedTiles.map((tile) => (
-              <button
+              <Button
                 key={tile.key}
                 type="button"
                 disabled={disabled}
                 onClick={() => toggleSelect(tile.key)}
-                className="pressable animate-tile-in btn-accent min-h-11 rounded-xl px-3.5 text-[15px] font-semibold disabled:opacity-80"
+                className="pressable animate-tile-in min-h-11 rounded-xl px-3.5 text-[15px] font-semibold"
               >
                 {tile.text}
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -367,35 +377,38 @@ function TileBuilderRenderer({
         {pool.map((tile) => {
           const used = selectedKeys.includes(tile.key);
           return (
-            <button
+            <Button
               key={tile.key}
               type="button"
+              variant="outline"
               disabled={disabled || used}
               onClick={() => toggleSelect(tile.key)}
-              className={`pressable min-h-11 rounded-xl border px-3.5 text-[15px] font-semibold ${
-                used
-                  ? 'border-dashed border-[var(--border-subtle)] bg-[var(--surface-subtle)]/50 text-transparent opacity-50'
-                  : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--text-primary)] hover:border-[var(--accent)]'
-              }`}
+              className={cn(
+                'pressable min-h-11 rounded-xl px-3.5 text-[15px] font-semibold',
+                used && 'border-dashed bg-muted/50 text-transparent opacity-45'
+              )}
             >
               {tile.text}
-            </button>
+            </Button>
           );
         })}
       </div>
 
       {!result && (
-        <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-          <button
+        <div className="sticky bottom-0 -mx-4 flex gap-2 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+          <Button
             type="button"
+            variant="outline"
+            size="xl"
             disabled={selectedKeys.length === 0 || disabled}
             onClick={() => setSelectedKeys([])}
-            className="pressable min-h-13 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] px-4 text-sm font-semibold text-[var(--text-secondary)] disabled:opacity-40"
+            className="pressable min-h-13 rounded-2xl px-4 text-sm font-semibold"
           >
             Сброс
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            size="xl"
             disabled={selectedTiles.length === 0 || disabled}
             onClick={() =>
               onSubmit({
@@ -403,11 +416,11 @@ function TileBuilderRenderer({
                 tokens: selectedTiles.map((t) => t.text),
               })
             }
-            className="pressable btn-accent flex min-h-13 flex-1 items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="pressable min-h-13 flex-1 rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -453,30 +466,30 @@ function ErrorSpottingRenderer({
 
   return (
     <div className="space-y-5">
-      <div
-        className={`surface-card rounded-2xl p-5 ${
-          isWrong ? 'animate-shake border-[var(--danger-border)]' : ''
-        }`}
+      <Card
+        className={cn(
+          'rounded-2xl p-5',
+          isWrong && 'animate-shake border-[var(--destructive-border)]'
+        )}
       >
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Шаг 1 · нажми на слово с ошибкой
         </p>
         <div className="flex flex-wrap gap-2">
           {drill.tokens.map((token, idx) => {
             const isSelected = selectedIndex === idx;
             const isActualError = idx === drill.errorIndex;
-            let classes =
-              'border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--text-primary)] hover:border-[var(--accent)]';
+            let stateClasses = 'border-[var(--border-strong)] bg-background text-foreground hover:border-primary';
             if (result) {
               if (isActualError) {
-                classes =
-                  'border-[var(--success)] bg-[var(--success-soft)] text-[var(--success-text)]';
+                stateClasses =
+                  'border-[var(--success)] bg-[var(--success-soft)] text-success-foreground';
               } else if (isSelected) {
-                classes =
-                  'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger-text)]';
+                stateClasses =
+                  'border-destructive bg-[var(--destructive-soft)] text-destructive-foreground';
               }
             } else if (isSelected) {
-              classes = 'border-[var(--danger)] bg-[var(--danger)] text-[var(--danger-fg)]';
+              stateClasses = 'border-destructive bg-destructive text-[var(--destructive-solid-fg)]';
             }
 
             return (
@@ -485,38 +498,38 @@ function ErrorSpottingRenderer({
                 type="button"
                 disabled={disabled}
                 onClick={() => setSelectedIndex(idx)}
-                className={`pressable min-h-11 rounded-xl border px-3.5 text-base font-semibold ${classes}`}
+                className={cn(
+                  'pressable min-h-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  stateClasses
+                )}
               >
                 {token}
               </button>
             );
           })}
         </div>
-      </div>
+      </Card>
 
       {selectedIndex !== null && (
         <div className="animate-panel-in space-y-2.5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Шаг 2 · замена для «{drill.tokens[selectedIndex]}»
           </p>
           <div className="grid grid-cols-3 gap-2">
             {drill.correctionOptions.map((option, idx) => {
               const active = selectedCorrection === option;
               return (
-                <button
+                <Button
                   key={option}
                   type="button"
+                  variant={active ? 'default' : 'outline'}
                   disabled={disabled}
                   onClick={() => setSelectedCorrection(option)}
-                  className={`pressable flex min-h-12 items-center justify-center gap-1.5 rounded-xl border px-2 text-sm font-semibold ${
-                    active
-                      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                      : 'border-[var(--border-strong)] bg-[var(--surface-card)] text-[var(--text-primary)]'
-                  }`}
+                  className="pressable min-h-12 rounded-xl px-2 text-sm font-semibold"
                 >
                   <span className="truncate">{option}</span>
                   {!result && idx < 4 && <KeyHint label={String(idx + 1)} />}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -524,9 +537,10 @@ function ErrorSpottingRenderer({
       )}
 
       {!result && (
-        <div className="sticky bottom-0 -mx-4 border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-          <button
+        <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+          <Button
             type="button"
+            size="xl"
             disabled={selectedIndex === null || !selectedCorrection || disabled}
             onClick={() =>
               selectedIndex !== null &&
@@ -537,11 +551,11 @@ function ErrorSpottingRenderer({
                 correction: selectedCorrection,
               })
             }
-            className="pressable btn-accent flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
-          </button>
+          </Button>
         </div>
       )}
     </div>
@@ -579,17 +593,18 @@ function MicroTranslateRenderer({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="surface-card rounded-2xl p-5">
-        <div className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <Card className="rounded-2xl p-5">
+        <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           Переведи на английский
         </div>
-        <div className="mt-2 text-[19px] font-semibold leading-snug text-[var(--text-primary)]">
+        <div className="mt-2 text-[19px] font-semibold leading-snug text-foreground">
           {drill.sourceRu}
         </div>
-      </div>
+      </Card>
 
-      <input
+      <Input
         type="text"
+        size="lg"
         value={text}
         disabled={disabled}
         onChange={(e) => setText(e.target.value)}
@@ -597,25 +612,24 @@ function MicroTranslateRenderer({
         autoCapitalize="sentences"
         autoCorrect="off"
         spellCheck={false}
-        className={`min-h-13 w-full rounded-2xl border bg-[var(--surface-card)] px-4 text-base text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors duration-150 disabled:opacity-75 ${
-          isWrong
-            ? 'animate-shake border-[var(--danger)]'
-            : result?.isCorrect
-              ? 'border-[var(--success)]'
-              : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
-        }`}
+        className={cn(
+          'rounded-2xl bg-card px-1 [&_input]:min-h-13 [&_input]:px-3 [&_input]:text-base',
+          isWrong && 'animate-shake border-destructive',
+          result?.isCorrect && 'border-[var(--success)]'
+        )}
       />
 
       {!result && (
-        <div className="sticky bottom-0 -mx-4 border-t border-[var(--border-subtle)] bg-[var(--surface-canvas)]/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe">
-          <button
+        <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 pb-4 pt-3 backdrop-blur-md pb-safe sm:-mx-6 sm:px-6">
+          <Button
             type="submit"
+            size="xl"
             disabled={!text.trim() || disabled}
-            className="pressable btn-accent flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+            className="pressable min-h-13 w-full rounded-2xl text-[15px] font-semibold"
           >
             <span>Проверить</span>
             <KeyHint label="Enter" />
-          </button>
+          </Button>
         </div>
       )}
     </form>
