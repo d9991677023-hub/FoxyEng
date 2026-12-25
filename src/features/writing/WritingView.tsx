@@ -194,11 +194,19 @@ export function WritingView() {
           placeholder="Write 3–5 sentences in English…"
           className="rounded-2xl bg-card text-[15px] [&_textarea]:min-h-32 [&_textarea]:p-4 [&_textarea]:leading-relaxed"
         />
-        <div className="tabular-nums flex items-center justify-between px-1 text-xs text-muted-foreground">
-          <span className={cn(analysis.meetsMinWords && 'font-semibold text-success-foreground')}>
-            Слов: {analysis.wordCount} / {prompt.minWords}+ • Предложений: {analysis.sentenceCount}
-          </span>
-          <span>
+        <div className="tabular-nums flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span
+              className={cn(
+                'whitespace-nowrap',
+                analysis.meetsMinWords && 'font-semibold text-success-foreground'
+              )}
+            >
+              Слов: {analysis.wordCount} / {prompt.minWords}+
+            </span>
+            <span className="whitespace-nowrap">• Предл.: {analysis.sentenceCount}</span>
+          </div>
+          <span className="whitespace-nowrap">
             Маркеры: {analysis.foundMarkers.length} / {prompt.targetMarkers.length}
           </span>
         </div>

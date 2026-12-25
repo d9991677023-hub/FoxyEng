@@ -71,7 +71,7 @@ export function buildExternalCheckPrompt(
     : `Target grammar node ID: ${prompt.grammarNodeId}`;
 
   return [
-    'You are a concise, supportive English tutor helping a Russian-speaking learner (A2-B1).',
+    `You are a concise, supportive English tutor helping a Russian-speaking learner (${prompt.level}).`,
     'Review the student text below and respond strictly in valid JSON (no markdown commentary) with this schema:',
     '{ "correctedText": string, "naturalAlternative": string, "grammarScore": number (0-100), "targetGrammarUsed": boolean, "errors": [{ "original": string, "correction": string, "explanationRu": string, "category": "tense"|"grammar"|"article"|"preposition"|"word_choice"|"spelling" }], "summaryRu": string }',
     '',

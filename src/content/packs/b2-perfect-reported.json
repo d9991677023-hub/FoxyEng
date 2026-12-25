@@ -464,8 +464,8 @@
       "lexemeIds": ["pr-lex-colleague"],
       "difficulty": 2,
       "promptRu": "Найди ошибку со стативным глаголом.",
-      "tokens": ["I", "have", "been", "knowing", "her", "for", "five", "years."],
-      "errorIndex": 3,
+      "tokens": ["I", "have", "been knowing", "her", "for", "five", "years."],
+      "errorIndex": 2,
       "correctionOptions": ["known", "knew", "know"],
       "correctCorrection": "known",
       "correctionExplanations": {
@@ -497,16 +497,16 @@
       "grammarNodeId": "gram_b2_reported_speech_indirect",
       "lexemeIds": ["pr-lex-apologize"],
       "difficulty": 3,
-      "promptRu": "Найди лишнее слово в косвенном вопросе.",
-      "tokens": ["Do", "you", "know", "why", "did", "he", "apologize?"],
+      "promptRu": "Найди ошибку порядка слов в косвенном вопросе.",
+      "tokens": ["Do", "you", "know", "why", "did he apologize?"],
       "errorIndex": 4,
-      "correctionOptions": ["he", "has", "was"],
-      "correctCorrection": "he",
+      "correctionOptions": ["he apologized?", "he apologize?", "has he apologized?"],
+      "correctCorrection": "he apologized?",
       "correctionExplanations": {
-        "has": "В косвенном вопросе не нужна инверсия вспомогательного глагола перед подлежащим.",
-        "was": "Вспомогательный глагол перед he нарушает прямой порядок слов."
+        "he apologize?": "После исчезновения did глагол в Past Simple обязан принять форму прошедшего времени (apologized).",
+        "has he apologized?": "В косвенном вопросе нужен прямой порядок слов (подлежащее перед глаголом), без инверсии."
       },
-      "explanationRu": "В косвенном вопросе вспомогательный did убирается: Do you know why he apologized?"
+      "explanationRu": "В косвенном вопросе вспомогательный did убирается и сохраняется прямой порядок слов: Do you know why he apologized?"
     },
     {
       "id": "pr-trans-01",

@@ -36,8 +36,8 @@ describe('FSRS preview, interval formatting, and single-write override', () => {
     const mins = (m: number) => new Date(baseTime.getTime() + m * 60_000);
     const days = (d: number) => new Date(baseTime.getTime() + d * 86_400_000);
 
-    expect(formatIntervalRu(mins(1), baseTime)).toBe('меньше 10 мин');
-    expect(formatIntervalRu(mins(9), baseTime)).toBe('меньше 10 мин');
+    expect(formatIntervalRu(mins(1), baseTime)).toBe('< 10 мин');
+    expect(formatIntervalRu(mins(9), baseTime)).toBe('< 10 мин');
     expect(formatIntervalRu(mins(25), baseTime)).toBe('25 мин');
     expect(formatIntervalRu(days(1), baseTime)).toBe('1 дн');
     expect(formatIntervalRu(days(4), baseTime)).toBe('4 дн');

@@ -60,6 +60,7 @@ export interface BuildSessionInput {
   drills: DrillTemplate[];
   dialogues?: Dialogue[];
   lastSeenDialogueIds?: Record<string, string>;
+  drillLastSeenMap?: Record<string, string>;
   cards: StoredCard[];
   now?: Date;
   sessionLength?: SessionLength;
@@ -84,12 +85,47 @@ const DRILL_TYPE_ORDER: DrillType[] = [
   'micro_translate',
 ];
 
-function orderDrillsByTypeVariety(drills: DrillTemplate[]): DrillTemplate[] {
+export function buildDrillLastSeenMap(
+  reviewLogs: ReadonlyArray<{ drillId: string; reviewedAt: string }>
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const log of reviewLogs) {
+    const prev = map[log.drillId];
+    if (!prev || Date.parse(log.reviewedAt) > Date.parse(prev)) {
+      map[log.drillId] = log.reviewedAt;
+    }
+  }
+  return map;
+}
+
+function getLastSeenTimestamp(drillId: string, lastSeenMap?: Record<string, string>): number {
+  const raw = lastSeenMap?.[drillId];
+  if (!raw) return 0;
+  const parsed = Date.parse(raw);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function sortByLeastRecentlySeen(
+  drills: DrillTemplate[],
+  lastSeenMap?: Record<string, string>
+): DrillTemplate[] {
+  if (!lastSeenMap || Object.keys(lastSeenMap).length === 0) {
+    return drills;
+  }
+  return [...drills].sort(
+    (a, b) => getLastSeenTimestamp(a.id, lastSeenMap) - getLastSeenTimestamp(b.id, lastSeenMap)
+  );
+}
+
+function orderDrillsByTypeVariety(
+  drills: DrillTemplate[],
+  lastSeenMap?: Record<string, string>
+): DrillTemplate[] {
   const buckets = new Map<DrillType, DrillTemplate[]>();
   for (const type of DRILL_TYPE_ORDER) {
     buckets.set(type, []);
   }
-  for (const drill of drills) {
+  for (const drill of sortByLeastRecentlySeen(drills, lastSeenMap)) {
     buckets.get(drill.type)?.push(drill);
   }
 
@@ -139,7 +175,7 @@ export function selectSessionDialogue(
  * Собирает ежедневную сессию:
  * 1) FSRS-разминка (warmup)
  * 2) Микро-правило (micro_rule)
- * 3) Активный дрилл 5 типов (drill)
+ * 3) Активный дрилл 5 типов (drill) с ротацией по давности решения
  * 4) Повтор ошибок в хвосте (retry)
  * 5) Контекстный мини-диалог в финале (dialogue)
  */
@@ -152,12 +188,13 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
   const dueCards = selectDueCards(input.cards, now);
   const usedDrillIds = new Set<string>();
   const items: SessionItem[] = [];
+  const recencySortedDrills = sortByLeastRecentlySeen(input.drills, input.drillLastSeenMap);
 
   // 1) FSRS-разминка
   const warmupDrills: DrillTemplate[] = [];
   for (const card of dueCards) {
     if (warmupDrills.length >= maxWarmup) break;
-    const match = input.drills.find((d) => {
+    const match = recencySortedDrills.find((d) => {
       if (usedDrillIds.has(d.id)) return false;
       if (card.entityType === 'grammar') {
         return d.grammarNodeId === card.entityId;
@@ -196,9 +233,10 @@ export function buildDailySession(input: BuildSessionInput): BuiltSession {
     microRuleCount = 1;
   }
 
-  // 3) Основной дрилл
+  // 3) Основной дрилл (приоритет недавним/новым с сохранением разнообразия 5 типов)
   const remainingDrills = orderDrillsByTypeVariety(
-    input.drills.filter((d) => !usedDrillIds.has(d.id))
+    input.drills.filter((d) => !usedDrillIds.has(d.id)),
+    input.drillLastSeenMap
   ).slice(0, maxDrills);
 
   remainingDrills.forEach((drill, idx) => {

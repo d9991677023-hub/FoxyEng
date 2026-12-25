@@ -108,9 +108,9 @@ export function SheetPopup({
           {children}
           {showCloseButton && (
             <SheetPrimitive.Close
-              aria-label="Close"
+              aria-label="Закрыть"
               className="absolute end-2 top-2"
-              render={<Button size="icon" variant="ghost" />}
+              render={<Button size="icon-xl" variant="ghost" />}
               {...closeProps}
             >
               <XIcon />

@@ -146,4 +146,39 @@ describe('session builder and streak calculation', () => {
     ];
     expect(computeStreak(statsWithTwoDayGap, new Date('2026-12-25T12:00:00'))).toBe(2);
   });
+
+  it('rotates drills using drillLastSeenMap so consecutive sessions serve fresh drills', async () => {
+    const { buildDrillLastSeenMap } = await import('../src/core/session/builder');
+    const catalog = await loadPacks(['core-tenses-a2']);
+    const now = new Date('2026-12-25T10:00:00.000Z');
+    const first = buildDailySession({
+      grammarNodes: catalog.grammarNodes,
+      drills: catalog.drills,
+      cards: [],
+      now,
+      sessionLength: 'quick',
+    });
+    const firstDrillIds = first.items
+      .filter((i): i is Extract<typeof i, { drill: unknown }> => 'drill' in i)
+      .map((i) => i.drill.id);
+
+    const lastSeenMap = buildDrillLastSeenMap(
+      firstDrillIds.map((drillId) => ({ drillId, reviewedAt: now.toISOString() }))
+    );
+
+    const second = buildDailySession({
+      grammarNodes: catalog.grammarNodes,
+      drills: catalog.drills,
+      cards: [],
+      now: new Date(now.getTime() + 60_000),
+      sessionLength: 'quick',
+      drillLastSeenMap: lastSeenMap,
+    });
+    const secondDrillIds = second.items
+      .filter((i): i is Extract<typeof i, { drill: unknown }> => 'drill' in i)
+      .map((i) => i.drill.id);
+
+    expect(secondDrillIds.length).toBeGreaterThan(0);
+    expect(secondDrillIds.every((id) => !firstDrillIds.includes(id))).toBe(true);
+  });
 });

@@ -101,4 +101,29 @@ describe('irregular verbs trainer & FSRS updates', () => {
     expect(cardAfterRetry.reps).toBe(2);
     expect((await db.reviewLogs.toArray()).length).toBe(2);
   });
+
+  it('excludes non-V2/V3 examples from context mode and derives valid V2/V3 gaps cleanly', async () => {
+    const { loadPackById } = await import('../src/content/loader');
+    const corePack = await loadPackById('core-tenses-a2');
+    const coreVerbs = collectIrregularVerbs([corePack]);
+
+    const contextSession = buildVerbTrainingSession({
+      verbs: coreVerbs,
+      cards: [],
+      mode: 'context',
+      limit: 20,
+    });
+
+    // 'make' has example "He is making coffee right now." (Present Continuous) and must NOT appear as "make (___)"
+    expect(contextSession.some((p) => p.verb.v1 === 'make')).toBe(false);
+    for (const prompt of contextSession) {
+      expect(prompt.gapSentence).toContain('___');
+      expect(prompt.gapSentence).not.toMatch(/^\w+\s+\(___\)$/);
+    }
+
+    const buyPrompt = contextSession.find((p) => p.verb.v1 === 'buy');
+    expect(buyPrompt).toBeDefined();
+    expect(buyPrompt?.gapSentence).toBe('They ___ a new laptop yesterday.');
+    expect(checkVerbContextAnswer(buyPrompt!, 'bought').isCorrect).toBe(true);
+  });
 });

@@ -203,7 +203,7 @@ export function SettingsView() {
           {topMistakes.length > 0 && (
             <Card className="overflow-hidden rounded-2xl">
               <CardHeader className="px-4 py-3">
-                <CardTitle className="text-sm font-semibold">Частые ошибки (drillId)</CardTitle>
+                <CardTitle className="text-sm font-semibold">Частые ошибки</CardTitle>
               </CardHeader>
               <Separator />
               <ul className="divide-y divide-border text-xs">
@@ -246,7 +246,7 @@ export function SettingsView() {
                         className={cn(
                           'pressable flex h-auto min-h-13 flex-col items-center justify-center gap-1 rounded-xl text-xs font-semibold',
                           active &&
-                            'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)]'
+                            'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)] dark:border-primary dark:bg-[var(--primary-soft)] dark:hover:bg-[var(--primary-soft)]'
                         )}
                       >
                         <Icon className="h-4 w-4" />
@@ -303,7 +303,7 @@ export function SettingsView() {
                           className={cn(
                             'pressable flex h-auto min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-2 text-center',
                             active &&
-                              'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)]'
+                              'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)] dark:border-primary dark:bg-[var(--primary-soft)] dark:hover:bg-[var(--primary-soft)]'
                           )}
                         >
                           <span className="text-xs font-semibold leading-tight">

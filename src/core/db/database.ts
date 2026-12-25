@@ -78,7 +78,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   sessionLength: 'standard',
   iosInstallDismissed: false,
   lastBackupAt: null,
-  activePackIds: ['core-tenses-a2'],
+  activePackIds: ['core-tenses-a2', 'irregular-verbs-core'],
   audioAccent: 'en-US',
   audioRate: 1.0,
   autoPlayAudio: false,

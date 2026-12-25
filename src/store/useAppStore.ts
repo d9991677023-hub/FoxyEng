@@ -59,6 +59,7 @@ import {
 } from '../core/fsrs/scheduler';
 import {
   buildDailySession,
+  buildDrillLastSeenMap,
   buildMistakesSession,
   enqueueRetryItem,
   type SessionItem,
@@ -497,7 +498,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   togglePack: async (packId) => {
-    const { activePackIds, selectedGrammarId } = get();
+    const { activePackIds, selectedGrammarId, sessionDraft } = get();
     const exists = activePackIds.includes(packId);
     if (exists && activePackIds.length === 1) {
       return;
@@ -519,11 +520,17 @@ export const useAppStore = create<AppStore>((set, get) => ({
         selectedGrammarId && catalog.grammarById.has(selectedGrammarId)
           ? selectedGrammarId
           : null;
+      const nextSessionDraft =
+        sessionDraft && hydrateSessionItems(sessionDraft, catalog) ? sessionDraft : null;
+      if (sessionDraft && !nextSessionDraft) {
+        clearSessionDraft();
+      }
       set({
         catalog,
         activePackIds: savedPackIds,
         settings: updatedSettings,
         selectedGrammarId: nextSelectedGrammarId,
+        sessionDraft: nextSessionDraft,
         isSwitchingPacks: false,
       });
       await get().refreshData();
@@ -568,12 +575,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   startSession: (options) => {
-    const { catalog, cards, lastDialogueSeenMap, settings } = get();
+    const { catalog, cards, reviewLogs, lastDialogueSeenMap, settings } = get();
     const built = buildDailySession({
       grammarNodes: catalog.grammarNodes,
       drills: catalog.drills,
       dialogues: catalog.dialogues,
       lastSeenDialogueIds: lastDialogueSeenMap,
+      drillLastSeenMap: buildDrillLastSeenMap(reviewLogs),
       cards,
       sessionLength: settings.sessionLength,
       maxWarmup: options?.maxWarmup,

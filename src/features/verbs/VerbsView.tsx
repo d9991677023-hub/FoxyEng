@@ -23,6 +23,7 @@ import {
   collectIrregularVerbs,
   enqueueVerbRetry,
   filterVerbsByPattern,
+  hasContextGapExample,
   type VerbDrillPrompt,
   type VerbPatternFilter,
   type VerbTrainerMode,
@@ -65,6 +66,10 @@ export function VerbsView() {
 
   const allVerbs = useMemo(() => collectIrregularVerbs(packs), [packs]);
   const patternVerbs = useMemo(() => filterVerbsByPattern(allVerbs, pattern), [allVerbs, pattern]);
+  const trainableVerbsCount = useMemo(
+    () => (mode === 'context' ? patternVerbs.filter(hasContextGapExample).length : patternVerbs.length),
+    [mode, patternVerbs]
+  );
   const visibleVerbs = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return patternVerbs;
@@ -391,7 +396,7 @@ export function VerbsView() {
           <div>
             <h2 className="text-sm font-bold text-foreground">Быстрая тренировка</h2>
             <p className="tabular-nums text-xs text-muted-foreground">
-              Доступно глаголов: {patternVerbs.length} • серия по 8 шт.
+              Доступно глаголов: {trainableVerbsCount} • серия по {Math.min(8, Math.max(1, trainableVerbsCount))} шт.
             </p>
           </div>
 
@@ -411,9 +416,15 @@ export function VerbsView() {
             </TabsList>
           </Tabs>
 
+          {mode === 'context' && trainableVerbsCount === 0 && (
+            <p className="rounded-xl bg-muted px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+              Для выбранного фильтра нет контекстных примеров. Выбери «Все» или включи пак «Неправильные глаголы».
+            </p>
+          )}
+
           <Button
             size="lg"
-            disabled={patternVerbs.length === 0}
+            disabled={trainableVerbsCount === 0}
             onClick={startTraining}
             className="pressable min-h-12 w-full rounded-2xl text-sm font-semibold"
           >
@@ -424,7 +435,7 @@ export function VerbsView() {
       </Card>
 
       {/* Pattern filter pills */}
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="flex flex-wrap gap-1.5">
         {PATTERN_FILTERS.map((f) => (
           <Button
             key={f.id}
@@ -432,8 +443,9 @@ export function VerbsView() {
             variant={pattern === f.id ? 'default' : 'outline'}
             onClick={() => setPattern(f.id)}
             className={cn(
-              'pressable min-h-11 shrink-0 rounded-full px-4 text-xs font-semibold',
-              pattern === f.id && 'border-foreground bg-foreground text-background hover:bg-foreground/90'
+              'pressable min-h-11 shrink-0 rounded-full px-3.5 text-xs font-semibold',
+              pattern === f.id &&
+                'border-foreground bg-foreground text-background hover:bg-foreground/90 dark:bg-foreground dark:text-background'
             )}
           >
             {f.label}
@@ -449,7 +461,7 @@ export function VerbsView() {
           size="lg"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Найти глагол (V1, V2, V3 или перевод)…"
+          placeholder="Поиск: V1, V2, V3 или перевод…"
           className="rounded-2xl bg-card [&_input]:min-h-11 [&_input]:pl-9"
         />
       </label>

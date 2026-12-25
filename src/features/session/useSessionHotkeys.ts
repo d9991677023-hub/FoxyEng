@@ -5,6 +5,7 @@ interface UseSessionHotkeysParams {
   hasResult: boolean;
   isMicroRule: boolean;
   onSelectOptionNumber: (oneBasedIndex: number) => void;
+  onSelectRatingNumber?: (oneBasedIndex: number) => void;
   onCheckOrAdvance: () => void;
   onReplayAudio: () => void;
   onRevealHint: () => void;
@@ -24,12 +25,14 @@ function isTypingTarget(target: EventTarget | null): boolean {
 /**
  * Клавиатурная навигация внутри сессии (без горизонтальных свайпов).
  * Защищает текстовые поля от перехвата 1-4, R, H и предотвращает двойной Enter.
+ * После проверки ответа клавиши 1–4 выбирают оценку FSRS (Снова/Трудно/Хорошо/Легко).
  */
 export function useSessionHotkeys({
   enabled,
   hasResult,
   isMicroRule,
   onSelectOptionNumber,
+  onSelectRatingNumber,
   onCheckOrAdvance,
   onReplayAudio,
   onRevealHint,
@@ -54,7 +57,7 @@ export function useSessionHotkeys({
           onCheckOrAdvance();
           return;
         }
-        // Внутри <form> (morph_drill / micro_translate) браузер сам отправит submit;
+        // Внутри <form> (morph_drill / micro_translate) сам элемент управляет отправкой;
         // вне текстовых полей запускаем проверку вручную.
         if (!typing) {
           event.preventDefault();
@@ -68,10 +71,14 @@ export function useSessionHotkeys({
         return;
       }
 
-      if (!hasResult && !isMicroRule && ['1', '2', '3', '4'].includes(event.key)) {
+      if (!isMicroRule && ['1', '2', '3', '4'].includes(event.key)) {
         const index = Number(event.key);
         event.preventDefault();
-        onSelectOptionNumber(index);
+        if (hasResult) {
+          onSelectRatingNumber?.(index);
+        } else {
+          onSelectOptionNumber(index);
+        }
         return;
       }
 
@@ -95,6 +102,7 @@ export function useSessionHotkeys({
     hasResult,
     isMicroRule,
     onSelectOptionNumber,
+    onSelectRatingNumber,
     onCheckOrAdvance,
     onReplayAudio,
     onRevealHint,

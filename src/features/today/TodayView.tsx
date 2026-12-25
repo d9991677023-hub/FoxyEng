@@ -236,7 +236,7 @@ export function TodayView() {
         >
           <Play className="h-4 w-4 fill-current" />
           <span>
-            Начать сессию ({sessionDrillLabel} • {preset.shortLabelRu})
+            Начать сессию • {preset.shortLabelRu} ({sessionDrillLabel} дриллов)
           </span>
         </Button>
       </Card>

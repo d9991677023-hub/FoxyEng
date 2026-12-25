@@ -466,15 +466,15 @@
       "lexemeIds": ["b1_publish"],
       "difficulty": 2,
       "promptRu": "Найди типичную ошибку в части с if (First Conditional).",
-      "tokens": ["If", "she", "will", "publish", "it", "early,", "we", "will", "share", "it."],
+      "tokens": ["If", "she", "will publish", "it", "early,", "we", "will", "share", "it."],
       "errorIndex": 2,
-      "correctionOptions": ["publishes", "published", "would"],
+      "correctionOptions": ["publishes", "published", "would publish"],
       "correctCorrection": "publishes",
       "correctionExplanations": {
         "published": "Не подходит: published относится ко второму типу условия, а во второй части стоит will share.",
-        "would": "Не подходит: модальный глагол would также запрещён внутри if-части."
+        "would publish": "Не подходит: модальный глагол would также запрещён внутри if-части."
       },
-      "hintRu": "Замени лишний will после if на правильную форму Present Simple для she.",
+      "hintRu": "Замени will publish после if на форму Present Simple для she.",
       "explanationRu": "В if-части реального условия нельзя писать will — нужен Present Simple (publishes)."
     },
     {

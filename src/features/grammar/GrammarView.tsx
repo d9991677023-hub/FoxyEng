@@ -28,13 +28,13 @@ interface GrammarRuleCardProps {
 
 const SELF_REVIEW_CLASSES: Readonly<Record<ReviewRating, string>> = {
   again:
-    'border-[var(--destructive-border)] bg-[var(--destructive-soft)] text-destructive-foreground hover:bg-[var(--destructive-soft)]/80',
+    'border-[var(--destructive-border)] bg-[var(--destructive-soft)] text-destructive-foreground hover:bg-[var(--destructive-soft)]/80 dark:bg-[var(--destructive-soft)] dark:hover:bg-[var(--destructive-soft)]/80',
   hard:
-    'border-[var(--warning-border)] bg-[var(--warning-soft)] text-warning-foreground hover:bg-[var(--warning-soft)]/80',
+    'border-[var(--warning-border)] bg-[var(--warning-soft)] text-warning-foreground hover:bg-[var(--warning-soft)]/80 dark:bg-[var(--warning-soft)] dark:hover:bg-[var(--warning-soft)]/80',
   good:
-    'border-[var(--success-border)] bg-[var(--success-soft)] text-success-foreground hover:bg-[var(--success-soft)]/80',
+    'border-[var(--success-border)] bg-[var(--success-soft)] text-success-foreground hover:bg-[var(--success-soft)]/80 dark:bg-[var(--success-soft)] dark:hover:bg-[var(--success-soft)]/80',
   easy:
-    'border-[var(--info-border)] bg-[var(--info-soft)] text-info-foreground hover:bg-[var(--info-soft)]/80',
+    'border-[var(--info-border)] bg-[var(--info-soft)] text-info-foreground hover:bg-[var(--info-soft)]/80 dark:bg-[var(--info-soft)] dark:hover:bg-[var(--info-soft)]/80',
 };
 
 export function GrammarRuleCard({ node, showSelfReview = false }: GrammarRuleCardProps) {
@@ -373,7 +373,12 @@ export function GrammarView() {
                   active && 'border-[var(--primary-border)]'
                 )}
               >
-                <div className="flex items-start justify-between gap-3">
+                <label
+                  className={cn(
+                    'flex min-h-11 items-start justify-between gap-3',
+                    isSwitchingPacks || isLastActive ? 'cursor-default' : 'cursor-pointer'
+                  )}
+                >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <Badge
@@ -391,7 +396,7 @@ export function GrammarView() {
                       {pack.description}
                     </p>
                   </div>
-                  <div className="flex min-h-11 min-w-11 shrink-0 items-center justify-end">
+                  <div className="flex min-h-11 shrink-0 items-center justify-end pl-1">
                     <Switch
                       checked={active}
                       disabled={isSwitchingPacks || isLastActive}
@@ -399,7 +404,7 @@ export function GrammarView() {
                       onCheckedChange={() => void togglePack(pack.packId)}
                     />
                   </div>
-                </div>
+                </label>
 
                 {progress && (
                   <Progress value={progress.pct} className="mt-3 gap-1.5">

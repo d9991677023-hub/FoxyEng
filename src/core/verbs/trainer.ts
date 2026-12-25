@@ -61,6 +61,67 @@ export function inferVerbPattern(v1: string, v2: string, v3: string): VerbPatter
   return 'OTHER';
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Пробует аккуратно построить контекстный пропуск (___) из lexeme.exampleEn,
+ * ТОЛЬКО если в предложении действительно стоит V2 или V3 форма (а не Present Simple / -ing).
+ */
+function deriveContextExampleFromLexeme(
+  lexeme: Lexeme,
+  v2: string,
+  v3: string,
+  acceptedV2: readonly string[],
+  acceptedV3: readonly string[]
+): VerbContextExample[] {
+  const sentence = lexeme.exampleEn.trim();
+  if (!sentence) return [];
+
+  const lowerV1 = lexeme.lemma.toLowerCase();
+  const hasPerfectOrPassiveAux = /\b(have|has|had|'ve|'s|'d|am|is|are|was|were|been|be)\b/i.test(
+    sentence
+  );
+
+  // Сначала пробуем V3 в предложениях с have/has/had/be (Present Perfect / Passive)
+  if (hasPerfectOrPassiveAux) {
+    for (const form of acceptedV3) {
+      const re = new RegExp(`\\b(${escapeRegExp(form)})\\b`, 'i');
+      if (re.test(sentence)) {
+        return [
+          {
+            sentence,
+            gapSentence: sentence.replace(re, '___'),
+            expectedForm: v3,
+            translationRu: lexeme.exampleRu,
+            tense: 'v3',
+          },
+        ];
+      }
+    }
+  }
+
+  // Далее пробуем V2, если она отличается от V1 (чтобы не подменять Present Simple вроде "They drink...")
+  for (const form of acceptedV2) {
+    if (form.toLowerCase() === lowerV1) continue;
+    const re = new RegExp(`\\b(${escapeRegExp(form)})\\b`, 'i');
+    if (re.test(sentence)) {
+      return [
+        {
+          sentence,
+          gapSentence: sentence.replace(re, '___'),
+          expectedForm: v2,
+          translationRu: lexeme.exampleRu,
+          tense: 'v2',
+        },
+      ];
+    }
+  }
+
+  return [];
+}
+
 function toIrregularVerbItem(lexeme: Lexeme): IrregularVerbItem | null {
   if (lexeme.pos !== 'verb') return null;
   if (!lexeme.tags.includes('irregular') && !lexeme.verbPattern) return null;
@@ -72,13 +133,10 @@ function toIrregularVerbItem(lexeme: Lexeme): IrregularVerbItem | null {
   const acceptedV2 = lexeme.acceptedV2 && lexeme.acceptedV2.length > 0 ? lexeme.acceptedV2 : [v2];
   const acceptedV3 = lexeme.acceptedV3 && lexeme.acceptedV3.length > 0 ? lexeme.acceptedV3 : [v3];
 
-  const fallbackExamples: VerbContextExample[] = [
-    {
-      sentence: lexeme.exampleEn,
-      translationRu: lexeme.exampleRu,
-      tense: 'v2',
-    },
-  ];
+  const contextExamples =
+    lexeme.contextExamples && lexeme.contextExamples.length > 0
+      ? lexeme.contextExamples
+      : deriveContextExampleFromLexeme(lexeme, v2, v3, acceptedV2, acceptedV3);
 
   return {
     lexeme,
@@ -90,10 +148,7 @@ function toIrregularVerbItem(lexeme: Lexeme): IrregularVerbItem | null {
     pattern,
     ipa: lexeme.ipa ?? lexeme.transcription ?? '',
     collocations: lexeme.collocations ?? [],
-    contextExamples:
-      lexeme.contextExamples && lexeme.contextExamples.length > 0
-        ? lexeme.contextExamples
-        : fallbackExamples,
+    contextExamples,
     audioFormsKey: `verb-${lexeme.id}-forms`,
   };
 }
@@ -143,6 +198,10 @@ export function filterVerbsByPattern(
   return verbs.filter((v) => v.pattern === pattern);
 }
 
+export function hasContextGapExample(verb: IrregularVerbItem): boolean {
+  return verb.contextExamples.some((ex) => Boolean(ex.gapSentence && ex.expectedForm));
+}
+
 /**
  * Формирует серию из 8–10 неправильных глаголов с приоритетом due-карточек ts-fsrs.
  */
@@ -160,12 +219,7 @@ export function buildVerbTrainingSession(params: {
 
   let pool = filterVerbsByPattern(params.verbs, params.pattern ?? 'ALL');
   if (params.mode === 'context') {
-    const withGaps = pool.filter((v) =>
-      v.contextExamples.some((ex) => Boolean(ex.gapSentence && ex.expectedForm))
-    );
-    if (withGaps.length > 0) {
-      pool = withGaps;
-    }
+    pool = pool.filter(hasContextGapExample);
   }
 
   const prioritized = [...pool].sort((a, b) => {
@@ -181,17 +235,15 @@ export function buildVerbTrainingSession(params: {
 
   return prioritized.slice(0, limit).map((verb, idx) => {
     if (params.mode === 'context') {
-      const ex =
-        verb.contextExamples.find((e) => Boolean(e.gapSentence && e.expectedForm)) ??
-        verb.contextExamples[0];
+      const ex = verb.contextExamples.find((e) => Boolean(e.gapSentence && e.expectedForm))!;
       return {
         uid: `verb-ctx-${verb.lexeme.id}-${idx}`,
         verb,
         mode: 'context',
-        gapSentence: ex?.gapSentence ?? `${verb.v1} (___)`,
-        translationRu: ex?.translationRu ?? verb.lexeme.exampleRu,
-        expectedForm: ex?.expectedForm ?? (ex?.tense === 'v3' ? verb.v3 : verb.v2),
-        expectedTense: ex?.tense ?? 'v2',
+        gapSentence: ex.gapSentence!,
+        translationRu: ex.translationRu,
+        expectedForm: ex.expectedForm!,
+        expectedTense: ex.tense,
         isRetry: false,
       };
     }

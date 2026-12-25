@@ -159,7 +159,7 @@ export function formatIntervalRu(dueDate: Date, now: Date = new Date()): string 
   const diffMinutes = diffMs / (1000 * 60);
 
   if (diffMinutes < 10) {
-    return 'меньше 10 мин';
+    return '< 10 мин';
   }
   if (diffMinutes < 60) {
     return `${Math.round(diffMinutes)} мин`;

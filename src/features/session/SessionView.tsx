@@ -7,6 +7,7 @@ import {
   ArrowRight,
   RotateCcw,
   Info,
+  BookOpen,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ import { Card } from '@/components/ui/card';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
+import { Sheet, SheetHeader, SheetPanel, SheetPopup, SheetTitle } from '@/components/ui/sheet';
 import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
 import type { DrillTemplate, DrillType } from '@/content/schemas';
@@ -48,10 +50,11 @@ const DRILL_TYPE_LABELS: Record<DrillType, string> = {
 };
 
 const RATING_ACTIVE_CLASSES: Readonly<Record<ReviewRating, string>> = {
-  again: 'border-destructive bg-destructive text-[var(--destructive-solid-fg)] hover:bg-destructive/90',
-  hard: 'border-[var(--warning)] bg-[var(--warning)] text-[var(--warning-solid-fg)] hover:bg-[var(--warning)]/90',
-  good: 'border-[var(--success)] bg-[var(--success)] text-[var(--success-solid-fg)] hover:bg-[var(--success)]/90',
-  easy: 'border-[var(--info)] bg-[var(--info)] text-white hover:bg-[var(--info)]/90',
+  again:
+    'border-destructive bg-destructive text-[var(--destructive-solid-fg)] hover:bg-destructive/90 dark:bg-destructive dark:hover:bg-destructive/90',
+  hard: 'border-[var(--warning)] bg-[var(--warning)] text-[var(--warning-solid-fg)] hover:bg-[var(--warning)]/90 dark:bg-[var(--warning)] dark:hover:bg-[var(--warning)]/90',
+  good: 'border-[var(--success)] bg-[var(--success)] text-[var(--success-solid-fg)] hover:bg-[var(--success)]/90 dark:bg-[var(--success)] dark:hover:bg-[var(--success)]/90',
+  easy: 'border-[var(--info)] bg-[var(--info)] text-white hover:bg-[var(--info)]/90 dark:bg-[var(--info)] dark:text-[#071929] dark:hover:bg-[var(--info)]/90',
 };
 
 function getSpeakableText(drill: DrillTemplate): string {
@@ -76,6 +79,7 @@ function getSpeakableText(drill: DrillTemplate): string {
 
 export function SessionView() {
   const session = useAppStore((s) => s.session);
+  const grammarById = useAppStore((s) => s.catalog.grammarById);
   const audioAccent = useAppStore((s) => s.settings.audioAccent);
   const audioRate = useAppStore((s) => s.settings.audioRate);
   const revealHint = useAppStore((s) => s.revealHint);
@@ -88,14 +92,20 @@ export function SessionView() {
   const startMistakesSession = useAppStore((s) => s.startMistakesSession);
 
   const [hotkeyCommand, setHotkeyCommand] = useState<HotkeyCommand | null>(null);
+  const [ruleSheetOpen, setRuleSheetOpen] = useState(false);
 
   const currentItem = session && !session.completed ? session.items[session.currentIndex] : undefined;
   const isMicroRule = currentItem?.stage === 'micro_rule';
   const isDialogue = currentItem?.stage === 'dialogue';
   const hasResult = Boolean(session?.lastResult);
+  const currentDrillGrammarNode =
+    currentItem && currentItem.stage !== 'micro_rule' && currentItem.stage !== 'dialogue'
+      ? grammarById.get(currentItem.drill.grammarNodeId) ?? null
+      : null;
 
   useEffect(() => {
     setHotkeyCommand(null);
+    setRuleSheetOpen(false);
   }, [currentItem?.uid]);
 
   const handleReplayAudio = useCallback(() => {
@@ -119,6 +129,16 @@ export function SessionView() {
     setHotkeyCommand({ seq: Date.now() + Math.random(), kind: 'select_option', optionNumber: num });
   }, []);
 
+  const handleSelectRatingNumber = useCallback(
+    (num: number) => {
+      const rating = REVIEW_RATINGS[num - 1];
+      if (rating) {
+        selectPendingRating(rating);
+      }
+    },
+    [selectPendingRating]
+  );
+
   const handleCheckOrAdvance = useCallback(() => {
     if (!session || session.completed) return;
     if (isMicroRule || hasResult) {
@@ -141,10 +161,11 @@ export function SessionView() {
   }, [currentItem, revealHint]);
 
   useSessionHotkeys({
-    enabled: Boolean(session && !session.completed && !isDialogue),
+    enabled: Boolean(session && !session.completed && !isDialogue && !ruleSheetOpen),
     hasResult,
     isMicroRule,
     onSelectOptionNumber: handleSelectOptionNumber,
+    onSelectRatingNumber: handleSelectRatingNumber,
     onCheckOrAdvance: handleCheckOrAdvance,
     onReplayAudio: handleReplayAudio,
     onRevealHint: handleRevealHint,
@@ -288,20 +309,35 @@ export function SessionView() {
           {/* Prompt zone */}
           <div className="flex-1 space-y-5 pb-6">
             <div className="space-y-2.5 pt-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge
-                  variant={currentItem.stage === 'retry' ? 'error' : 'secondary'}
-                  className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                >
-                  {DRILL_TYPE_LABELS[currentItem.drill.type]}
-                </Badge>
-                {currentItem.isRetry && (
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Badge
-                    variant="warning"
+                    variant={currentItem.stage === 'retry' ? 'error' : 'secondary'}
                     className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                   >
-                    Повтор из хвоста
+                    {DRILL_TYPE_LABELS[currentItem.drill.type]}
                   </Badge>
+                  {currentItem.isRetry && (
+                    <Badge
+                      variant="warning"
+                      className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                    >
+                      Повтор из хвоста
+                    </Badge>
+                  )}
+                </div>
+
+                {currentDrillGrammarNode && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setRuleSheetOpen(true)}
+                    className="pressable -my-2 -mr-2 min-h-11 rounded-xl px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+                  >
+                    <BookOpen className="h-3.5 w-3.5 text-primary" />
+                    Правило
+                  </Button>
                 )}
               </div>
 
@@ -434,7 +470,7 @@ export function SessionView() {
                     )}
                   </div>
                   <div className="grid grid-cols-4 gap-1.5">
-                    {REVIEW_RATINGS.map((rating) => {
+                    {REVIEW_RATINGS.map((rating, idx) => {
                       const active = selectedRating === rating;
                       const intervalLabel = formatIntervalRu(
                         session.pendingIntervalPreview![rating],
@@ -450,11 +486,14 @@ export function SessionView() {
                             'pressable flex h-auto min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center',
                             active
                               ? RATING_ACTIVE_CLASSES[rating]
-                              : 'border-border bg-card text-foreground'
+                              : 'border-border bg-card text-foreground dark:bg-card dark:hover:bg-card/85'
                           )}
                         >
-                          <span className="text-xs font-semibold leading-tight">
-                            {RATING_LABELS_RU[rating]}
+                          <span className="flex items-center gap-1 text-xs font-semibold leading-tight">
+                            <span>{RATING_LABELS_RU[rating]}</span>
+                            <kbd className="hidden rounded border border-current/25 bg-black/5 px-1 py-0.2 font-sans text-[9px] font-semibold leading-none opacity-75 sm:inline-flex dark:bg-white/10">
+                              {idx + 1}
+                            </kbd>
                           </span>
                           <span className="tabular-nums text-[11px] font-normal leading-tight opacity-85">
                             {intervalLabel}
@@ -484,6 +523,20 @@ export function SessionView() {
                 </kbd>
               </Button>
             </div>
+          )}
+
+          {/* Quick in-session Grammar Rule Sheet */}
+          {currentDrillGrammarNode && (
+            <Sheet open={ruleSheetOpen} onOpenChange={setRuleSheetOpen}>
+              <SheetPopup side="bottom" className="max-h-[85dvh] rounded-t-3xl">
+                <SheetHeader className="pb-2 pr-14">
+                  <SheetTitle className="text-base">Подсказка по правилу</SheetTitle>
+                </SheetHeader>
+                <SheetPanel className="px-4 pb-6 pt-2 sm:px-6">
+                  <GrammarRuleCard node={currentDrillGrammarNode} />
+                </SheetPanel>
+              </SheetPopup>
+            </Sheet>
           )}
         </div>
       )}

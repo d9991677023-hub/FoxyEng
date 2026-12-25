@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import type {
   ContrastClozeDrill,
@@ -110,11 +110,14 @@ function ContrastClozeRenderer({
   onSubmit: (answer: DrillAnswer) => void;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const lastHandledSeqRef = useRef<number>(0);
   const selectedOpt = drill.options.find((o) => o.id === selectedId);
   const isWrong = Boolean(result && !result.isCorrect);
 
   useEffect(() => {
-    if (!hotkeyCommand || disabled) return;
+    if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
+    lastHandledSeqRef.current = hotkeyCommand.seq;
+    if (disabled) return;
     if (hotkeyCommand.kind === 'select_option' && hotkeyCommand.optionNumber) {
       const target = drill.options[hotkeyCommand.optionNumber - 1];
       if (target) {
@@ -228,10 +231,13 @@ function MorphDrillRenderer({
   onSubmit: (answer: DrillAnswer) => void;
 }) {
   const [text, setText] = useState('');
+  const lastHandledSeqRef = useRef<number>(0);
   const isWrong = Boolean(result && !result.isCorrect);
 
   useEffect(() => {
-    if (!hotkeyCommand || disabled) return;
+    if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
+    lastHandledSeqRef.current = hotkeyCommand.seq;
+    if (disabled) return;
     if (hotkeyCommand.kind === 'submit' && text.trim()) {
       onSubmit({ type: 'morph_drill', text });
     }
@@ -241,6 +247,16 @@ function MorphDrillRenderer({
     e.preventDefault();
     if (!text.trim() || disabled) return;
     onSubmit({ type: 'morph_drill', text });
+  };
+
+  const handleTextareaKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat && text.trim() && !disabled) {
+        onSubmit({ type: 'morph_drill', text });
+      }
+    }
   };
 
   return (
@@ -254,18 +270,18 @@ function MorphDrillRenderer({
         </div>
       </Card>
 
-      <Input
-        type="text"
-        size="lg"
+      <Textarea
+        rows={2}
         value={text}
         disabled={disabled}
         onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleTextareaKeyDown}
         placeholder="Напиши преобразованное предложение…"
         autoCapitalize="sentences"
         autoCorrect="off"
         spellCheck={false}
         className={cn(
-          'rounded-2xl bg-card px-1 [&_input]:min-h-13 [&_input]:px-3 [&_input]:text-base',
+          'rounded-2xl bg-card [&_textarea]:min-h-16 [&_textarea]:px-3.5 [&_textarea]:py-3 [&_textarea]:text-base [&_textarea]:leading-snug',
           isWrong && 'animate-shake border-destructive',
           result?.isCorrect && 'border-[var(--success)]'
         )}
@@ -317,6 +333,7 @@ function TileBuilderRenderer({
   );
 
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+  const lastHandledSeqRef = useRef<number>(0);
   const isWrong = Boolean(result && !result.isCorrect);
 
   const selectedTiles = selectedKeys
@@ -324,7 +341,9 @@ function TileBuilderRenderer({
     .filter((p): p is { key: string; text: string } => Boolean(p));
 
   useEffect(() => {
-    if (!hotkeyCommand || disabled) return;
+    if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
+    lastHandledSeqRef.current = hotkeyCommand.seq;
+    if (disabled) return;
     if (hotkeyCommand.kind === 'submit' && selectedTiles.length > 0) {
       onSubmit({
         type: 'tile_builder',
@@ -364,7 +383,7 @@ function TileBuilderRenderer({
                 type="button"
                 disabled={disabled}
                 onClick={() => toggleSelect(tile.key)}
-                className="pressable animate-tile-in min-h-11 rounded-xl px-3.5 text-[15px] font-semibold"
+                className="pressable animate-tile-in min-h-11 min-w-11 rounded-xl px-3.5 text-[15px] font-semibold"
               >
                 {tile.text}
               </Button>
@@ -384,7 +403,7 @@ function TileBuilderRenderer({
               disabled={disabled || used}
               onClick={() => toggleSelect(tile.key)}
               className={cn(
-                'pressable min-h-11 rounded-xl px-3.5 text-[15px] font-semibold',
+                'pressable min-h-11 min-w-11 rounded-xl px-3.5 text-[15px] font-semibold',
                 used && 'border-dashed bg-muted/50 text-transparent opacity-45'
               )}
             >
@@ -442,10 +461,13 @@ function ErrorSpottingRenderer({
 }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [selectedCorrection, setSelectedCorrection] = useState<string | null>(null);
+  const lastHandledSeqRef = useRef<number>(0);
   const isWrong = Boolean(result && !result.isCorrect);
 
   useEffect(() => {
-    if (!hotkeyCommand || disabled) return;
+    if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
+    lastHandledSeqRef.current = hotkeyCommand.seq;
+    if (disabled) return;
     if (
       hotkeyCommand.kind === 'select_option' &&
       hotkeyCommand.optionNumber &&
@@ -473,7 +495,7 @@ function ErrorSpottingRenderer({
         )}
       >
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Шаг 1 · нажми на слово с ошибкой
+          Шаг 1 · нажми на фрагмент с ошибкой
         </p>
         <div className="flex flex-wrap gap-2">
           {drill.tokens.map((token, idx) => {
@@ -499,7 +521,7 @@ function ErrorSpottingRenderer({
                 disabled={disabled}
                 onClick={() => setSelectedIndex(idx)}
                 className={cn(
-                  'pressable min-h-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'pressable min-h-11 min-w-11 rounded-xl border px-3.5 text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   stateClasses
                 )}
               >
@@ -576,10 +598,13 @@ function MicroTranslateRenderer({
   onSubmit: (answer: DrillAnswer) => void;
 }) {
   const [text, setText] = useState('');
+  const lastHandledSeqRef = useRef<number>(0);
   const isWrong = Boolean(result && !result.isCorrect);
 
   useEffect(() => {
-    if (!hotkeyCommand || disabled) return;
+    if (!hotkeyCommand || hotkeyCommand.seq === lastHandledSeqRef.current) return;
+    lastHandledSeqRef.current = hotkeyCommand.seq;
+    if (disabled) return;
     if (hotkeyCommand.kind === 'submit' && text.trim()) {
       onSubmit({ type: 'micro_translate', text });
     }
@@ -589,6 +614,16 @@ function MicroTranslateRenderer({
     e.preventDefault();
     if (!text.trim() || disabled) return;
     onSubmit({ type: 'micro_translate', text });
+  };
+
+  const handleTextareaKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat && text.trim() && !disabled) {
+        onSubmit({ type: 'micro_translate', text });
+      }
+    }
   };
 
   return (
@@ -602,18 +637,18 @@ function MicroTranslateRenderer({
         </div>
       </Card>
 
-      <Input
-        type="text"
-        size="lg"
+      <Textarea
+        rows={2}
         value={text}
         disabled={disabled}
         onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleTextareaKeyDown}
         placeholder="Введи перевод на английском…"
         autoCapitalize="sentences"
         autoCorrect="off"
         spellCheck={false}
         className={cn(
-          'rounded-2xl bg-card px-1 [&_input]:min-h-13 [&_input]:px-3 [&_input]:text-base',
+          'rounded-2xl bg-card [&_textarea]:min-h-16 [&_textarea]:px-3.5 [&_textarea]:py-3 [&_textarea]:text-base [&_textarea]:leading-snug',
           isWrong && 'animate-shake border-destructive',
           result?.isCorrect && 'border-[var(--success)]'
         )}
