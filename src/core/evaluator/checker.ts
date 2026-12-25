@@ -1,5 +1,10 @@
 import type { DrillTemplate } from '../../content/schemas';
-import { areAnswersEquivalent, tokenizeWords } from './normalizer';
+import {
+  areAnswersEquivalent,
+  findMissingApostropheHint,
+  normalizeAnswer,
+  tokenizeSurfaceWords,
+} from './normalizer';
 
 export type DiffStatus = 'equal' | 'missing' | 'extra' | 'wrong';
 
@@ -20,19 +25,34 @@ export interface CheckResult {
   expectedDisplay: string;
   userDisplay: string;
   feedbackRu: string;
+  softWarningRu?: string;
   diff?: DiffToken[];
   selectedOptionExplanationRu?: string;
 }
 
+function buildSoftApostropheWarning(userInput: string): string | undefined {
+  const suggested = findMissingApostropheHint(userInput);
+  if (!suggested) return undefined;
+  return `Засчитано! В письменной речи не забывайте апостроф: ${suggested}`;
+}
+
+function surfacePairMatches(left: string, right: string): boolean {
+  const normLeft = normalizeAnswer(left);
+  const normRight = normalizeAnswer(right);
+  return normLeft.length > 0 && normLeft === normRight;
+}
+
 /**
- * Строит пословный diff на основе LCS между ответом пользователя и эталоном.
- * - equal: слово совпало
+ * Строит естественный пословный diff на основе LCS между ответом пользователя и эталоном.
+ * Совпавшие сокращения (например, `didn't` == `didn’t` == `did not` == `didnt`)
+ * остаются в естественной форме эталона (`didn't`) и НЕ разворачиваются в `+ did + not`.
+ * - equal: слово или сокращение совпало
  * - missing: слово пропущено (есть в эталоне, нет в ответе)
- * - extra: лишнее слово (есть в ответе, нет в эталоне)
+ * - extra: лишнее/неверное слово (есть в ответе, нет в эталоне)
  */
 export function buildWordDiff(actualText: string, expectedText: string): DiffToken[] {
-  const actual = tokenizeWords(actualText);
-  const expected = tokenizeWords(expectedText);
+  const actual = tokenizeSurfaceWords(actualText);
+  const expected = tokenizeSurfaceWords(expectedText);
 
   const m = actual.length;
   const n = expected.length;
@@ -46,11 +66,26 @@ export function buildWordDiff(actualText: string, expectedText: string): DiffTok
     const nextRow = dp[i + 1];
     if (!row || !nextRow) continue;
     for (let j = n - 1; j >= 0; j--) {
-      if (actual[i] === expected[j]) {
-        row[j] = (nextRow[j + 1] ?? 0) + 1;
-      } else {
-        row[j] = Math.max(nextRow[j] ?? 0, row[j + 1] ?? 0);
+      const actWord = actual[i] ?? '';
+      const expWord = expected[j] ?? '';
+      let best = Math.max(nextRow[j] ?? 0, row[j + 1] ?? 0);
+
+      if (surfacePairMatches(actWord, expWord)) {
+        best = Math.max(best, (nextRow[j + 1] ?? 0) + 1);
       }
+      if (i + 1 < m) {
+        const actPair = `${actWord} ${actual[i + 1] ?? ''}`;
+        if (areAnswersEquivalent(actPair, expWord)) {
+          best = Math.max(best, (dp[i + 2]?.[j + 1] ?? 0) + 1);
+        }
+      }
+      if (j + 1 < n) {
+        const expPair = `${expWord} ${expected[j + 1] ?? ''}`;
+        if (areAnswersEquivalent(actWord, expPair)) {
+          best = Math.max(best, (nextRow[j + 2] ?? 0) + 1);
+        }
+      }
+      row[j] = best;
     }
   }
 
@@ -63,16 +98,46 @@ export function buildWordDiff(actualText: string, expectedText: string): DiffTok
     const expWord = expected[j];
     if (actWord === undefined || expWord === undefined) break;
 
-    if (actWord === expWord) {
+    if (surfacePairMatches(actWord, expWord)) {
       diff.push({ text: expWord, status: 'equal' });
-      i++;
-      j++;
-    } else if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
+      i += 1;
+      j += 1;
+      continue;
+    }
+
+    if (i + 1 < m) {
+      const actPair = `${actWord} ${actual[i + 1] ?? ''}`;
+      if (
+        areAnswersEquivalent(actPair, expWord) &&
+        (dp[i + 2]?.[j + 1] ?? 0) + 1 === (dp[i]?.[j] ?? 0)
+      ) {
+        diff.push({ text: expWord, status: 'equal' });
+        i += 2;
+        j += 1;
+        continue;
+      }
+    }
+
+    if (j + 1 < n) {
+      const expPair = `${expWord} ${expected[j + 1] ?? ''}`;
+      if (
+        areAnswersEquivalent(actWord, expPair) &&
+        (dp[i + 1]?.[j + 2] ?? 0) + 1 === (dp[i]?.[j] ?? 0)
+      ) {
+        diff.push({ text: expWord, status: 'equal' });
+        diff.push({ text: expected[j + 1] ?? '', status: 'equal' });
+        i += 1;
+        j += 2;
+        continue;
+      }
+    }
+
+    if ((dp[i + 1]?.[j] ?? 0) >= (dp[i]?.[j + 1] ?? 0)) {
       diff.push({ text: actWord, status: 'extra' });
-      i++;
+      i += 1;
     } else {
       diff.push({ text: expWord, status: 'missing' });
-      j++;
+      j += 1;
     }
   }
 
@@ -81,7 +146,7 @@ export function buildWordDiff(actualText: string, expectedText: string): DiffTok
     if (actWord !== undefined) {
       diff.push({ text: actWord, status: 'extra' });
     }
-    i++;
+    i += 1;
   }
 
   while (j < n) {
@@ -89,7 +154,7 @@ export function buildWordDiff(actualText: string, expectedText: string): DiffTok
     if (expWord !== undefined) {
       diff.push({ text: expWord, status: 'missing' });
     }
-    j++;
+    j += 1;
   }
 
   return diff;
@@ -132,9 +197,7 @@ export function checkDrillAnswer(drill: DrillTemplate, answer: DrillAnswer): Che
         expectedDisplay: correctOption?.text ?? '',
         userDisplay: selectedOption?.text ?? '',
         selectedOptionExplanationRu: selectedOption?.explanationRu,
-        feedbackRu: isCorrect
-          ? selectedOption?.explanationRu ?? drill.explanationRu
-          : selectedOption?.explanationRu ?? drill.explanationRu,
+        feedbackRu: selectedOption?.explanationRu ?? drill.explanationRu,
       };
     }
 
@@ -149,6 +212,7 @@ export function checkDrillAnswer(drill: DrillTemplate, answer: DrillAnswer): Che
           expectedDisplay: drill.canonicalAnswer,
           userDisplay: morphAnswer.text.trim(),
           feedbackRu: drill.explanationRu,
+          softWarningRu: buildSoftApostropheWarning(morphAnswer.text),
         };
       }
       const closest = findClosestAcceptedAnswer(
@@ -218,6 +282,7 @@ export function checkDrillAnswer(drill: DrillTemplate, answer: DrillAnswer): Che
           expectedDisplay: drill.canonicalAnswer,
           userDisplay: transAnswer.text.trim(),
           feedbackRu: drill.explanationRu,
+          softWarningRu: buildSoftApostropheWarning(transAnswer.text),
         };
       }
       const closest = findClosestAcceptedAnswer(
@@ -242,7 +307,7 @@ export type DialogueGapAnswer =
 
 /**
  * Проверяет ответ в интерактивной реплике мини-диалога (choice / input)
- * с переиспользованием normalizer и пословного diff.
+ * с переиспользованием normalizer и естественного пословного diff.
  */
 export function checkDialogueGap(
   gap: import('../../content/schemas').DialogueGap,
@@ -276,6 +341,7 @@ export function checkDialogueGap(
       expectedDisplay: gap.canonicalAnswer,
       userDisplay: inputAnswer.text.trim(),
       feedbackRu: gap.explanationRu,
+      softWarningRu: buildSoftApostropheWarning(inputAnswer.text),
     };
   }
 

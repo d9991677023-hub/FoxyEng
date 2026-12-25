@@ -10,6 +10,10 @@ import {
   Loader2,
   PenLine,
   ArrowRightLeft,
+  Snowflake,
+  RotateCcw,
+  Share,
+  PlusSquare,
 } from 'lucide-react';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -18,14 +22,20 @@ import { Card, CardHeader, CardPanel, CardTitle } from '@/components/ui/card';
 import { Progress, ProgressTrack, ProgressIndicator } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Mascot } from '@/components/Mascot';
+import { detectBrowserIosInstallEligible } from '@/core/pwa/iosInstall';
+import { SESSION_LENGTH_PRESETS } from '@/core/session/builder';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 
 export function TodayView() {
   const streak = useAppStore((s) => s.streak);
+  const streakStatus = useAppStore((s) => s.streakStatus);
   const dueCardsCount = useAppStore((s) => s.dueCardsCount);
   const todayCompletedDrills = useAppStore((s) => s.todayCompletedDrills);
   const dailyGoal = useAppStore((s) => s.settings.dailyGoal);
+  const sessionLength = useAppStore((s) => s.settings.sessionLength);
+  const iosInstallDismissed = useAppStore((s) => s.settings.iosInstallDismissed);
+  const sessionDraft = useAppStore((s) => s.sessionDraft);
   const grammarNodesCount = useAppStore((s) => s.catalog.grammarNodes.length);
   const lexemesCount = useAppStore((s) => s.catalog.lexemes.length);
   const drillsCount = useAppStore((s) => s.catalog.drills.length);
@@ -34,6 +44,9 @@ export function TodayView() {
   const isSwitchingPacks = useAppStore((s) => s.isSwitchingPacks);
   const backupReminder = useAppStore((s) => s.backupReminder);
   const startSession = useAppStore((s) => s.startSession);
+  const resumeSessionDraft = useAppStore((s) => s.resumeSessionDraft);
+  const discardSessionDraft = useAppStore((s) => s.discardSessionDraft);
+  const dismissIosInstall = useAppStore((s) => s.dismissIosInstall);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const openVerbsTrainer = useAppStore((s) => s.openVerbsTrainer);
   const openWriting = useAppStore((s) => s.openWriting);
@@ -42,7 +55,11 @@ export function TodayView() {
 
   const goalPct = Math.min(100, Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100));
   const goalReached = todayCompletedDrills >= dailyGoal;
-  const sessionDrillLabel = Math.min(drillsCount, 10);
+  const preset = SESSION_LENGTH_PRESETS[sessionLength];
+  const sessionDrillLabel = Math.min(drillsCount, preset.targetTotal);
+  const showIosInstallHint = detectBrowserIosInstallEligible(iosInstallDismissed);
+  const draftStepNumber = sessionDraft ? sessionDraft.currentIndex + 1 : 0;
+  const draftTotalSteps = sessionDraft ? sessionDraft.items.length : 0;
 
   return (
     <div className="space-y-4">
@@ -71,6 +88,86 @@ export function TodayView() {
         </Alert>
       )}
 
+      {/* iOS Safari Install Hint */}
+      {showIosInstallHint && (
+        <Alert variant="info" className="animate-panel-in rounded-2xl">
+          <Share className="h-4 w-4" />
+          <AlertTitle className="text-xs font-semibold">
+            Установи FoxyEng на экран «Домой»
+          </AlertTitle>
+          <AlertDescription className="space-y-1.5 text-[11px]">
+            <ol className="space-y-1 text-foreground/90">
+              <li className="flex items-center gap-1.5">
+                <span className="tabular-nums inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--info-soft)] text-[10px] font-bold text-info-foreground">
+                  1
+                </span>
+                <span>
+                  Нажми <strong className="font-semibold">«Поделиться»</strong> внизу Safari
+                </span>
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="tabular-nums inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--info-soft)] text-[10px] font-bold text-info-foreground">
+                  2
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  Выбери <PlusSquare className="h-3 w-3 text-info-foreground" />{' '}
+                  <strong className="font-semibold">«На экран Домой»</strong>
+                </span>
+              </li>
+            </ol>
+            <div className="pt-1">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void dismissIosInstall()}
+                className="pressable min-h-11 rounded-xl bg-card px-3.5 text-xs font-semibold"
+              >
+                Понятно, скрыть
+              </Button>
+            </div>
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {/* Interrupted session recovery card */}
+      {sessionDraft && (
+        <Card className="animate-panel-in rounded-2xl border-[var(--primary-border)] bg-[var(--primary-soft)]/60 p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-sm font-semibold text-foreground">
+                Продолжить прерванную сессию
+              </div>
+              <p className="tabular-nums mt-0.5 text-xs text-muted-foreground">
+                Шаг {draftStepNumber} из {draftTotalSteps}
+                {sessionDraft.mode === 'mistakes' ? ' • работа над ошибками' : ' • ежедневная сессия'}
+              </p>
+            </div>
+            <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button
+              size="lg"
+              onClick={resumeSessionDraft}
+              className="pressable min-h-11 rounded-xl text-xs font-semibold"
+            >
+              <Play className="h-3.5 w-3.5 fill-current" />
+              Продолжить
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => {
+                discardSessionDraft();
+                startSession();
+              }}
+              className="pressable min-h-11 rounded-xl bg-card text-xs font-semibold"
+            >
+              Начать заново
+            </Button>
+          </div>
+        </Card>
+      )}
+
       {/* Editorial Hero Card */}
       <Card className="rounded-3xl p-5">
         <div className="flex items-center justify-between gap-3">
@@ -85,19 +182,30 @@ export function TodayView() {
                   : 'Разминка, правило, дрилл 5 типов и диалог'}
               </p>
             </div>
-            <Badge
-              variant="secondary"
-              size="lg"
-              className="gap-1.5 rounded-2xl px-3 py-1.5 h-auto"
-            >
-              <Flame className="h-4 w-4 text-primary" strokeWidth={2.2} />
-              <span className="tabular-nums text-base font-bold leading-none text-foreground">
-                {streak}
-              </span>
-              <span className="text-xs font-medium leading-none text-muted-foreground">
-                дн. подряд
-              </span>
-            </Badge>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Badge
+                variant="secondary"
+                size="lg"
+                className="h-auto gap-1.5 rounded-2xl px-3 py-1.5"
+              >
+                <Flame className="h-4 w-4 text-primary" strokeWidth={2.2} />
+                <span className="tabular-nums text-base font-bold leading-none text-foreground">
+                  {streak}
+                </span>
+                <span className="text-xs font-medium leading-none text-muted-foreground">
+                  дн. подряд
+                </span>
+              </Badge>
+
+              <Badge
+                variant={streakStatus.freezeUsedThisWeek ? 'warning' : 'info'}
+                size="default"
+                className="h-auto gap-1 rounded-2xl px-2.5 py-1 text-[11px] font-semibold"
+              >
+                <Snowflake className="h-3 w-3" />
+                {streakStatus.freezeUsedThisWeek ? 'Заморозка использована' : '1 заморозка'}
+              </Badge>
+            </div>
           </div>
 
           <Mascot
@@ -127,7 +235,9 @@ export function TodayView() {
           className="pressable mt-5 min-h-13 w-full rounded-2xl text-[15px] font-semibold"
         >
           <Play className="h-4 w-4 fill-current" />
-          Начать сессию ({sessionDrillLabel})
+          <span>
+            Начать сессию ({sessionDrillLabel} • {preset.shortLabelRu})
+          </span>
         </Button>
       </Card>
 

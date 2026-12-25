@@ -54,22 +54,72 @@ const CONTRACTION_MAP: ReadonlyArray<readonly [RegExp, string]> = [
   [/\blet's\b/g, 'let us'],
 ];
 
+/**
+ * Безопасный белый список сокращений без апострофа (для удобного ввода с телефона).
+ * Строго НЕ включает слова, совпадающие с обычной лексикой:
+ * its, ill, well, were, hell, shed, id, wed.
+ */
+const APOSTROPHE_FREE_ENTRIES: ReadonlyArray<{
+  pattern: RegExp;
+  withApostrophe: string;
+  expanded: string;
+}> = [
+  // Отрицания
+  { pattern: /\bdont\b/g, withApostrophe: "don't", expanded: 'do not' },
+  { pattern: /\bdoesnt\b/g, withApostrophe: "doesn't", expanded: 'does not' },
+  { pattern: /\bdidnt\b/g, withApostrophe: "didn't", expanded: 'did not' },
+  { pattern: /\bhavent\b/g, withApostrophe: "haven't", expanded: 'have not' },
+  { pattern: /\bhasnt\b/g, withApostrophe: "hasn't", expanded: 'has not' },
+  { pattern: /\bhadnt\b/g, withApostrophe: "hadn't", expanded: 'had not' },
+  { pattern: /\bisnt\b/g, withApostrophe: "isn't", expanded: 'is not' },
+  { pattern: /\barent\b/g, withApostrophe: "aren't", expanded: 'are not' },
+  { pattern: /\bwasnt\b/g, withApostrophe: "wasn't", expanded: 'was not' },
+  { pattern: /\bwerent\b/g, withApostrophe: "weren't", expanded: 'were not' },
+  { pattern: /\bwont\b/g, withApostrophe: "won't", expanded: 'will not' },
+  { pattern: /\bcant\b/g, withApostrophe: "can't", expanded: 'can not' },
+  { pattern: /\bwouldnt\b/g, withApostrophe: "wouldn't", expanded: 'would not' },
+  { pattern: /\bcouldnt\b/g, withApostrophe: "couldn't", expanded: 'could not' },
+  { pattern: /\bshouldnt\b/g, withApostrophe: "shouldn't", expanded: 'should not' },
+  { pattern: /\bmustnt\b/g, withApostrophe: "mustn't", expanded: 'must not' },
+  // Однозначные сокращения
+  { pattern: /\bim\b/g, withApostrophe: "I'm", expanded: 'i am' },
+  { pattern: /\byoure\b/g, withApostrophe: "you're", expanded: 'you are' },
+  { pattern: /\btheyre\b/g, withApostrophe: "they're", expanded: 'they are' },
+  { pattern: /\bive\b/g, withApostrophe: "I've", expanded: 'i have' },
+  { pattern: /\byouve\b/g, withApostrophe: "you've", expanded: 'you have' },
+  { pattern: /\bweve\b/g, withApostrophe: "we've", expanded: 'we have' },
+  { pattern: /\btheyve\b/g, withApostrophe: "they've", expanded: 'they have' },
+  { pattern: /\bthats\b/g, withApostrophe: "that's", expanded: 'that is' },
+  { pattern: /\bwhats\b/g, withApostrophe: "what's", expanded: 'what is' },
+  { pattern: /\bwhos\b/g, withApostrophe: "who's", expanded: 'who is' },
+  { pattern: /\bwheres\b/g, withApostrophe: "where's", expanded: 'where is' },
+  { pattern: /\bheres\b/g, withApostrophe: "here's", expanded: 'here is' },
+  { pattern: /\btheres\b/g, withApostrophe: "there's", expanded: 'there is' },
+];
+
+const APOSTROPHE_FREE_CONTRACTION_MAP: ReadonlyArray<readonly [RegExp, string]> =
+  APOSTROPHE_FREE_ENTRIES.map((entry) => [entry.pattern, entry.expanded]);
+
 const AMBIGUOUS_S_CONTRACTIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/\bhe's\b/g, 'he has'],
   [/\bshe's\b/g, 'she has'],
   [/\bit's\b/g, 'it has'],
   [/\bthat's\b/g, 'that has'],
+  [/\bthats\b/g, 'that has'],
   [/\bthere's\b/g, 'there has'],
+  [/\btheres\b/g, 'there has'],
   [/\bwhat's\b/g, 'what has'],
+  [/\bwhats\b/g, 'what has'],
   [/\bwho's\b/g, 'who has'],
+  [/\bwhos\b/g, 'who has'],
 ];
 
 /**
- * Приводит типографские апострофы и пробелы к стандартным ASCII-символам.
+ * Приводит все варианты типографских апострофов, кавычек и пробелов к ASCII-символам.
  */
 export function normalizeTypography(input: string): string {
   return input
-    .replace(/[\u2018\u2019\u201B\u02BC\u0060\u00B4]/g, "'")
+    .replace(/[\u2018\u2019\u201A\u201B\u2032\u02BC\u0060\u00B4]/g, "'")
     .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
     .replace(/[\u00A0\u2000-\u200B\u202F\u205F\u3000]/g, ' ')
     .replace(/[\u2013\u2014]/g, ' ');
@@ -94,13 +144,33 @@ function stripPunctuationAndSpaces(text: string): string {
 }
 
 /**
+ * Находит первое сокращение из безопасного белого списка, введённое без апострофа,
+ * и возвращает его корректное написание (например, `didn't`) для мягкой подсказки в UI.
+ */
+export function findMissingApostropheHint(input: string): string | null {
+  const lower = normalizeTypography(input).toLowerCase();
+  for (const entry of APOSTROPHE_FREE_ENTRIES) {
+    entry.pattern.lastIndex = 0;
+    if (entry.pattern.test(lower)) {
+      entry.pattern.lastIndex = 0;
+      return entry.withApostrophe;
+    }
+  }
+  return null;
+}
+
+/**
  * Основная нормализация строки для сравнения ответов:
- * регистр, типографические апострофы, пунктуация, лишние пробелы и сокращения.
+ * 1) регистр + унификация всех апострофов/кавычек в ASCII `'`;
+ * 2) раскрытие стандартных сокращений с апострофом;
+ * 3) раскрытие безопасного белого списка сокращений без апострофа;
+ * 4) удаление оставшейся пунктуации и схлопывание пробелов.
  */
 export function normalizeAnswer(input: string): string {
   const lower = normalizeTypography(input).toLowerCase();
-  const expanded = applyContractions(lower, CONTRACTION_MAP);
-  return stripPunctuationAndSpaces(expanded);
+  const expandedWithApostrophe = applyContractions(lower, CONTRACTION_MAP);
+  const expandedAll = applyContractions(expandedWithApostrophe, APOSTROPHE_FREE_CONTRACTION_MAP);
+  return stripPunctuationAndSpaces(expandedAll);
 }
 
 /**
@@ -109,9 +179,17 @@ export function normalizeAnswer(input: string): string {
  */
 export function getNormalizedVariants(input: string): string[] {
   const lower = normalizeTypography(input).toLowerCase();
-  const primary = stripPunctuationAndSpaces(applyContractions(lower, CONTRACTION_MAP));
+  const primary = stripPunctuationAndSpaces(
+    applyContractions(applyContractions(lower, CONTRACTION_MAP), APOSTROPHE_FREE_CONTRACTION_MAP)
+  );
   const hasVariant = stripPunctuationAndSpaces(
-    applyContractions(applyContractions(lower, AMBIGUOUS_S_CONTRACTIONS), CONTRACTION_MAP)
+    applyContractions(
+      applyContractions(
+        applyContractions(lower, AMBIGUOUS_S_CONTRACTIONS),
+        CONTRACTION_MAP
+      ),
+      APOSTROPHE_FREE_CONTRACTION_MAP
+    )
   );
   if (hasVariant !== primary) {
     return [primary, hasVariant];
@@ -120,7 +198,7 @@ export function getNormalizedVariants(input: string): string[] {
 }
 
 /**
- * Проверяет эквивалентность двух строк после нормализации.
+ * Проверет эквивалентность двух строк после нормализации.
  */
 export function areAnswersEquivalent(actual: string, expected: string): boolean {
   const actualVariants = getNormalizedVariants(actual);
@@ -137,4 +215,22 @@ export function tokenizeWords(input: string): string[] {
     return [];
   }
   return normalized.split(' ');
+}
+
+/**
+ * Разбивает строку на естественные слова с сохранением внутренних апострофов
+ * (например, `didn't`, `I've`), удаляя только внешнюю пунктуацию и нормализуя пробелы.
+ */
+export function tokenizeSurfaceWords(input: string): string[] {
+  const cleaned = normalizeTypography(input)
+    .replace(/[.,!?;:"()[\]{}…]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) {
+    return [];
+  }
+  return cleaned
+    .split(' ')
+    .map((token) => token.replace(/^'+|'+$/g, ''))
+    .filter((token) => token.length > 0);
 }

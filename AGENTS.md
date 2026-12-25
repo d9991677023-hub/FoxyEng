@@ -28,20 +28,22 @@
    - асинхронный загрузчик с кэшем и проверкой ссылочной целостности (`loader.ts`);
    - JSON-паки (`packs/*.json`).
 3. **`src/core/**` (доменная логика)** не зависит от React-компонентов и UI-стилей:
-   - `core/db/` — схема Dexie v2 (`cards`, `reviewLogs`, `settings`, `dailyStats`, `writingEntries`), агрегация активных ошибок, история диалогов, учёт тренажёра глаголов и атомарный JSON-бэкап/восстановление;
+   - `core/db/` — схема Dexie v2 (`cards`, `reviewLogs`, `settings`, `dailyStats`, `writingEntries`), `computeStreakWithFreeze` (1 автозаморозка на календарную ISO-неделю при пропуске ровно 1 дня), агрегация активных ошибок, история диалогов, учёт тренажёра глаголов и атомарный JSON-бэкап/восстановление (`sessionLength` и `iosInstallDismissed` имеют безопасные дефолты);
    - `core/fsrs/` — чистая обёртка над `ts-fsrs` (`previewNextIntervals`, `formatIntervalRu`, `deriveDefaultRating`);
    - `core/analytics/` — детерминированный расчёт `True Retention` (без первичных `New` знакомств), распределения зрелости карточек, прогноза нагрузки на 14 дней (`get_retrievability`), карты слабых мест по `GrammarNode` и тепловой карты активности;
    - `core/writing/` — банк тем (`prompts.ts`), офлайн-анализатор маркеров и генератор промптов (`localAnalyzer.ts`), Zod-схема ответа (`schemas.ts`) и опциональный BYOK-клиент (`llmClient.ts`: OpenAI-compatible и Google Gemini REST API);
    - `core/export/` — экспорт личного словаря (и опционально правил) в `Anki TSV` (заголовки Anki 2.1.54+) и `CSV` для Excel (UTF-8 BOM, RFC 4180);
    - `core/audio/` — `AudioProvider`, `StaticAudioProvider`, `WebSpeechAudioProvider` (iOS Safari фиксы) и `HybridAudioProvider` (`audioService`);
-   - `core/evaluator/` — нормализация строк, проверка 5 типов дриллов и диалогов (`checkDialogueGap`), пословный diff;
-   - `core/session/` — чистый сборщик ежедневной сессии (с финальным мини-диалогом), `buildMistakesSession` и очередь повторов;
+   - `core/evaluator/` — нормализация строк (унификация апострофов, безопасный белый список сокращений без апострофа), проверка 5 типов дриллов и диалогов (`checkDialogueGap`), естественный пословный diff (сохраняет совпавшие сокращения вроде `didn't` без раскрытия в `+ did + not`) и неблокирующая орфографическая подсказка `softWarningRu`;
+   - `core/pwa/` — чистая детекция подсказки установки PWA для iOS Safari (`iosInstall.ts`);
+   - `core/session/` — чистый сборщик ежедневной сессии с пресетами `sessionLength` (`quick`/`standard`/`deep`) и финальным мини-диалогом, `buildMistakesSession`, очередь повторов и черновик активной сессии `sessionDraft` (`draft.ts`, TTL 12 часов в `localStorage`);
    - `core/verbs/` — объединение/дедупликация неправильных глаголов из активных паков, фильтрация по паттернам (`AAA`/`ABB`/`ABC`/`IAU`), проверка V2/V3 и контекста.
-4. **`src/store/`** координирует UI-состояние, переключение паков, активную сессию (единственная запись FSRS-оценки при переходе «Далее»), аудио/LLM-настройки, письмо и синхронизацию с `core/db/`.
+4. **`src/store/`** координирует UI-состояние, переключение паков, активную сессию (единственная запись FSRS-оценки при переходе «Далее», сохранение/восстановление `sessionDraft`), `streakStatus`, аудио/LLM-настройки, письмо и синхронизацию с `core/db/`.
 
-## 4. Приватность API-ключей (BYOK), аудио и FSRS
+## 4. Приватность API-ключей (BYOK), аудио, PWA и FSRS
 - **API-ключи НИКОГДА не попадают в резервную копию:** `core/db/backup.ts` явно вычищает `llmApiKey` / любые `*apiKey*` ключи при экспорте JSON и сохраняет локально заданный ключ пользователя при восстановлении бэкапа.
 - **Гибридный `audioService` (`HybridAudioProvider`):** запускает статический MP3 синхронно без `await` до `audio.play()`; при отсутствии ключа в `manifest.json` или ошибке загрузки откатывается на `WebSpeechAudioProvider`. Не включать `audio/**/*.mp3` в `workbox.globPatterns`.
+- **Безопасное обновление PWA (`registerType: 'prompt'`):** `vite.config.ts` не делает принудительный `skipWaiting`; уведомление об обновлении (`useRegisterSW`) в `App.tsx` откладывается, пока идёт незавершённая сессия в `SessionView`.
 - **Клавиатура без свайпов:** шорткаты (`1`–`4`, `R`, `H`) игнорируются при фокусе в `<input>` / `<textarea>`, `Enter` защищён от `event.repeat`.
 - **Единая запись FSRS:** переоценка сложности (`Снова / Трудно / Хорошо / Легко`) в `SessionView` выполняется в памяти и записывается в `reviewLogs` **ровно один раз** при переходе «Далее» (`ratingOverride`).
 
@@ -52,6 +54,7 @@
 - Каждый `GrammarNode` обязан содержать `formula`, `markers` и `ruTrap`.
 - **Глобальная уникальность ID:** `id` у `grammarNodes`, `lexemes`, `drills` и `dialogues` обязаны быть уникальными между **всеми** паками (при добавлении JSON-пака регистрируй его в `src/content/registry.ts`).
 - У вариантов `contrast_cloze` не начинать `explanationRu` с `"Верно!"`.
+- **Актуальные 6 паков (A2 → B2):** `core-tenses-a2` (A2), `future-forms-a2-b1` (A2-B1), `irregular-verbs-core` (A2-B1), `b1-conditionals-passive` (B1), `b1-modals-articles` (B1), `b2-perfect-reported` (B2).
 
 ## 6. Правила тестирования, PWA и Definition of Done
 - **Любые изменения в `src/core/**` обязаны быть покрыты юнит-тестами в `tests/` (Vitest).**

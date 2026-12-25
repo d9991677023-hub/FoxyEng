@@ -9,7 +9,7 @@ import {
   type PrecacheProgress,
 } from '../core/audio/audioService';
 import {
-  computeStreak,
+  computeStreakWithFreeze,
   DEFAULT_SETTINGS,
   deleteWritingEntry,
   ensureCardsSeeded,
@@ -35,6 +35,7 @@ import {
   type AppSettings,
   type DailyStatEntry,
   type ReviewLogEntry,
+  type StreakStatus,
   type ThemeMode,
   type WritingEntry,
 } from '../core/db/database';
@@ -61,7 +62,16 @@ import {
   buildMistakesSession,
   enqueueRetryItem,
   type SessionItem,
+  type SessionLength,
 } from '../core/session/builder';
+import {
+  clearSessionDraft,
+  hydrateSessionItems,
+  loadSessionDraft,
+  saveSessionDraft,
+  toSessionDraftItems,
+  type SessionDraft,
+} from '../core/session/draft';
 import type { VerbTrainerMode } from '../core/verbs/trainer';
 import type { LlmConfig } from '../core/writing/llmClient';
 
@@ -125,11 +135,13 @@ interface AppStore {
   isCachingAudio: boolean;
   audioCacheProgress: PrecacheProgress | null;
   streak: number;
+  streakStatus: StreakStatus;
   dueCardsCount: number;
   todayCompletedDrills: number;
   drillMistakeCounts: Record<string, number>;
   selectedGrammarId: string | null;
   session: ActiveSessionState | null;
+  sessionDraft: SessionDraft | null;
 
   initialize: () => Promise<void>;
   refreshData: () => Promise<void>;
@@ -142,6 +154,8 @@ interface AppStore {
   setSelectedGrammarId: (id: string | null) => void;
   setTheme: (theme: ThemeMode) => Promise<void>;
   setDailyGoal: (goal: number) => Promise<void>;
+  setSessionLength: (length: SessionLength) => Promise<void>;
+  dismissIosInstall: () => Promise<void>;
   setAudioAccent: (accent: AudioAccent) => Promise<void>;
   setAudioRate: (rate: AudioRate) => Promise<void>;
   setAutoPlayAudio: (enabled: boolean) => Promise<void>;
@@ -161,6 +175,8 @@ interface AppStore {
   startSession: (options?: { maxWarmup?: number; maxDrills?: number }) => void;
   startMistakesSession: (grammarNodeId?: string) => void;
   startGrammarTopicSession: (grammarNodeId: string) => void;
+  resumeSessionDraft: () => void;
+  discardSessionDraft: () => void;
   revealHint: () => void;
   submitDrillAnswer: (answer: DrillAnswer) => void;
   selectPendingRating: (rating: ReviewRating) => void;
@@ -217,6 +233,44 @@ function getSpeakableReferenceText(drill: Extract<SessionItem, { drill: unknown 
   }
 }
 
+function buildDraftFromSession(session: ActiveSessionState): SessionDraft | null {
+  if (session.completed || session.items.length === 0 || session.currentIndex >= session.items.length) {
+    return null;
+  }
+  return {
+    version: 1,
+    mode: session.mode,
+    items: toSessionDraftItems(session.items),
+    currentIndex: session.currentIndex,
+    retryCounter: session.retryCounter,
+    warmupCount: session.warmupCount,
+    microRuleCount: session.microRuleCount,
+    drillCount: session.drillCount,
+    dialogueCount: session.dialogueCount,
+    correctCount: session.correctCount,
+    mistakeCount: session.mistakeCount,
+    retriedDrillIds: session.retriedDrillIds,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function persistSessionDraft(session: ActiveSessionState): SessionDraft | null {
+  const draft = buildDraftFromSession(session);
+  if (draft) {
+    saveSessionDraft(draft);
+  } else {
+    clearSessionDraft();
+  }
+  return draft;
+}
+
+const EMPTY_STREAK_STATUS: StreakStatus = {
+  streak: 0,
+  freezeAvailable: true,
+  freezeUsedThisWeek: false,
+  frozenDates: [],
+};
+
 export const useAppStore = create<AppStore>((set, get) => ({
   isReady: false,
   isLoading: false,
@@ -243,11 +297,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
   isCachingAudio: false,
   audioCacheProgress: null,
   streak: 0,
+  streakStatus: EMPTY_STREAK_STATUS,
   dueCardsCount: 0,
   todayCompletedDrills: 0,
   drillMistakeCounts: {},
   selectedGrammarId: null,
   session: null,
+  sessionDraft: null,
 
   initialize: async () => {
     set({ isLoading: true, error: null });
@@ -286,6 +342,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
       const now = new Date();
       const todayKey = formatLocalDate(now);
       const todayStat = dailyStats.find((s) => s.date === todayKey);
+      const streakStatus = computeStreakWithFreeze(dailyStats, now);
+      const rawDraft = loadSessionDraft(now);
+      const sessionDraft =
+        rawDraft && hydrateSessionItems(rawDraft, catalog) ? rawDraft : null;
+      if (rawDraft && !sessionDraft) {
+        clearSessionDraft();
+      }
 
       set({
         catalog,
@@ -300,9 +363,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
         lastDialogueSeenMap,
         backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
         drillMistakeCounts,
-        streak: computeStreak(dailyStats, now),
+        streak: streakStatus.streak,
+        streakStatus,
         dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
         todayCompletedDrills: todayStat?.completedDrills ?? 0,
+        sessionDraft,
         isReady: true,
         isLoading: false,
       });
@@ -340,6 +405,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const now = new Date();
     const todayKey = formatLocalDate(now);
     const todayStat = dailyStats.find((s) => s.date === todayKey);
+    const streakStatus = computeStreakWithFreeze(dailyStats, now);
     applyThemeToDocument(settings.theme);
     set({
       cards,
@@ -352,7 +418,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
       lastDialogueSeenMap,
       backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
       drillMistakeCounts,
-      streak: computeStreak(dailyStats, now),
+      streak: streakStatus.streak,
+      streakStatus,
       dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
       todayCompletedDrills: todayStat?.completedDrills ?? 0,
     });
@@ -382,6 +449,16 @@ export const useAppStore = create<AppStore>((set, get) => ({
   setDailyGoal: async (goal) => {
     const clamped = Math.max(3, Math.min(50, Math.round(goal)));
     const updated = await saveAppSettings({ dailyGoal: clamped });
+    set({ settings: updated });
+  },
+
+  setSessionLength: async (sessionLength) => {
+    const updated = await saveAppSettings({ sessionLength });
+    set({ settings: updated });
+  },
+
+  dismissIosInstall: async () => {
+    const updated = await saveAppSettings({ iosInstallDismissed: true });
     set({ settings: updated });
   },
 
@@ -491,40 +568,45 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   startSession: (options) => {
-    const { catalog, cards, lastDialogueSeenMap } = get();
+    const { catalog, cards, lastDialogueSeenMap, settings } = get();
     const built = buildDailySession({
       grammarNodes: catalog.grammarNodes,
       drills: catalog.drills,
       dialogues: catalog.dialogues,
       lastSeenDialogueIds: lastDialogueSeenMap,
       cards,
-      maxWarmup: options?.maxWarmup ?? 2,
-      maxDrills: options?.maxDrills ?? 8,
+      sessionLength: settings.sessionLength,
+      maxWarmup: options?.maxWarmup,
+      maxDrills: options?.maxDrills,
     });
 
+    const nextSession: ActiveSessionState = {
+      mode: 'daily',
+      items: built.items,
+      currentIndex: 0,
+      retryCounter: 0,
+      warmupCount: built.warmupCount,
+      microRuleCount: built.microRuleCount,
+      drillCount: built.drillCount,
+      dialogueCount: built.dialogueCount,
+      correctCount: 0,
+      mistakeCount: 0,
+      retriedDrillIds: [],
+      hintVisible: false,
+      lastResult: null,
+      pendingDefaultRating: null,
+      selectedRating: null,
+      pendingIntervalPreview: null,
+      pendingCheckedAt: null,
+      isCommittingStep: false,
+      completed: built.items.length === 0,
+    };
+
+    const sessionDraft = persistSessionDraft(nextSession);
     set({
       isWritingOpen: false,
-      session: {
-        mode: 'daily',
-        items: built.items,
-        currentIndex: 0,
-        retryCounter: 0,
-        warmupCount: built.warmupCount,
-        microRuleCount: built.microRuleCount,
-        drillCount: built.drillCount,
-        dialogueCount: built.dialogueCount,
-        correctCount: 0,
-        mistakeCount: 0,
-        retriedDrillIds: [],
-        hintVisible: false,
-        lastResult: null,
-        pendingDefaultRating: null,
-        selectedRating: null,
-        pendingIntervalPreview: null,
-        pendingCheckedAt: null,
-        isCommittingStep: false,
-        completed: built.items.length === 0,
-      },
+      session: nextSession,
+      sessionDraft,
     });
   },
 
@@ -541,29 +623,33 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const built = buildMistakesSession(filteredIds, catalog.packs, { limit: 12 });
     if (built.items.length === 0) return;
 
+    const nextSession: ActiveSessionState = {
+      mode: 'mistakes',
+      items: built.items,
+      currentIndex: 0,
+      retryCounter: 0,
+      warmupCount: 0,
+      microRuleCount: 0,
+      drillCount: built.drillCount,
+      dialogueCount: 0,
+      correctCount: 0,
+      mistakeCount: 0,
+      retriedDrillIds: [],
+      hintVisible: false,
+      lastResult: null,
+      pendingDefaultRating: null,
+      selectedRating: null,
+      pendingIntervalPreview: null,
+      pendingCheckedAt: null,
+      isCommittingStep: false,
+      completed: false,
+    };
+
+    const sessionDraft = persistSessionDraft(nextSession);
     set({
       isWritingOpen: false,
-      session: {
-        mode: 'mistakes',
-        items: built.items,
-        currentIndex: 0,
-        retryCounter: 0,
-        warmupCount: 0,
-        microRuleCount: 0,
-        drillCount: built.drillCount,
-        dialogueCount: 0,
-        correctCount: 0,
-        mistakeCount: 0,
-        retriedDrillIds: [],
-        hintVisible: false,
-        lastResult: null,
-        pendingDefaultRating: null,
-        selectedRating: null,
-        pendingIntervalPreview: null,
-        pendingCheckedAt: null,
-        isCommittingStep: false,
-        completed: false,
-      },
+      session: nextSession,
+      sessionDraft,
     });
   },
 
@@ -575,30 +661,79 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const built = buildMistakesSession(topicDrillIds, catalog.packs, { limit: 10 });
     if (built.items.length === 0) return;
 
+    const nextSession: ActiveSessionState = {
+      mode: 'daily',
+      items: built.items,
+      currentIndex: 0,
+      retryCounter: 0,
+      warmupCount: 0,
+      microRuleCount: 0,
+      drillCount: built.drillCount,
+      dialogueCount: 0,
+      correctCount: 0,
+      mistakeCount: 0,
+      retriedDrillIds: [],
+      hintVisible: false,
+      lastResult: null,
+      pendingDefaultRating: null,
+      selectedRating: null,
+      pendingIntervalPreview: null,
+      pendingCheckedAt: null,
+      isCommittingStep: false,
+      completed: false,
+    };
+
+    const sessionDraft = persistSessionDraft(nextSession);
     set({
       isWritingOpen: false,
-      session: {
-        mode: 'daily',
-        items: built.items,
-        currentIndex: 0,
-        retryCounter: 0,
-        warmupCount: 0,
-        microRuleCount: 0,
-        drillCount: built.drillCount,
-        dialogueCount: 0,
-        correctCount: 0,
-        mistakeCount: 0,
-        retriedDrillIds: [],
-        hintVisible: false,
-        lastResult: null,
-        pendingDefaultRating: null,
-        selectedRating: null,
-        pendingIntervalPreview: null,
-        pendingCheckedAt: null,
-        isCommittingStep: false,
-        completed: false,
-      },
+      session: nextSession,
+      sessionDraft,
     });
+  },
+
+  resumeSessionDraft: () => {
+    const { sessionDraft, catalog } = get();
+    if (!sessionDraft) return;
+    const hydrated = hydrateSessionItems(sessionDraft, catalog);
+    if (!hydrated) {
+      clearSessionDraft();
+      set({ sessionDraft: null });
+      return;
+    }
+
+    const resumedSession: ActiveSessionState = {
+      mode: sessionDraft.mode,
+      items: hydrated.items,
+      currentIndex: hydrated.adjustedIndex,
+      retryCounter: sessionDraft.retryCounter,
+      warmupCount: sessionDraft.warmupCount,
+      microRuleCount: sessionDraft.microRuleCount,
+      drillCount: sessionDraft.drillCount,
+      dialogueCount: sessionDraft.dialogueCount,
+      correctCount: sessionDraft.correctCount,
+      mistakeCount: sessionDraft.mistakeCount,
+      retriedDrillIds: sessionDraft.retriedDrillIds,
+      hintVisible: false,
+      lastResult: null,
+      pendingDefaultRating: null,
+      selectedRating: null,
+      pendingIntervalPreview: null,
+      pendingCheckedAt: null,
+      isCommittingStep: false,
+      completed: false,
+    };
+
+    const updatedDraft = persistSessionDraft(resumedSession);
+    set({
+      isWritingOpen: false,
+      session: resumedSession,
+      sessionDraft: updatedDraft,
+    });
+  },
+
+  discardSessionDraft: () => {
+    clearSessionDraft();
+    set({ sessionDraft: null });
   },
 
   revealHint: () => {
@@ -674,7 +809,9 @@ export const useAppStore = create<AppStore>((set, get) => ({
         error: err instanceof Error ? err.message : 'Ошибка завершения диалога',
       });
     } finally {
+      clearSessionDraft();
       set({
+        sessionDraft: null,
         session: {
           ...session,
           currentIndex: session.items.length,
@@ -698,15 +835,15 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
     if (current.stage === 'micro_rule') {
       const nextIndex = session.currentIndex + 1;
-      set({
-        session: {
-          ...session,
-          currentIndex: nextIndex,
-          hintVisible: false,
-          lastResult: null,
-          completed: nextIndex >= session.items.length,
-        },
-      });
+      const nextSession: ActiveSessionState = {
+        ...session,
+        currentIndex: nextIndex,
+        hintVisible: false,
+        lastResult: null,
+        completed: nextIndex >= session.items.length,
+      };
+      const sessionDraft = persistSessionDraft(nextSession);
+      set({ session: nextSession, sessionDraft });
       return;
     }
 
@@ -770,22 +907,25 @@ export const useAppStore = create<AppStore>((set, get) => ({
         error: err instanceof Error ? err.message : 'Ошибка сохранения прогресса',
       });
     } finally {
+      const nextSession: ActiveSessionState = {
+        ...session,
+        items: nextItems,
+        currentIndex: nextIndex,
+        retryCounter: nextRetryCounter,
+        retriedDrillIds: nextRetriedDrillIds,
+        hintVisible: false,
+        lastResult: null,
+        pendingDefaultRating: null,
+        selectedRating: null,
+        pendingIntervalPreview: null,
+        pendingCheckedAt: null,
+        isCommittingStep: false,
+        completed: isFinished,
+      };
+      const sessionDraft = persistSessionDraft(nextSession);
       set({
-        session: {
-          ...session,
-          items: nextItems,
-          currentIndex: nextIndex,
-          retryCounter: nextRetryCounter,
-          retriedDrillIds: nextRetriedDrillIds,
-          hintVisible: false,
-          lastResult: null,
-          pendingDefaultRating: null,
-          selectedRating: null,
-          pendingIntervalPreview: null,
-          pendingCheckedAt: null,
-          isCommittingStep: false,
-          completed: isFinished,
-        },
+        session: nextSession,
+        sessionDraft,
       });
     }
   },
@@ -822,7 +962,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
       }
     }
 
-    set({ session: null });
+    clearSessionDraft();
+    set({ session: null, sessionDraft: null });
   },
 
   exportBackup: async () => {
@@ -849,6 +990,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   resetProgress: async () => {
+    clearSessionDraft();
     await resetAllProgress();
     const { catalog } = get();
     await ensureCardsSeeded(
@@ -856,6 +998,6 @@ export const useAppStore = create<AppStore>((set, get) => ({
       catalog.lexemes.map((l) => l.id)
     );
     await get().refreshData();
-    set({ session: null });
+    set({ session: null, sessionDraft: null });
   },
 }));

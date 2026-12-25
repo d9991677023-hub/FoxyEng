@@ -50,7 +50,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: [
         'icons/icon-192.png',
         'icons/icon-512.png',
@@ -104,7 +104,6 @@ export default defineConfig({
         globIgnores: ['audio/**/*.mp3'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
-        skipWaiting: true,
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.*\.mp3$/i,

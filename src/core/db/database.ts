@@ -9,6 +9,7 @@ import {
   type ReviewRating,
   type StoredCard,
 } from '../fsrs/scheduler';
+import type { SessionLength } from '../session/builder';
 import { DEFAULT_LLM_CONFIG, type LlmConfig, type LlmProviderType } from '../writing/llmClient';
 import type { WritingFeedback } from '../writing/schemas';
 
@@ -61,6 +62,8 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export interface AppSettings {
   theme: ThemeMode;
   dailyGoal: number;
+  sessionLength: SessionLength;
+  iosInstallDismissed: boolean;
   lastBackupAt: string | null;
   activePackIds: string[];
   audioAccent: AudioAccent;
@@ -72,6 +75,8 @@ export interface AppSettings {
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   dailyGoal: 10,
+  sessionLength: 'standard',
+  iosInstallDismissed: false,
   lastBackupAt: null,
   activePackIds: ['core-tenses-a2'],
   audioAccent: 'en-US',
@@ -202,6 +207,12 @@ export async function getAppSettings(): Promise<AppSettings> {
     Number.isFinite(dailyGoalRaw) && dailyGoalRaw >= 3 && dailyGoalRaw <= 50
       ? Math.round(dailyGoalRaw)
       : DEFAULT_SETTINGS.dailyGoal;
+  const sessionLengthRaw = map.get('sessionLength');
+  const sessionLength: SessionLength =
+    sessionLengthRaw === 'quick' || sessionLengthRaw === 'standard' || sessionLengthRaw === 'deep'
+      ? sessionLengthRaw
+      : DEFAULT_SETTINGS.sessionLength;
+  const iosInstallDismissed = map.get('iosInstallDismissed') === 'true';
   const lastBackupAt = map.get('lastBackupAt') || null;
   const activePackIds = parseActivePackIds(map.get('activePackIds'));
   const accentRaw = map.get('audioAccent');
@@ -228,6 +239,8 @@ export async function getAppSettings(): Promise<AppSettings> {
   return {
     theme,
     dailyGoal,
+    sessionLength,
+    iosInstallDismissed,
     lastBackupAt,
     activePackIds,
     audioAccent,
@@ -252,6 +265,8 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
   await db.settings.bulkPut([
     { key: 'theme', value: merged.theme },
     { key: 'dailyGoal', value: String(merged.dailyGoal) },
+    { key: 'sessionLength', value: merged.sessionLength },
+    { key: 'iosInstallDismissed', value: String(merged.iosInstallDismissed) },
     { key: 'lastBackupAt', value: merged.lastBackupAt ?? '' },
     { key: 'activePackIds', value: JSON.stringify(merged.activePackIds) },
     { key: 'audioAccent', value: merged.audioAccent },
@@ -581,27 +596,101 @@ export async function recordVerbAttempt(params: {
   return updatedCard;
 }
 
-export function computeStreak(stats: DailyStatEntry[], now: Date = new Date()): number {
+export interface StreakStatus {
+  streak: number;
+  freezeAvailable: boolean;
+  freezeUsedThisWeek: boolean;
+  frozenDates: string[];
+}
+
+/**
+ * Возвращает ключ календарной недели (пн–вс) в формате YYYY-Www.
+ */
+export function getIsoWeekKey(date: Date): string {
+  const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  copy.setHours(12, 0, 0, 0);
+  const dayNum = copy.getDay() || 7; // Mon=1..Sun=7
+  copy.setDate(copy.getDate() + 4 - dayNum);
+  const yearStart = new Date(copy.getFullYear(), 0, 1);
+  yearStart.setHours(12, 0, 0, 0);
+  const weekNo = Math.ceil(((copy.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+  return `${copy.getFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+}
+
+/**
+ * Чистый расчёт стрика с автоматическим Streak Freeze:
+ * - 1 бесплатная заморозка на календарную неделю (пн–вс);
+ * - защищает пропуск ровно 1 дня, если ранее была активность;
+ * - пропуск 2 дней подряд сбрасывает стрик.
+ */
+export function computeStreakWithFreeze(
+  stats: DailyStatEntry[],
+  now: Date = new Date()
+): StreakStatus {
   const activeDates = new Set(
     stats
       .filter((s) => s.completedDrills > 0 || s.sessionsCompleted > 0)
       .map((s) => s.date)
   );
 
-  let streak = 0;
-  const cursor = new Date(now);
+  const currentWeekKey = getIsoWeekKey(now);
+  const usedFreezeWeeks = new Set<string>();
+  const frozenDates: string[] = [];
+
+  if (activeDates.size === 0) {
+    return {
+      streak: 0,
+      freezeAvailable: true,
+      freezeUsedThisWeek: false,
+      frozenDates,
+    };
+  }
+
+  const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   cursor.setHours(12, 0, 0, 0);
 
+  // Если сегодня ещё не занимались, начинаем проверку со вчерашнего дня
   if (!activeDates.has(formatLocalDate(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }
 
-  while (activeDates.has(formatLocalDate(cursor))) {
-    streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
+  let streak = 0;
+
+  while (true) {
+    const key = formatLocalDate(cursor);
+    if (activeDates.has(key)) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+      continue;
+    }
+
+    // Проверяем, можно ли закрыть пропуск ровно в 1 день заморозкой недели
+    const weekKey = getIsoWeekKey(cursor);
+    const prevDay = new Date(cursor);
+    prevDay.setDate(prevDay.getDate() - 1);
+    const prevKey = formatLocalDate(prevDay);
+
+    if (!usedFreezeWeeks.has(weekKey) && activeDates.has(prevKey)) {
+      usedFreezeWeeks.add(weekKey);
+      frozenDates.push(key);
+      cursor.setDate(cursor.getDate() - 1);
+      continue;
+    }
+
+    break;
   }
 
-  return streak;
+  const freezeUsedThisWeek = usedFreezeWeeks.has(currentWeekKey);
+  return {
+    streak,
+    freezeAvailable: !freezeUsedThisWeek,
+    freezeUsedThisWeek,
+    frozenDates,
+  };
+}
+
+export function computeStreak(stats: DailyStatEntry[], now: Date = new Date()): number {
+  return computeStreakWithFreeze(stats, now).streak;
 }
 
 export async function resetAllProgress(): Promise<void> {

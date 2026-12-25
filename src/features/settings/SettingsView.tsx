@@ -36,6 +36,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import type { ThemeMode } from '@/core/db/database';
+import { SESSION_LENGTH_PRESETS, type SessionLength } from '@/core/session/builder';
 import { testLlmConnection, type LlmProviderType } from '@/core/writing/llmClient';
 import { useAppStore } from '@/store/useAppStore';
 import { ProgressDashboard } from '@/features/progress/ProgressDashboard';
@@ -52,6 +53,7 @@ export function SettingsView() {
   const drillById = useAppStore((s) => s.catalog.drillById);
   const setTheme = useAppStore((s) => s.setTheme);
   const setDailyGoal = useAppStore((s) => s.setDailyGoal);
+  const setSessionLength = useAppStore((s) => s.setSessionLength);
   const setAudioAccent = useAppStore((s) => s.setAudioAccent);
   const setAudioRate = useAppStore((s) => s.setAudioRate);
   const setAutoPlayAudio = useAppStore((s) => s.setAutoPlayAudio);
@@ -275,6 +277,45 @@ export function SettingsView() {
                       {goal}
                     </Button>
                   ))}
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-medium text-foreground">Объём сессии</span>
+                  <span className="text-xs text-muted-foreground">
+                    {SESSION_LENGTH_PRESETS[settings.sessionLength].targetTotal} заданий
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['quick', 'standard', 'deep'] as const satisfies readonly SessionLength[]).map(
+                    (len) => {
+                      const preset = SESSION_LENGTH_PRESETS[len];
+                      const active = settings.sessionLength === len;
+                      return (
+                        <Button
+                          key={len}
+                          type="button"
+                          variant="outline"
+                          onClick={() => void setSessionLength(len)}
+                          className={cn(
+                            'pressable flex h-auto min-h-13 flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-2 text-center',
+                            active &&
+                              'border-primary bg-[var(--primary-soft)] text-[var(--primary-soft-foreground)] hover:bg-[var(--primary-soft)]'
+                          )}
+                        >
+                          <span className="text-xs font-semibold leading-tight">
+                            {len === 'quick' ? 'Быстрая' : len === 'standard' ? 'Стандарт' : 'Глубокая'}
+                          </span>
+                          <span className="tabular-nums text-[11px] font-normal leading-tight opacity-80">
+                            {preset.shortLabelRu} • {preset.targetTotal}
+                          </span>
+                        </Button>
+                      );
+                    }
+                  )}
                 </div>
               </div>
             </CardPanel>

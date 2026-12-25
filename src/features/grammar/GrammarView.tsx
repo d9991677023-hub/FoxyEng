@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowLeft, CheckCircle2, ChevronRight, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle2, ChevronRight, Lock, Sparkles } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardPanel } from '@/components/ui/card';
+import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
+import { Switch } from '@/components/ui/switch';
+import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import type { GrammarNode } from '@/content/schemas';
 import {
@@ -239,13 +242,36 @@ export function GrammarRuleCard({ node, showSelfReview = false }: GrammarRuleCar
 
 export function GrammarView() {
   const grammarNodes = useAppStore((s) => s.catalog.grammarNodes);
+  const loadedPacks = useAppStore((s) => s.catalog.packs);
+  const packRegistry = useAppStore((s) => s.packRegistry);
+  const activePackIds = useAppStore((s) => s.activePackIds);
+  const isSwitchingPacks = useAppStore((s) => s.isSwitchingPacks);
+  const togglePack = useAppStore((s) => s.togglePack);
   const cards = useAppStore((s) => s.cards);
   const selectedGrammarId = useAppStore((s) => s.selectedGrammarId);
   const setSelectedGrammarId = useAppStore((s) => s.setSelectedGrammarId);
+  const [subTab, setSubTab] = useState<'rules' | 'packs'>('rules');
 
   const selectedNode = selectedGrammarId
     ? grammarNodes.find((g) => g.id === selectedGrammarId) ?? null
     : null;
+
+  const packProgressById = useMemo(() => {
+    const cardByEntity = new Map(
+      cards.map((c) => [`${c.entityType}:${c.entityId}`, c])
+    );
+    const map = new Map<string, { mastered: number; total: number; pct: number }>();
+    for (const pack of loadedPacks) {
+      const usesGrammar = pack.grammarNodes.length > 0;
+      const total = usesGrammar ? pack.grammarNodes.length : pack.lexemes.length;
+      const mastered = usesGrammar
+        ? pack.grammarNodes.filter((g) => (cardByEntity.get(`grammar:${g.id}`)?.reps ?? 0) > 0).length
+        : pack.lexemes.filter((l) => (cardByEntity.get(`lexeme:${l.id}`)?.reps ?? 0) > 0).length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      map.set(pack.id, { mastered, total, pct });
+    }
+    return map;
+  }, [loadedPacks, cards]);
 
   if (selectedNode) {
     return (
@@ -270,43 +296,141 @@ export function GrammarView() {
           Правила
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Контрастные пары времён и короткие микро-правила.
+          Контрастные пары времён и карта учебных паков A2 → B2.
         </p>
       </header>
 
-      <Card className="divide-y divide-border overflow-hidden rounded-2xl">
-        {grammarNodes.map((node) => {
-          const card = cards.find((c) => c.entityType === 'grammar' && c.entityId === node.id);
-          return (
-            <button
-              key={node.id}
-              type="button"
-              onClick={() => setSelectedGrammarId(node.id)}
-              className="pressable flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3.5 text-left outline-none hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-            >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <Badge className="bg-[var(--primary-soft)] font-bold text-[var(--primary-soft-foreground)]">
-                    {node.cefr}
-                  </Badge>
-                  {card && (
-                    <span className="tabular-nums text-xs text-muted-foreground">
-                      Повторений: {card.reps}
+      <Tabs
+        value={subTab}
+        onValueChange={(value) => {
+          if (value === 'rules' || value === 'packs') setSubTab(value);
+        }}
+        className="gap-4"
+      >
+        <TabsList size="lg" className="grid w-full grid-cols-2 rounded-2xl p-1">
+          <TabsTab value="rules" className="min-h-11 rounded-xl text-xs font-semibold">
+            Правила ({grammarNodes.length})
+          </TabsTab>
+          <TabsTab value="packs" className="min-h-11 rounded-xl text-xs font-semibold">
+            Карта паков ({packRegistry.length})
+          </TabsTab>
+        </TabsList>
+
+        <TabsPanel value="rules" className="animate-item-in">
+          <Card className="divide-y divide-border overflow-hidden rounded-2xl">
+            {grammarNodes.map((node) => {
+              const card = cards.find((c) => c.entityType === 'grammar' && c.entityId === node.id);
+              return (
+                <button
+                  key={node.id}
+                  type="button"
+                  onClick={() => setSelectedGrammarId(node.id)}
+                  className="pressable flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3.5 text-left outline-none hover:bg-muted/55 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <Badge className="bg-[var(--primary-soft)] font-bold text-[var(--primary-soft-foreground)]">
+                        {node.cefr}
+                      </Badge>
+                      {card && (
+                        <span className="tabular-nums text-xs text-muted-foreground">
+                          Повторений: {card.reps}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-1 text-[15px] font-semibold leading-snug text-foreground">
+                      {node.title}
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                      {node.summaryRu}
+                    </p>
+                  </div>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
+                </button>
+              );
+            })}
+          </Card>
+        </TabsPanel>
+
+        <TabsPanel value="packs" className="animate-item-in space-y-3">
+          {packRegistry.map((pack) => {
+            const active = activePackIds.includes(pack.packId);
+            const isLastActive = active && activePackIds.length === 1;
+            const progress = packProgressById.get(pack.packId);
+            const unmetPrereqs = (pack.prerequisites ?? []).filter((prereqId) => {
+              const p = packProgressById.get(prereqId);
+              return !p || p.mastered === 0;
+            });
+            const prereqTitles = unmetPrereqs.map(
+              (id) => packRegistry.find((p) => p.packId === id)?.title ?? id
+            );
+
+            return (
+              <Card
+                key={pack.packId}
+                className={cn(
+                  'rounded-2xl p-4 transition-colors',
+                  active && 'border-[var(--primary-border)]'
+                )}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge
+                        variant={active ? 'default' : 'secondary'}
+                        size="sm"
+                        className="font-bold"
+                      >
+                        {pack.level}
+                      </Badge>
+                      <h2 className="text-[15px] font-semibold leading-tight text-foreground">
+                        {pack.title}
+                      </h2>
+                    </div>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {pack.description}
+                    </p>
+                  </div>
+                  <div className="flex min-h-11 min-w-11 shrink-0 items-center justify-end">
+                    <Switch
+                      checked={active}
+                      disabled={isSwitchingPacks || isLastActive}
+                      aria-label={`Включить пак ${pack.title}`}
+                      onCheckedChange={() => void togglePack(pack.packId)}
+                    />
+                  </div>
+                </div>
+
+                {progress && (
+                  <Progress value={progress.pct} className="mt-3 gap-1.5">
+                    <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                      <span>Начато тем / элементов</span>
+                      <span className="tabular-nums font-semibold text-foreground">
+                        {progress.mastered} / {progress.total}
+                      </span>
+                    </div>
+                    <ProgressTrack className="h-1.5 bg-muted">
+                      <ProgressIndicator className="rounded-full bg-primary" />
+                    </ProgressTrack>
+                  </Progress>
+                )}
+
+                {prereqTitles.length > 0 && (
+                  <div className="mt-3 flex items-start gap-1.5 rounded-xl bg-muted px-3 py-2 text-[11px] text-muted-foreground">
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--warning)]" />
+                    <span>
+                      Рекомендуется сначала пройти:{' '}
+                      <strong className="font-semibold text-foreground">
+                        {prereqTitles.join(', ')}
+                      </strong>
                     </span>
-                  )}
-                </div>
-                <div className="mt-1 text-[15px] font-semibold leading-snug text-foreground">
-                  {node.title}
-                </div>
-                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                  {node.summaryRu}
-                </p>
-              </div>
-              <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground" />
-            </button>
-          );
-        })}
-      </Card>
+                  </div>
+                )}
+              </Card>
+            );
+          })}
+        </TabsPanel>
+      </Tabs>
     </div>
   );
 }

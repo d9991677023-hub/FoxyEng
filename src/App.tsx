@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { Flame, BookOpen, Languages, AlertCircle, BarChart3, Loader2 } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Flame, BookOpen, Languages, AlertCircle, BarChart3, Loader2, RefreshCw, X } from 'lucide-react';
+import { useRegisterSW } from 'virtual:pwa-register/react';
+import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Mascot } from '@/components/Mascot';
@@ -33,11 +34,18 @@ export default function App() {
   const initialize = useAppStore((s) => s.initialize);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
 
+  const {
+    needRefresh: [needRefresh, setNeedRefresh],
+    updateServiceWorker,
+  } = useRegisterSW();
+
   useEffect(() => {
     void initialize();
   }, [initialize]);
 
   const activeMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
+  const isSessionInProgress = Boolean(session && !session.completed);
+  const showUpdateBanner = needRefresh && !isSessionInProgress;
 
   if (!isReady) {
     return (
@@ -106,6 +114,36 @@ export default function App() {
           session ? 'max-w-lg pb-4 lg:max-w-xl' : 'max-w-lg pb-safe-nav lg:max-w-2xl lg:pb-8'
         )}
       >
+        {showUpdateBanner && (
+          <Alert variant="info" className="animate-panel-in mb-4 rounded-2xl">
+            <RefreshCw className="h-4 w-4" />
+            <AlertTitle className="text-xs font-semibold">
+              Доступна новая версия FoxyEng
+            </AlertTitle>
+            <AlertDescription className="text-[11px]">
+              Обновите приложение, чтобы получить свежие паки и улучшения.
+            </AlertDescription>
+            <AlertAction className="flex items-center gap-1.5">
+              <Button
+                size="sm"
+                onClick={() => void updateServiceWorker(true)}
+                className="pressable min-h-11 rounded-xl px-3 text-xs font-semibold"
+              >
+                Обновить
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Скрыть уведомление об обновлении"
+                onClick={() => setNeedRefresh(false)}
+                className="pressable min-h-11 min-w-11 rounded-xl"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </AlertAction>
+          </Alert>
+        )}
+
         {error && (
           <Alert variant="error" className="animate-panel-in mb-4 rounded-2xl">
             <AlertCircle className="h-4 w-4" />

@@ -21,6 +21,40 @@ export type SessionItem =
       isRetry: boolean;
     };
 
+export type SessionLength = 'quick' | 'standard' | 'deep';
+
+export const SESSION_LENGTH_PRESETS: Readonly<
+  Record<
+    SessionLength,
+    { labelRu: string; shortLabelRu: string; minutes: number; maxWarmup: number; maxDrills: number; targetTotal: number }
+  >
+> = {
+  quick: {
+    labelRu: 'Быстрая (~5 мин)',
+    shortLabelRu: '5 мин',
+    minutes: 5,
+    maxWarmup: 1,
+    maxDrills: 5,
+    targetTotal: 6,
+  },
+  standard: {
+    labelRu: 'Стандарт (~10 мин)',
+    shortLabelRu: '10 мин',
+    minutes: 10,
+    maxWarmup: 2,
+    maxDrills: 8,
+    targetTotal: 10,
+  },
+  deep: {
+    labelRu: 'Глубокая (~15 мин)',
+    shortLabelRu: '15 мин',
+    minutes: 15,
+    maxWarmup: 3,
+    maxDrills: 13,
+    targetTotal: 16,
+  },
+};
+
 export interface BuildSessionInput {
   grammarNodes: GrammarNode[];
   drills: DrillTemplate[];
@@ -28,6 +62,7 @@ export interface BuildSessionInput {
   lastSeenDialogueIds?: Record<string, string>;
   cards: StoredCard[];
   now?: Date;
+  sessionLength?: SessionLength;
   maxWarmup?: number;
   maxDrills?: number;
 }
@@ -110,8 +145,9 @@ export function selectSessionDialogue(
  */
 export function buildDailySession(input: BuildSessionInput): BuiltSession {
   const now = input.now ?? new Date();
-  const maxWarmup = input.maxWarmup ?? 2;
-  const maxDrills = input.maxDrills ?? 8;
+  const preset = SESSION_LENGTH_PRESETS[input.sessionLength ?? 'standard'];
+  const maxWarmup = input.maxWarmup ?? preset.maxWarmup;
+  const maxDrills = input.maxDrills ?? preset.maxDrills;
 
   const dueCards = selectDueCards(input.cards, now);
   const usedDrillIds = new Set<string>();

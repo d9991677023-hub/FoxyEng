@@ -121,13 +121,14 @@ describe('session builder and streak calculation', () => {
     }
   });
 
-  it('computes consecutive daily streak correctly', () => {
+  it('computes consecutive daily streak with weekly Streak Freeze', () => {
     const stats = [
       { date: '2026-12-24', completedDrills: 5, correctDrills: 4, mistakes: 1, sessionsCompleted: 1 },
       { date: '2026-12-23', completedDrills: 8, correctDrills: 8, mistakes: 0, sessionsCompleted: 1 },
       { date: '2026-12-21', completedDrills: 3, correctDrills: 2, mistakes: 1, sessionsCompleted: 1 },
     ];
-    expect(computeStreak(stats, new Date('2026-12-25T12:00:00'))).toBe(2);
+    // 2026-12-22 (1-day gap) is covered by the weekly auto-freeze → 3 active days
+    expect(computeStreak(stats, new Date('2026-12-25T12:00:00'))).toBe(3);
     expect(
       computeStreak(
         [
@@ -136,6 +137,13 @@ describe('session builder and streak calculation', () => {
         ],
         new Date('2026-12-25T12:00:00')
       )
-    ).toBe(3);
+    ).toBe(4);
+    // 2-day gap (missed 21st and 22nd) breaks the streak at 2
+    const statsWithTwoDayGap = [
+      { date: '2026-12-24', completedDrills: 5, correctDrills: 4, mistakes: 1, sessionsCompleted: 1 },
+      { date: '2026-12-23', completedDrills: 8, correctDrills: 8, mistakes: 0, sessionsCompleted: 1 },
+      { date: '2026-12-20', completedDrills: 3, correctDrills: 2, mistakes: 1, sessionsCompleted: 1 },
+    ];
+    expect(computeStreak(statsWithTwoDayGap, new Date('2026-12-25T12:00:00'))).toBe(2);
   });
 });

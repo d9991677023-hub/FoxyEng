@@ -1,7 +1,7 @@
 export interface WritingPrompt {
   id: string;
   grammarNodeId: string;
-  level: 'A2' | 'B1';
+  level: 'A2' | 'B1' | 'B2';
   titleRu: string;
   taskRu: string;
   minWords: number;
@@ -143,6 +143,66 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
       'Русские безличные фразы («построили») переведены через Passive',
       'Везде использована третья форма глагола (V3)',
       'Согласованы was/were и is/are с числом подлежащего',
+    ],
+  },
+  {
+    id: 'wp-b1-modals-rules',
+    grammarNodeId: 'gram_b1_modals_obligation_deduction',
+    level: 'B1',
+    titleRu: 'Правила моего идеального офиса или дома',
+    taskRu:
+      'Опиши 3–5 предложений с правилами пространства: что строго запрещено (mustn’t), что необязательно (don’t have to) и одну догадку о коллеге или соседе (must be / can’t be).',
+    minWords: 22,
+    targetMarkers: ["mustn't", "don't have to", 'must be', "can't be", 'have to'],
+    rubricRu: [
+      'Строгий запрет выражен через mustn’t, а не don’t have to',
+      'Отсутствие обязанности передано через don’t/doesn’t have to',
+      'Для догадки использованы must be / can’t be / might be',
+    ],
+  },
+  {
+    id: 'wp-b1-articles-trip',
+    grammarNodeId: 'gram_b1_articles_quantifiers',
+    level: 'B1',
+    titleRu: 'Советы для путешествия налегке',
+    taskRu:
+      'Напиши 3–5 предложений с советами для поездки: сколько багажа/времени/денег брать (much/many/a few/a little) и кем работает твой попутчик (с правильным артиклем).',
+    minWords: 22,
+    targetMarkers: ['much', 'many', 'a few', 'a little', 'advice', 'luggage'],
+    rubricRu: [
+      'Нет артикля a/an перед неисчисляемыми advice и luggage',
+      'Верно выбраны few/a few (исчисляемые) и little/a little (неисчисляемые)',
+      'Перед профессией в единственном числе стоит артикль a/an',
+    ],
+  },
+  {
+    id: 'wp-b2-perfect-project',
+    grammarNodeId: 'gram_b2_perfect_continuous_vs_simple',
+    level: 'B2',
+    titleRu: 'Статус проекта: процесс и результаты',
+    taskRu:
+      'Опиши текущую задачу в 4–5 предложениях: как долго ты над ней работаешь (Present Perfect Continuous), сколько уже успел сделать (Present Perfect Simple) и что произошло до старта (Past Perfect).',
+    minWords: 28,
+    targetMarkers: ['have been', 'since', 'for', 'already', 'by the time', 'had'],
+    rubricRu: [
+      'Длительность процесса передана через have/has been + V-ing',
+      'Измеримый результат или стативный глагол стоят в Perfect Simple',
+      'Более раннее событие в прошлом оформлено через had + V3',
+    ],
+  },
+  {
+    id: 'wp-b2-reported-call',
+    grammarNodeId: 'gram_b2_reported_speech_indirect',
+    level: 'B2',
+    titleRu: 'Краткий пересказ важного разговора',
+    taskRu:
+      'Перескажи разговор с другом или клиентом в 3–5 предложениях: используй told me / said that с backshift и заверши вежливым косвенным вопросом (Could you tell me... / Do you know...).',
+    minWords: 26,
+    targetMarkers: ['told me', 'said that', 'would', 'could you tell me', 'if'],
+    rubricRu: [
+      'Везде использовано told me (а не said me)',
+      'Выдержан сдвиг времени назад после прошедшего глагола речи',
+      'В косвенном вопросе прямой порядок слов (без do/does/did)',
     ],
   },
 ];

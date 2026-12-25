@@ -6,6 +6,7 @@ import {
   X,
   ArrowRight,
   RotateCcw,
+  Info,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -408,6 +409,13 @@ export function SessionView() {
               <p className="mt-2 text-xs leading-relaxed text-foreground/90">
                 {session.lastResult.feedbackRu}
               </p>
+
+              {session.lastResult.softWarningRu && (
+                <div className="mt-2 flex items-start gap-1.5 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-3 py-2 text-xs leading-snug text-warning-foreground">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--warning)]" />
+                  <span>{session.lastResult.softWarningRu}</span>
+                </div>
+              )}
 
               {/* FSRS preview & soft rating override (single write on Next) */}
               {session.pendingIntervalPreview && (

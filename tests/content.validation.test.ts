@@ -10,6 +10,7 @@ import {
 } from '../src/content/loader';
 import { PACK_REGISTRY } from '../src/content/registry';
 import type { ContentPack, DrillType } from '../src/content/schemas';
+import { WRITING_PROMPTS } from '../src/core/writing/prompts';
 
 const PACKS_DIR = resolve(process.cwd(), 'src/content/packs');
 
@@ -28,9 +29,9 @@ describe('content packs validation & global ID uniqueness', () => {
     clearContentCache();
   });
 
-  it('automatically discovers and validates all 4 JSON packs including dialogues and global ID uniqueness', () => {
+  it('automatically discovers and validates all 6 JSON packs including dialogues and global ID uniqueness', () => {
     const entries = readAllPacksFromDisk();
-    expect(entries.length).toBeGreaterThanOrEqual(4);
+    expect(entries.length).toBeGreaterThanOrEqual(6);
 
     const validatedPacks: ContentPack[] = entries.map(({ raw }) => validateContentPack(raw));
     expect(() => validatePackCollection(validatedPacks)).not.toThrow();
@@ -112,6 +113,55 @@ describe('content packs validation & global ID uniqueness', () => {
 
     const verbsPack = await loadPackById('irregular-verbs-core');
     expect(verbsPack.lexemes.length).toBe(40);
+  });
+
+  it('meets Sprint 4 requirements for b1-modals-articles, b2-perfect-reported, and writing prompts', async () => {
+    const drillTypes = [
+      'contrast_cloze',
+      'morph_drill',
+      'tile_builder',
+      'error_spotting',
+      'micro_translate',
+    ] as const;
+
+    const b1Modals = await loadPackById('b1-modals-articles');
+    expect(b1Modals.level).toBe('B1');
+    expect(b1Modals.grammarNodes.map((n) => n.id)).toEqual(
+      expect.arrayContaining(['gram_b1_modals_obligation_deduction', 'gram_b1_articles_quantifiers'])
+    );
+    expect(b1Modals.lexemes.length).toBeGreaterThanOrEqual(10);
+    expect(b1Modals.drills.length).toBeGreaterThanOrEqual(16);
+    expect(b1Modals.dialogues.length).toBe(2);
+    for (const type of drillTypes) {
+      expect(b1Modals.drills.filter((d) => d.type === type).length).toBeGreaterThanOrEqual(3);
+    }
+
+    const b2Perfect = await loadPackById('b2-perfect-reported');
+    expect(b2Perfect.level).toBe('B2');
+    expect(b2Perfect.grammarNodes.map((n) => n.id)).toEqual(
+      expect.arrayContaining([
+        'gram_b2_perfect_continuous_vs_simple',
+        'gram_b2_reported_speech_indirect',
+      ])
+    );
+    expect(b2Perfect.lexemes.length).toBeGreaterThanOrEqual(10);
+    expect(b2Perfect.drills.length).toBeGreaterThanOrEqual(16);
+    expect(b2Perfect.dialogues.length).toBe(2);
+    for (const type of drillTypes) {
+      expect(b2Perfect.drills.filter((d) => d.type === type).length).toBeGreaterThanOrEqual(3);
+    }
+
+    const catalog = await loadAllPacks();
+    const seenPromptIds = new Set<string>();
+    for (const prompt of WRITING_PROMPTS) {
+      expect(seenPromptIds.has(prompt.id), `Duplicate writing prompt id: ${prompt.id}`).toBe(false);
+      seenPromptIds.add(prompt.id);
+      expect(
+        catalog.grammarById.has(prompt.grammarNodeId),
+        `Writing prompt ${prompt.id} references missing grammarNodeId ${prompt.grammarNodeId}`
+      ).toBe(true);
+    }
+    expect(WRITING_PROMPTS.length).toBeGreaterThanOrEqual(12);
   });
 
   it('keeps PACK_REGISTRY synchronized with all JSON files on disk and caches loads', async () => {

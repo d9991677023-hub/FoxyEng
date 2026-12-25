@@ -54,6 +54,25 @@ describe('checker for all 5 drill types', () => {
     });
     expect(okCurly.isCorrect).toBe(true);
 
+    const okNoApostrophe = checkDrillAnswer(drill, {
+      type: 'morph_drill',
+      text: 'They didnt buy a new laptop yesterday',
+    });
+    expect(okNoApostrophe.isCorrect).toBe(true);
+    expect(okNoApostrophe.diff).toBeUndefined();
+    expect(okNoApostrophe.softWarningRu).toContain("didn't");
+
+    for (const variant of [
+      'They didn\u2018t buy a new laptop yesterday',
+      'They didn\u2019t buy a new laptop yesterday',
+      'They didn`t buy a new laptop yesterday',
+      'They didn\u02BCt buy a new laptop yesterday',
+    ]) {
+      const res = checkDrillAnswer(drill, { type: 'morph_drill', text: variant });
+      expect(res.isCorrect).toBe(true);
+      expect(res.diff).toBeUndefined();
+    }
+
     const fail = checkDrillAnswer(drill, {
       type: 'morph_drill',
       text: "They didn't bought a new laptop yesterday",

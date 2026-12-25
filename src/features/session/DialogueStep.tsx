@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, FastForward, Lightbulb, MessageCircle, XCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, FastForward, Info, Lightbulb, MessageCircle, XCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -239,6 +239,12 @@ export function DialogueStep({ dialogue, isCommitting, onComplete, onSkip }: Dia
                       </div>
                       {result.diff && result.diff.length > 0 && <DiffPreview diff={result.diff} />}
                       <p className="mt-1 leading-relaxed text-foreground/90">{result.feedbackRu}</p>
+                      {result.softWarningRu && (
+                        <div className="mt-1.5 flex items-start gap-1.5 rounded-lg border border-[var(--warning-border)] bg-[var(--warning-soft)] px-2.5 py-1.5 text-[11px] leading-snug text-warning-foreground">
+                          <Info className="mt-0.5 h-3 w-3 shrink-0 text-[var(--warning)]" />
+                          <span>{result.softWarningRu}</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

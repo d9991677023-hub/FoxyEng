@@ -1,0 +1,683 @@
+{
+  "id": "b2-perfect-reported",
+  "version": "1.0.0",
+  "title": "Perfect Continuous и косвенная речь",
+  "descriptionRu": "Тонкий контраст результата vs длительности (Present Perfect Simple / Continuous + Past Perfect) и правила косвенной речи (backshift, say vs tell, порядок слов в косвенных вопросах).",
+  "level": "B2",
+  "grammarNodes": [
+    {
+      "id": "gram_b2_perfect_continuous_vs_simple",
+      "title": "Perfect Simple vs Continuous & Past Perfect",
+      "cefr": "B2",
+      "summaryRu": "Present Perfect Simple фокусируется на завершённом результате или количестве («сколько раз / сколько сделано»). Present Perfect Continuous — на процессе и длительности («как долго» с for/since). Past Perfect (had + V3) показывает действие, случившееся РАНЬШЕ другого действия в прошлом.",
+      "formula": "have/has + V3 (результат) vs have/has been + V-ing (длительность) | had + V3 (предпрошедшее)",
+      "markers": ["for", "since", "how long", "how many", "already", "by the time", "before"],
+      "ruTrap": "Стативные глаголы (know, own, believe, like) не ставятся в Continuous: правильно I've known him for years, а НЕ I've been knowing. Также в рассказах о прошлом забывают had + V3 для более раннего события.",
+      "contrast": {
+        "left": {
+          "label": "Perfect Simple / Past Perfect",
+          "formula": "have/has + V3 | had + V3",
+          "usageRu": "Результат, количество раз или действие, завершённое до другого события в прошлом.",
+          "exampleEn": "By the time we arrived, the meeting had already started.",
+          "exampleRu": "К тому моменту, как мы пришли, встреча уже началась."
+        },
+        "right": {
+          "label": "Present Perfect Continuous",
+          "formula": "have/has been + V-ing",
+          "usageRu": "Длительность и живой процесс, который начался в прошлом и ещё идёт или только что закончился.",
+          "exampleEn": "She has been debugging this module since morning.",
+          "exampleRu": "Она отлаживает этот модуль с самого утра."
+        }
+      },
+      "signalWords": {
+        "left": ["how many", "three times", "already", "by the time", "know/own"],
+        "right": ["how long", "for two hours", "since morning", "all day", "lately"]
+      },
+      "ruleStepsRu": [
+        "Видишь «сколько / сколько раз» или стативный глагол (know, be, have)? Выбирай Perfect Simple (have + V3).",
+        "Видишь акцент на процессе «как долго» (all morning, for, since)? Выбирай Perfect Continuous (have been + V-ing).",
+        "Два действия в прошлом, одно раньше другого (by the time, before, after)? Более раннее → Past Perfect (had + V3)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "I have been knowing Alex for ten years.",
+          "right": "I have known Alex for ten years.",
+          "noteRu": "know — глагол состояния (stative verb), он не употребляется в Continuous."
+        },
+        {
+          "wrong": "When I got home, someone broke the window.",
+          "right": "When I got home, someone had broken the window.",
+          "noteRu": "Окно разбили ДО того, как я пришёл домой — нужен Past Perfect."
+        }
+      ]
+    },
+    {
+      "id": "gram_b2_reported_speech_indirect",
+      "title": "Косвенная речь и косвенные вопросы",
+      "cefr": "B2",
+      "summaryRu": "В косвенной речи после said / told (в прошлом) время сдвигается на шаг назад (backshift): Present Simple → Past Simple, will → would, can → could. После tell обязательно указываем адресата (told me that). В косвенных вопросах — прямой порядок слов (Подлежащее + Глагол).",
+      "formula": "said (that) / told + obj (that) + backshift | Could you tell me where + S + V?",
+      "markers": ["said", "told me", "asked if", "could you tell me", "do you know"],
+      "ruTrap": "Русскоязычные часто говорят «said me» вместо «told me» и сохраняют вопросительный порядок слов в косвенном вопросе: «where is the station?» вместо «where the station is».",
+      "contrast": {
+        "left": {
+          "label": "Backshift & say/tell",
+          "formula": "S + told me (that) + Past / would / could",
+          "usageRu": "Передача чужих слов с прошедшим глаголом речи (said that / told her that).",
+          "exampleEn": "He told me he would send the report soon.",
+          "exampleRu": "Он сказал мне, что скоро пришлёт отчёт."
+        },
+        "right": {
+          "label": "Косвенные вопросы",
+          "formula": "Could you tell me + wh-word/if + S + V?",
+          "usageRu": "Вежливый или вложенный вопрос с прямым порядком слов (без do/does/did).",
+          "exampleEn": "Could you tell me where the station is?",
+          "exampleRu": "Не подскажете, где находится вокзал?"
+        }
+      },
+      "signalWords": {
+        "left": ["said that", "told me", "explained", "promised", "would/could"],
+        "right": ["could you tell me", "do you know", "I wonder", "asked whether", "if"]
+      },
+      "ruleStepsRu": [
+        "Есть адресат (me, him, us)? Ставь tell (told me). Нет адресата? Ставь say (said that).",
+        "Вводный глагол в прошлом (said, told, asked)? Сдвигай время глагола назад (is → was, will → would, have done → had done).",
+        "В косвенном вопросе убирай do/does/did и ставь подлежащее ПЕРЕД глаголом (where he lives, not where does he live)."
+      ],
+      "pitfalls": [
+        {
+          "wrong": "She said me that she was tired.",
+          "right": "She told me that she was tired.",
+          "noteRu": "После say нельзя ставить прямое дополнение лица без to: либо told me, либо said to me."
+        },
+        {
+          "wrong": "Could you tell me where does he work?",
+          "right": "Could you tell me where he works?",
+          "noteRu": "В косвенных вопросах действует прямой порядок слов без вспомогательного does."
+        }
+      ]
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "pr-lex-debug",
+      "lemma": "debug",
+      "pos": "verb",
+      "translationRu": "отлаживать код, искать ошибки",
+      "ipa": "/ˌdiːˈbʌɡ/",
+      "forms": {
+        "past": "debugged",
+        "pastParticiple": "debugged",
+        "presentParticiple": "debugging"
+      },
+      "exampleEn": "She has been debugging the app since noon.",
+      "exampleRu": "Она отлаживает приложение с полудня.",
+      "cefr": "B2",
+      "tags": ["tech", "perfect"]
+    },
+    {
+      "id": "pr-lex-deadline",
+      "lemma": "deadline",
+      "pos": "noun",
+      "translationRu": "крайний срок, дедлайн",
+      "ipa": "/ˈdedlaɪn/",
+      "exampleEn": "They had extended the deadline before I asked.",
+      "exampleRu": "Они продлили дедлайн ещё до того, как я спросил.",
+      "cefr": "B2",
+      "tags": ["work", "past-perfect"]
+    },
+    {
+      "id": "pr-lex-postpone",
+      "lemma": "postpone",
+      "pos": "verb",
+      "translationRu": "откладывать, переносить",
+      "ipa": "/pəʊstˈpəʊn/",
+      "forms": {
+        "past": "postponed",
+        "pastParticiple": "postponed",
+        "presentParticiple": "postponing"
+      },
+      "exampleEn": "He told us they had postponed the launch.",
+      "exampleRu": "Он сказал нам, что запуск перенесли.",
+      "cefr": "B2",
+      "tags": ["work", "reported"]
+    },
+    {
+      "id": "pr-lex-apologize",
+      "lemma": "apologize",
+      "pos": "verb",
+      "translationRu": "извиняться",
+      "ipa": "/əˈpɒlədʒaɪz/",
+      "forms": {
+        "past": "apologized",
+        "pastParticiple": "apologized",
+        "presentParticiple": "apologizing"
+      },
+      "exampleEn": "She apologized for being late.",
+      "exampleRu": "Она извинилась за опоздание.",
+      "cefr": "B2",
+      "tags": ["communication", "reported"]
+    },
+    {
+      "id": "pr-lex-mention",
+      "lemma": "mention",
+      "pos": "verb",
+      "translationRu": "упоминать",
+      "ipa": "/ˈmenʃən/",
+      "forms": {
+        "past": "mentioned",
+        "pastParticiple": "mentioned",
+        "presentParticiple": "mentioning"
+      },
+      "exampleEn": "He mentioned that he would move soon.",
+      "exampleRu": "Он упомянул, что скоро переедет.",
+      "cefr": "B2",
+      "tags": ["communication", "reported"]
+    },
+    {
+      "id": "pr-lex-exhausting",
+      "lemma": "exhausting",
+      "pos": "adj",
+      "translationRu": "изматывающий",
+      "ipa": "/ɪɡˈzɔːstɪŋ/",
+      "exampleEn": "I have been rehearsing all day; it's exhausting.",
+      "exampleRu": "Я репетирую весь день; это выматывает.",
+      "cefr": "B2",
+      "tags": ["feelings", "perfect"]
+    },
+    {
+      "id": "pr-lex-station",
+      "lemma": "station",
+      "pos": "noun",
+      "translationRu": "вокзал, станция",
+      "ipa": "/ˈsteɪʃən/",
+      "exampleEn": "Could you tell me where the station is?",
+      "exampleRu": "Не подскажете, где находится вокзал?",
+      "cefr": "B2",
+      "tags": ["travel", "indirect"]
+    },
+    {
+      "id": "pr-lex-colleague",
+      "lemma": "colleague",
+      "pos": "noun",
+      "translationRu": "коллега",
+      "ipa": "/ˈkɒliːɡ/",
+      "exampleEn": "I've known my colleague since 2019.",
+      "exampleRu": "Я знаю своего коллегу с 2019 года.",
+      "cefr": "B2",
+      "tags": ["work", "stative"]
+    },
+    {
+      "id": "pr-lex-confirm",
+      "lemma": "confirm",
+      "pos": "verb",
+      "translationRu": "подтверждать",
+      "ipa": "/kənˈfɜːm/",
+      "forms": {
+        "past": "confirmed",
+        "pastParticiple": "confirmed",
+        "presentParticiple": "confirming"
+      },
+      "exampleEn": "She asked whether I had confirmed the booking.",
+      "exampleRu": "Она спросила, подтвердил ли я бронь.",
+      "cefr": "B2",
+      "tags": ["travel", "reported"]
+    },
+    {
+      "id": "pr-lex-report",
+      "lemma": "report",
+      "pos": "noun",
+      "translationRu": "отчёт",
+      "ipa": "/rɪˈpɔːt/",
+      "exampleEn": "I have already finished three reports this week.",
+      "exampleRu": "На этой неделе я уже закончил три отчёта.",
+      "cefr": "B2",
+      "tags": ["work", "perfect"]
+    },
+    {
+      "id": "pr-lex-rehearse",
+      "lemma": "rehearse",
+      "pos": "verb",
+      "translationRu": "репетировать",
+      "ipa": "/rɪˈhɜːs/",
+      "forms": {
+        "past": "rehearsed",
+        "pastParticiple": "rehearsed",
+        "presentParticiple": "rehearsing"
+      },
+      "exampleEn": "They have been rehearsing since 5 pm.",
+      "exampleRu": "Они репетируют с пяти вечера.",
+      "cefr": "B2",
+      "tags": ["process", "perfect"]
+    }
+  ],
+  "drills": [
+    {
+      "id": "pr-cloze-01",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-debug"],
+      "difficulty": 2,
+      "promptRu": "Выбери форму, подчёркивающую длительность процесса.",
+      "sentenceBefore": "She",
+      "sentenceAfter": "this module since nine o'clock this morning.",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "has been debugging",
+          "isCorrect": true,
+          "explanationRu": "Фокус на живом процессе и длительности (since nine o'clock) → Present Perfect Continuous."
+        },
+        {
+          "id": "opt-b",
+          "text": "debugged",
+          "isCorrect": false,
+          "explanationRu": "Past Simple описывает завершённый факт в прошлом и не сочетается с since до настоящего момента."
+        },
+        {
+          "id": "opt-c",
+          "text": "is debugging",
+          "isCorrect": false,
+          "explanationRu": "Present Continuous нельзя использовать с маркером длительности since."
+        }
+      ],
+      "explanationRu": "Для действия, начавшегося в прошлом и всё ещё продолжающегося (since/for), нужен Present Perfect Continuous."
+    },
+    {
+      "id": "pr-cloze-02",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-report"],
+      "difficulty": 2,
+      "promptRu": "Здесь важен конкретный измеримый результат (три отчёта).",
+      "sentenceBefore": "So far this week, I",
+      "sentenceAfter": "three reports.",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "have finished",
+          "isCorrect": true,
+          "explanationRu": "Количественный результат (three reports) всегда передаётся через Present Perfect Simple."
+        },
+        {
+          "id": "opt-b",
+          "text": "have been finishing",
+          "isCorrect": false,
+          "explanationRu": "Continuous не используется, когда акцент на числе завершённых объектов."
+        },
+        {
+          "id": "opt-c",
+          "text": "finished",
+          "isCorrect": false,
+          "explanationRu": "So far this week — незавершённый период времени, нужен Present Perfect."
+        }
+      ],
+      "explanationRu": "Сколько сделано / сколько раз → Present Perfect Simple (have/has + V3)."
+    },
+    {
+      "id": "pr-cloze-03",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-postpone"],
+      "difficulty": 2,
+      "promptRu": "Выбери правильный глагол передачи речи с адресатом.",
+      "sentenceBefore": "The manager",
+      "sentenceAfter": "us that the launch had been postponed.",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "told",
+          "isCorrect": true,
+          "explanationRu": "Когда указан адресат (us), используется tell → told us that..."
+        },
+        {
+          "id": "opt-b",
+          "text": "said",
+          "isCorrect": false,
+          "explanationRu": "После say нельзя сразу ставить us без предлога to (нужно said to us)."
+        },
+        {
+          "id": "opt-c",
+          "text": "spoke",
+          "isCorrect": false,
+          "explanationRu": "speak не вводит придаточное с that для передачи чужих слов."
+        }
+      ],
+      "explanationRu": "tell + адресат (told us), а say + (that) или say to + адресат."
+    },
+    {
+      "id": "pr-cloze-04",
+      "type": "contrast_cloze",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-station"],
+      "difficulty": 2,
+      "promptRu": "Выбери корректный косвенный вопрос.",
+      "sentenceBefore": "Could you tell me",
+      "sentenceAfter": "?",
+      "options": [
+        {
+          "id": "opt-a",
+          "text": "where the station is",
+          "isCorrect": true,
+          "explanationRu": "В косвенном вопросе прямой порядок слов: вопросительное слово + подлежащее + глагол."
+        },
+        {
+          "id": "opt-b",
+          "text": "where is the station",
+          "isCorrect": false,
+          "explanationRu": "Обратный порядок слов (is the station) допустим только в прямом вопросе."
+        },
+        {
+          "id": "opt-c",
+          "text": "where does the station be",
+          "isCorrect": false,
+          "explanationRu": "Глагол be не использует вспомогательный does."
+        }
+      ],
+      "explanationRu": "После Could you tell me / Do you know всегда ставим прямой порядок слов."
+    },
+    {
+      "id": "pr-morph-01",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-mention"],
+      "difficulty": 2,
+      "promptRu": "Передай слова в косвенной речи (сдвиг времени назад).",
+      "hintRu": "will → would, I → he.",
+      "instructionRu": "Прямая → косвенная речь",
+      "sourceSentence": "He said: 'I will call you later.'",
+      "canonicalAnswer": "He said that he would call me later.",
+      "acceptedAnswers": [
+        "He said that he would call me later.",
+        "He said he would call me later."
+      ],
+      "explanationRu": "После said в прошлом will сдвигается на would."
+    },
+    {
+      "id": "pr-morph-02",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-station"],
+      "difficulty": 2,
+      "promptRu": "Сделай вопрос вежливым косвенным.",
+      "hintRu": "Начни с Could you tell me where...",
+      "instructionRu": "Косвенный вопрос",
+      "sourceSentence": "Where is the station?",
+      "canonicalAnswer": "Could you tell me where the station is?",
+      "acceptedAnswers": ["Could you tell me where the station is?"],
+      "explanationRu": "В косвенном вопросе глагол is уходит после подлежащего the station."
+    },
+    {
+      "id": "pr-morph-03",
+      "type": "morph_drill",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-deadline"],
+      "difficulty": 3,
+      "promptRu": "Перефразируй с Past Perfect: продление случилось раньше вопроса.",
+      "hintRu": "Используй had already extended.",
+      "instructionRu": "Согласование в Past Perfect",
+      "sourceSentence": "By the time I asked, they already extended the deadline.",
+      "canonicalAnswer": "By the time I asked, they had already extended the deadline.",
+      "acceptedAnswers": [
+        "By the time I asked, they had already extended the deadline.",
+        "By the time I asked, they'd already extended the deadline."
+      ],
+      "explanationRu": "Для действия, завершившегося раньше другого события в прошлом, используем had + V3."
+    },
+    {
+      "id": "pr-tile-01",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-rehearse"],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Они репетируют уже два часа.»",
+      "correctSequence": ["They", "have", "been", "rehearsing", "for", "two", "hours"],
+      "distractors": ["since", "are", "rehearsed"],
+      "explanationRu": "Период времени (two hours) → for + Present Perfect Continuous."
+    },
+    {
+      "id": "pr-tile-02",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-confirm"],
+      "difficulty": 3,
+      "promptRu": "Собери фразу: «Она спросила, подтвердил ли я бронь.»",
+      "correctSequence": ["She", "asked", "if", "I", "had", "confirmed", "the", "booking"],
+      "distractors": ["did", "have", "confirm"],
+      "explanationRu": "Косвенный общий вопрос: asked if/whether + прямой порядок + backshift (had confirmed)."
+    },
+    {
+      "id": "pr-tile-03",
+      "type": "tile_builder",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-colleague"],
+      "difficulty": 2,
+      "promptRu": "Собери фразу: «Я знаю своего коллегу с 2019 года.»",
+      "correctSequence": ["I", "have", "known", "my", "colleague", "since", "2019"],
+      "distractors": ["been", "knowing", "for"],
+      "explanationRu": "know — глагол состояния, ставим Present Perfect Simple + since с точным годом."
+    },
+    {
+      "id": "pr-error-01",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-colleague"],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку со стативным глаголом.",
+      "tokens": ["I", "have", "been", "knowing", "her", "for", "five", "years."],
+      "errorIndex": 3,
+      "correctionOptions": ["known", "knew", "know"],
+      "correctCorrection": "known",
+      "correctionExplanations": {
+        "knew": "В Present Perfect после have нужна третья форма (known), а не V2.",
+        "know": "После have требуется причастие V3."
+      },
+      "explanationRu": "know не употребляется в Continuous — нужно I have known (без been)."
+    },
+    {
+      "id": "pr-error-02",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-postpone"],
+      "difficulty": 2,
+      "promptRu": "Найди ошибку в выборе глагола речи.",
+      "tokens": ["She", "said", "me", "that", "she", "would", "be", "late."],
+      "errorIndex": 1,
+      "correctionOptions": ["told", "spoke", "talked"],
+      "correctCorrection": "told",
+      "correctionExplanations": {
+        "spoke": "spoke требует предлога to и не используется перед that.",
+        "talked": "talked тоже требует предлога to и не вводит косвенную речь напрямую."
+      },
+      "explanationRu": "С прямым дополнением лица (me) нужно told me, а не said me."
+    },
+    {
+      "id": "pr-error-03",
+      "type": "error_spotting",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-apologize"],
+      "difficulty": 3,
+      "promptRu": "Найди лишнее слово в косвенном вопросе.",
+      "tokens": ["Do", "you", "know", "why", "did", "he", "apologize?"],
+      "errorIndex": 4,
+      "correctionOptions": ["he", "has", "was"],
+      "correctCorrection": "he",
+      "correctionExplanations": {
+        "has": "В косвенном вопросе не нужна инверсия вспомогательного глагола перед подлежащим.",
+        "was": "Вспомогательный глагол перед he нарушает прямой порядок слов."
+      },
+      "explanationRu": "В косвенном вопросе вспомогательный did убирается: Do you know why he apologized?"
+    },
+    {
+      "id": "pr-trans-01",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_perfect_continuous_vs_simple",
+      "lexemeIds": ["pr-lex-debug"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (фокус на процессе).",
+      "hintRu": "have been debugging + for.",
+      "sourceRu": "Я отлаживаю это два часа.",
+      "canonicalAnswer": "I have been debugging this for two hours.",
+      "acceptedAnswers": [
+        "I have been debugging this for two hours.",
+        "I've been debugging this for two hours."
+      ],
+      "explanationRu": "Длительность до настоящего момента → Present Perfect Continuous + for."
+    },
+    {
+      "id": "pr-trans-02",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-mention"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (told me + backshift).",
+      "hintRu": "told me (that) she would...",
+      "sourceRu": "Она сказала мне, что поможет.",
+      "canonicalAnswer": "She told me she would help.",
+      "acceptedAnswers": [
+        "She told me she would help.",
+        "She told me that she would help."
+      ],
+      "explanationRu": "С адресатом me используем told, а will в косвенной речи сдвигается в would."
+    },
+    {
+      "id": "pr-trans-03",
+      "type": "micro_translate",
+      "grammarNodeId": "gram_b2_reported_speech_indirect",
+      "lexemeIds": ["pr-lex-station"],
+      "difficulty": 2,
+      "promptRu": "Переведи на английский (вежливый косвенный вопрос).",
+      "hintRu": "Could you tell me where...",
+      "sourceRu": "Не подскажете, где вокзал?",
+      "canonicalAnswer": "Could you tell me where the station is?",
+      "acceptedAnswers": ["Could you tell me where the station is?"],
+      "explanationRu": "Прямой порядок слов в косвенном вопросе: where the station is."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg-b2-release-retro",
+      "title": "Ретроспектива после релиза",
+      "contextRu": "Разработчики обсуждают затяжной багфикс и статус отчётов.",
+      "grammarNodeIds": ["gram_b2_perfect_continuous_vs_simple"],
+      "lexemeIds": ["pr-lex-debug", "pr-lex-report", "pr-lex-deadline"],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Дима",
+          "textEn": "You look tired! How long have you been working on that bug?",
+          "textRu": "Ты выглядишь уставшим! Как долго ты сидишь над тем багом?"
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Оля",
+          "textEn": "I ___ it since nine in the morning, it's exhausting.",
+          "textRu": "Я отлаживаю его с девяти утра, это выматывает.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Акцент на длительности с 9 утра → Present Perfect Continuous.",
+            "options": [
+              {
+                "id": "o1",
+                "text": "have been debugging",
+                "isCorrect": true,
+                "feedbackRu": "Точно: процесс длится с утра."
+              },
+              {
+                "id": "o2",
+                "text": "debugged",
+                "isCorrect": false,
+                "feedbackRu": "Past Simple не сочетается с since nine in the morning."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Дима",
+          "textEn": "Good news: by the time I called the PM, they ___ the deadline.",
+          "textRu": "Хорошая новость: к тому моменту, как я позвонил ПМу, они уже продлили дедлайн.",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "had extended",
+            "acceptedAnswers": ["had extended", "had already extended"],
+            "hintRu": "Продлили ДО звонка → Past Perfect (had + V3).",
+            "explanationRu": "Более раннее событие в прошлом передаётся через Past Perfect: had extended."
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Оля",
+          "textEn": "What a relief! I have already finished two reports too.",
+          "textRu": "Какое облегчение! Я тоже уже закончила два отчёта."
+        }
+      ]
+    },
+    {
+      "id": "dlg-b2-client-followup",
+      "title": "Пересказ звонка клиенту",
+      "contextRu": "Менеджер делится итогами созвона и уточняет детали брони.",
+      "grammarNodeIds": ["gram_b2_reported_speech_indirect"],
+      "lexemeIds": ["pr-lex-postpone", "pr-lex-confirm", "pr-lex-station"],
+      "turns": [
+        {
+          "id": "t1",
+          "speaker": "A",
+          "speakerName": "Ира",
+          "textEn": "What did the client say on the call?",
+          "textRu": "Что клиент сказал на звонке?"
+        },
+        {
+          "id": "t2",
+          "speaker": "B",
+          "speakerName": "Сергей",
+          "textEn": "He ___ me that they had decided to postpone the demo.",
+          "textRu": "Он сказал мне, что они решили перенести демо.",
+          "gap": {
+            "mode": "choice",
+            "hintRu": "Есть прямое дополнение лица (me).",
+            "options": [
+              {
+                "id": "o1",
+                "text": "told",
+                "isCorrect": true,
+                "feedbackRu": "Да: с адресатом me используем told."
+              },
+              {
+                "id": "o2",
+                "text": "said",
+                "isCorrect": false,
+                "feedbackRu": "said me — ошибка; нужно told me или said to me."
+              }
+            ]
+          }
+        },
+        {
+          "id": "t3",
+          "speaker": "A",
+          "speakerName": "Ира",
+          "textEn": "Okay. Could you tell me where ___?",
+          "textRu": "Хорошо. Не подскажешь, где находится вокзал?",
+          "gap": {
+            "mode": "input",
+            "canonicalAnswer": "the station is",
+            "acceptedAnswers": ["the station is"],
+            "hintRu": "Прямой порядок слов в косвенном вопросе.",
+            "explanationRu": "После Could you tell me используем прямой порядок: the station is."
+          }
+        },
+        {
+          "id": "t4",
+          "speaker": "B",
+          "speakerName": "Сергей",
+          "textEn": "Sure! I'll check whether they confirmed the transfer first.",
+          "textRu": "Конечно! Сначала проверю, подтвердили ли они трансфер."
+        }
+      ]
+    }
+  ]
+}
