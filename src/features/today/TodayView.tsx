@@ -14,6 +14,7 @@ import {
   RotateCcw,
   Share,
   PlusSquare,
+  Compass,
 } from 'lucide-react';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -305,15 +306,26 @@ export function TodayView() {
 
       {/* Content packs switcher */}
       <Card className="overflow-hidden rounded-2xl">
-        <CardHeader className="flex-row items-center justify-between gap-2 px-4 py-3">
-          <CardTitle className="text-sm font-semibold">Активные паки</CardTitle>
-          {isSwitchingPacks ? (
-            <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          ) : (
-            <span className="tabular-nums text-xs text-muted-foreground">
-              {activePackIds.length} из {packRegistry.length}
-            </span>
-          )}
+        <CardHeader className="flex-row items-center justify-between gap-2 px-4 py-2.5">
+          <div className="flex items-center gap-2">
+            <CardTitle className="text-sm font-semibold">Активные паки</CardTitle>
+            {isSwitchingPacks ? (
+              <Loader2 className="h-4 w-4 animate-spin text-primary" />
+            ) : (
+              <span className="tabular-nums text-xs text-muted-foreground">
+                {activePackIds.length}/{packRegistry.length}
+              </span>
+            )}
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => useAppStore.getState().openPlacement('welcome')}
+            className="pressable min-h-11 rounded-xl px-2.5 text-xs font-semibold text-[var(--primary-soft-foreground)]"
+          >
+            <Compass className="h-3.5 w-3.5" />
+            <span>Тест уровня</span>
+          </Button>
         </CardHeader>
         <Separator />
         <div className="divide-y divide-border">

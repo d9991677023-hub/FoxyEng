@@ -10,6 +10,7 @@ import {
   type StoredCard,
 } from '../fsrs/scheduler';
 import type { SessionLength } from '../session/builder';
+import type { PlacementSummary } from '../placement/evaluator';
 import { DEFAULT_LLM_CONFIG, type LlmConfig, type LlmProviderType } from '../writing/llmClient';
 import type { WritingFeedback } from '../writing/schemas';
 
@@ -64,6 +65,8 @@ export interface AppSettings {
   dailyGoal: number;
   sessionLength: SessionLength;
   iosInstallDismissed: boolean;
+  onboardingCompleted: boolean;
+  placementResult: PlacementSummary | null;
   lastBackupAt: string | null;
   activePackIds: string[];
   audioAccent: AudioAccent;
@@ -77,6 +80,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   dailyGoal: 10,
   sessionLength: 'standard',
   iosInstallDismissed: false,
+  onboardingCompleted: false,
+  placementResult: null,
   lastBackupAt: null,
   activePackIds: ['core-tenses-a2', 'irregular-verbs-core'],
   audioAccent: 'en-US',
@@ -194,6 +199,24 @@ function parseActivePackIds(raw: string | undefined): string[] {
   return [...DEFAULT_SETTINGS.activePackIds];
 }
 
+function parsePlacementSummary(raw: string | undefined): PlacementSummary | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<PlacementSummary>;
+    if (
+      parsed &&
+      typeof parsed.completedAt === 'string' &&
+      typeof parsed.recommendedLevel === 'string' &&
+      Array.isArray(parsed.recommendedPackIds)
+    ) {
+      return parsed as PlacementSummary;
+    }
+  } catch {
+    // ignore corrupt placement JSON
+  }
+  return null;
+}
+
 export async function getAppSettings(): Promise<AppSettings> {
   const rows = await db.settings.toArray();
   const map = new Map(rows.map((r) => [r.key, r.value]));
@@ -213,6 +236,8 @@ export async function getAppSettings(): Promise<AppSettings> {
       ? sessionLengthRaw
       : DEFAULT_SETTINGS.sessionLength;
   const iosInstallDismissed = map.get('iosInstallDismissed') === 'true';
+  const onboardingCompleted = map.get('onboardingCompleted') === 'true';
+  const placementResult = parsePlacementSummary(map.get('placementResult'));
   const lastBackupAt = map.get('lastBackupAt') || null;
   const activePackIds = parseActivePackIds(map.get('activePackIds'));
   const accentRaw = map.get('audioAccent');
@@ -241,6 +266,8 @@ export async function getAppSettings(): Promise<AppSettings> {
     dailyGoal,
     sessionLength,
     iosInstallDismissed,
+    onboardingCompleted,
+    placementResult,
     lastBackupAt,
     activePackIds,
     audioAccent,
@@ -267,6 +294,11 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
     { key: 'dailyGoal', value: String(merged.dailyGoal) },
     { key: 'sessionLength', value: merged.sessionLength },
     { key: 'iosInstallDismissed', value: String(merged.iosInstallDismissed) },
+    { key: 'onboardingCompleted', value: String(merged.onboardingCompleted) },
+    {
+      key: 'placementResult',
+      value: merged.placementResult ? JSON.stringify(merged.placementResult) : '',
+    },
     { key: 'lastBackupAt', value: merged.lastBackupAt ?? '' },
     { key: 'activePackIds', value: JSON.stringify(merged.activePackIds) },
     { key: 'audioAccent', value: merged.audioAccent },

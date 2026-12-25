@@ -229,6 +229,46 @@ export function SettingsView() {
         </TabsPanel>
 
         <TabsPanel value="settings" className="animate-item-in space-y-4">
+          {/* Placement / Level diagnostic */}
+          <Card className="rounded-2xl">
+            <CardPanel className="flex flex-wrap items-center justify-between gap-3 p-4">
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-semibold text-foreground">Уровень и диагностика</h2>
+                  {settings.placementResult && (
+                    <Badge className="bg-[var(--primary-soft)] text-[11px] font-bold text-[var(--primary-soft-foreground)]">
+                      {settings.placementResult.recommendedLevel}
+                    </Badge>
+                  )}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {settings.placementResult
+                    ? settings.placementResult.source === 'diagnostic'
+                      ? `Тест пройден ${new Date(settings.placementResult.completedAt).toLocaleDateString('ru-RU')}. Можно перепройти в любой момент.`
+                      : 'Уровень выбран вручную. Пройди 3-минутный тест для точной карты пробелов.'
+                    : 'Пройди короткий адаптивный тест (1–3 мин), чтобы подобрать паки под свой уровень.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => useAppStore.getState().openPlacement('welcome')}
+                  className="pressable min-h-11 rounded-xl px-3 text-xs font-semibold"
+                >
+                  Выбрать уровень
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => useAppStore.getState().openPlacement('diagnostic')}
+                  className="pressable min-h-11 rounded-xl px-3 text-xs font-semibold"
+                >
+                  {settings.placementResult?.source === 'diagnostic' ? 'Перепройти тест' : 'Пройти тест'}
+                </Button>
+              </div>
+            </CardPanel>
+          </Card>
+
           {/* Theme & Goal */}
           <Card className="rounded-2xl">
             <CardPanel className="space-y-4 p-4">

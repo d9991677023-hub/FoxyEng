@@ -54,6 +54,10 @@ import {
   type DrillAnswer,
 } from '../core/evaluator/checker';
 import {
+  shouldPromptInitialOnboarding,
+  type PlacementSummary,
+} from '../core/placement/evaluator';
+import {
   createNewStoredCard,
   deriveDefaultRating,
   isCardDue,
@@ -125,6 +129,8 @@ interface AppStore {
   progressSubTab: ProgressSubTab;
   isWritingOpen: boolean;
   writingInitialGrammarId: string | null;
+  isPlacementOpen: boolean;
+  placementMode: 'welcome' | 'diagnostic';
   packRegistry: readonly PackRegistryEntry[];
   activePackIds: string[];
   catalog: ContentCatalog;
@@ -157,6 +163,15 @@ interface AppStore {
   openVerbsTrainer: () => void;
   openWriting: (grammarNodeId?: string) => void;
   closeWriting: () => void;
+  openPlacement: (mode?: 'welcome' | 'diagnostic') => void;
+  closePlacement: () => void;
+  skipOnboarding: () => Promise<void>;
+  applyPlacementPlan: (params: {
+    activePackIds: string[];
+    sessionLength?: SessionLength;
+    summary: PlacementSummary;
+    nextAction: 'today' | 'start_session' | 'open_weak_theory';
+  }) => Promise<void>;
   setSelectedGrammarId: (id: string | null) => void;
   setTheme: (theme: ThemeMode) => Promise<void>;
   setDailyGoal: (goal: number) => Promise<void>;
@@ -285,6 +300,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
   progressSubTab: 'analytics',
   isWritingOpen: false,
   writingInitialGrammarId: null,
+  isPlacementOpen: false,
+  placementMode: 'welcome',
   packRegistry: PACK_REGISTRY,
   activePackIds: [...DEFAULT_SETTINGS.activePackIds],
   catalog: createEmptyCatalog(),
@@ -354,6 +371,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
         clearSessionDraft();
       }
 
+      const showInitialOnboarding = shouldPromptInitialOnboarding({
+        onboardingCompleted: settings.onboardingCompleted,
+        totalReviewLogs: reviewLogsCount,
+      });
+
       set({
         catalog,
         activePackIds: catalog.packs.map((p) => p.id),
@@ -372,6 +394,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
         dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
         todayCompletedDrills: todayStat?.completedDrills ?? 0,
         sessionDraft,
+        isPlacementOpen: showInitialOnboarding,
+        placementMode: 'welcome',
         isReady: true,
         isLoading: false,
       });
@@ -429,18 +453,81 @@ export const useAppStore = create<AppStore>((set, get) => ({
     });
   },
 
-  setActiveTab: (tab) => set({ activeTab: tab, isWritingOpen: false }),
+  setActiveTab: (tab) => set({ activeTab: tab, isWritingOpen: false, isPlacementOpen: false }),
 
   setVocabSubTab: (vocabSubTab) => set({ vocabSubTab }),
 
   setProgressSubTab: (progressSubTab) => set({ progressSubTab }),
 
-  openVerbsTrainer: () => set({ activeTab: 'vocabulary', vocabSubTab: 'verbs', isWritingOpen: false }),
+  openVerbsTrainer: () =>
+    set({ activeTab: 'vocabulary', vocabSubTab: 'verbs', isWritingOpen: false, isPlacementOpen: false }),
 
   openWriting: (grammarNodeId) =>
-    set({ isWritingOpen: true, writingInitialGrammarId: grammarNodeId ?? null }),
+    set({ isWritingOpen: true, isPlacementOpen: false, writingInitialGrammarId: grammarNodeId ?? null }),
 
   closeWriting: () => set({ isWritingOpen: false }),
+
+  openPlacement: (mode = 'welcome') =>
+    set({ isPlacementOpen: true, placementMode: mode, isWritingOpen: false }),
+
+  closePlacement: () => set({ isPlacementOpen: false }),
+
+  skipOnboarding: async () => {
+    const updated = await saveAppSettings({ onboardingCompleted: true });
+    set({ settings: updated, isPlacementOpen: false });
+  },
+
+  applyPlacementPlan: async ({ activePackIds, sessionLength, summary, nextAction }) => {
+    const validIds = activePackIds.filter((id) => PACK_REGISTRY.some((p) => p.packId === id));
+    const finalPackIds = validIds.length > 0 ? validIds : [...DEFAULT_SETTINGS.activePackIds];
+
+    set({ isSwitchingPacks: true, error: null });
+    try {
+      const updated = await saveAppSettings({
+        activePackIds: finalPackIds,
+        ...(sessionLength ? { sessionLength } : {}),
+        onboardingCompleted: true,
+        placementResult: {
+          ...summary,
+          recommendedPackIds: finalPackIds,
+        },
+      });
+
+      const catalog = await loadPacks(updated.activePackIds);
+      const cards = await ensureCardsSeeded(
+        catalog.grammarNodes.map((g) => g.id),
+        catalog.lexemes.map((l) => l.id)
+      );
+      clearSessionDraft();
+      const now = new Date();
+
+      const weakNodeTarget = catalog.grammarById.has(summary.primaryWeakGrammarNodeId)
+        ? summary.primaryWeakGrammarNodeId
+        : (catalog.grammarNodes[0]?.id ?? null);
+
+      set({
+        catalog,
+        activePackIds: catalog.packs.map((p) => p.id),
+        cards,
+        settings: updated,
+        dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
+        sessionDraft: null,
+        isPlacementOpen: false,
+        isSwitchingPacks: false,
+        activeTab: nextAction === 'open_weak_theory' ? 'grammar' : 'today',
+        selectedGrammarId: nextAction === 'open_weak_theory' ? weakNodeTarget : null,
+      });
+
+      if (nextAction === 'start_session') {
+        get().startSession();
+      }
+    } catch (err) {
+      set({
+        error: err instanceof Error ? err.message : 'Не удалось применить учебный план',
+        isSwitchingPacks: false,
+      });
+    }
+  },
 
   setSelectedGrammarId: (id) => set({ selectedGrammarId: id }),
 

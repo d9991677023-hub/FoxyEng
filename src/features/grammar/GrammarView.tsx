@@ -688,6 +688,26 @@ export function GrammarView() {
         </TabsPanel>
 
         <TabsPanel value="packs" className="animate-item-in space-y-3">
+          <Card className="rounded-2xl border-[var(--primary-border)] bg-[var(--primary-soft)]/45 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-foreground">
+                  Не уверен, какие паки включить?
+                </div>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  Короткий адаптивный тест (1–3 мин) проверит A2–B2 и подберёт план под твои пробелы.
+                </p>
+              </div>
+              <Button
+                size="sm"
+                onClick={() => useAppStore.getState().openPlacement('diagnostic')}
+                className="pressable min-h-11 shrink-0 rounded-xl px-3.5 text-xs font-semibold"
+              >
+                Тест уровня
+              </Button>
+            </div>
+          </Card>
+
           {packRegistry.map((pack) => {
             const active = activePackIds.includes(pack.packId);
             const isLastActive = active && activePackIds.length === 1;

@@ -14,6 +14,7 @@ import { MistakesView } from './features/mistakes/MistakesView';
 import { SettingsView } from './features/settings/SettingsView';
 import { SessionView } from './features/session/SessionView';
 import { WritingView } from './features/writing/WritingView';
+import { PlacementFlow } from './features/placement/PlacementFlow';
 
 const NAV_ITEMS: ReadonlyArray<{ id: AppTab; label: string; icon: typeof Flame }> = [
   { id: 'today', label: 'Сегодня', icon: Flame },
@@ -29,6 +30,7 @@ export default function App() {
   const activeTab = useAppStore((s) => s.activeTab);
   const session = useAppStore((s) => s.session);
   const isWritingOpen = useAppStore((s) => s.isWritingOpen);
+  const isPlacementOpen = useAppStore((s) => s.isPlacementOpen);
   const activeMistakes = useAppStore((s) => s.activeMistakes);
   const drillById = useAppStore((s) => s.catalog.drillById);
   const initialize = useAppStore((s) => s.initialize);
@@ -45,7 +47,8 @@ export default function App() {
 
   const activeMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
   const isSessionInProgress = Boolean(session && !session.completed);
-  const showUpdateBanner = needRefresh && !isSessionInProgress;
+  const isFocusedFlow = Boolean(session || isPlacementOpen);
+  const showUpdateBanner = needRefresh && !isSessionInProgress && !isPlacementOpen;
 
   if (!isReady) {
     return (
@@ -59,7 +62,7 @@ export default function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground lg:flex-row">
       {/* Desktop sidebar navigation */}
-      {!session && (
+      {!isFocusedFlow && (
         <aside
           aria-label="Основная навигация"
           className="hidden shrink-0 border-r border-border bg-card/80 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:flex-col lg:p-4"
@@ -111,7 +114,7 @@ export default function App() {
       <main
         className={cn(
           'mx-auto flex w-full flex-1 flex-col px-4 pt-4 pt-safe sm:px-6 lg:py-6',
-          session ? 'max-w-lg pb-4 lg:max-w-xl' : 'max-w-lg pb-safe-nav lg:max-w-2xl lg:pb-8'
+          isFocusedFlow ? 'max-w-lg pb-4 lg:max-w-xl' : 'max-w-lg pb-safe-nav lg:max-w-2xl lg:pb-8'
         )}
       >
         {showUpdateBanner && (
@@ -155,6 +158,8 @@ export default function App() {
 
         {session ? (
           <SessionView />
+        ) : isPlacementOpen ? (
+          <PlacementFlow />
         ) : isWritingOpen ? (
           <div key="writing" className="animate-item-in">
             <WritingView />
@@ -171,7 +176,7 @@ export default function App() {
       </main>
 
       {/* Mobile bottom tab bar (≤5 icons for 375px + safe-area) */}
-      {!session && (
+      {!isFocusedFlow && (
         <nav
           aria-label="Мобильная навигация"
           className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-[var(--surface-nav)] backdrop-blur-md pb-safe lg:hidden"
