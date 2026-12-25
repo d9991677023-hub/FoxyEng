@@ -3,7 +3,7 @@ import { areAnswersEquivalent } from '../evaluator/normalizer';
 import { isCardDue, makeCardId, type StoredCard } from '../fsrs/scheduler';
 
 export type VerbTrainerMode = 'forms' | 'context';
-export type VerbPatternFilter = 'ALL' | 'AAA' | 'ABB' | 'ABC' | 'IAU';
+export type VerbPatternFilter = 'ALL' | 'AAA' | 'ABB' | 'ABC' | 'IAU' | 'OTHER';
 
 export interface IrregularVerbItem {
   lexeme: Lexeme;

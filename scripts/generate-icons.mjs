@@ -50,7 +50,7 @@ async function generateAnyIcon(size, bg) {
 
   return sharp(base)
     .composite([{ input: buildRoundedMaskSvg(size), blend: 'dest-in' }])
-    .png({ compressionLevel: 9 })
+    .png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 })
     .toBuffer();
 }
 
@@ -60,7 +60,7 @@ async function generateAppleTouchIcon(size, bg) {
     .flatten({ background: bg })
     .resize(size, size, { fit: 'cover', position: 'centre' })
     .removeAlpha()
-    .png({ compressionLevel: 9 })
+    .png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 })
     .toBuffer();
 }
 
@@ -113,7 +113,7 @@ async function generateMaskableIcon(size, bg) {
     create: { width: size, height: size, channels: 3, background: bg },
   })
     .composite([{ input: innerBlended, top, left }])
-    .png({ compressionLevel: 9 })
+    .png({ compressionLevel: 9, palette: true, quality: 90, effort: 10 })
     .toBuffer();
 }
 

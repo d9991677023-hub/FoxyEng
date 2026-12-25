@@ -3688,7 +3688,7 @@
         "irv-drink"
       ],
       "difficulty": 2,
-      "promptRu": "Выбери верную форму глагола паттерна i-a-u (drink – drank – drunk) после has.",
+      "promptRu": "Выбери верную форму глагола drink после has.",
       "hintRu": "После has всегда нужна третья форма (V3) с гласной u.",
       "explanationRu": "Глагол drink относится к ряду i–a–u (drink – drank – drunk). После has нужна третья форма — drunk.",
       "sentenceBefore": "She has already ",
@@ -3757,7 +3757,7 @@
         "irv-steal"
       ],
       "difficulty": 2,
-      "promptRu": "Выбери правильную форму V3 для пассивного залога (steal – stole – stolen).",
+      "promptRu": "Выбери правильную форму V3 глагола steal для пассивного залога.",
       "hintRu": "После was в пассиве нужна третья форма (V3).",
       "explanationRu": "В пассивном залоге (was + V3) для глагола steal (ABC) нужна третья форма stolen.",
       "sentenceBefore": "His bike was ",
@@ -3810,7 +3810,7 @@
         "irv-freeze"
       ],
       "difficulty": 2,
-      "promptRu": "Поставь предложение в Past Simple (freeze – froze – frozen).",
+      "promptRu": "Поставь предложение в Past Simple (глагол freeze).",
       "hintRu": "V2 от freeze — froze.",
       "explanationRu": "Глагол freeze меняется по паттерну ABC (freeze – froze – frozen). Для факта в прошлом нужен froze.",
       "sourceSentence": "The river freezes every January.",
@@ -3828,7 +3828,7 @@
         "irv-teach"
       ],
       "difficulty": 2,
-      "promptRu": "Перестрой утверждение в прошедшее время (teach – taught – taught).",
+      "promptRu": "Перестрой утверждение в прошедшее время (глагол teach).",
       "hintRu": "Не перепутай taught (teach) и thought (think).",
       "explanationRu": "Прошедшая форма от teach — taught: He taught French at college.",
       "sourceSentence": "He teaches French at college.",
@@ -3846,7 +3846,7 @@
         "irv-run"
       ],
       "difficulty": 2,
-      "promptRu": "Собери фразу в Present Perfect с глаголом run (run – ran – run): «У нас закончился кофе».",
+      "promptRu": "Собери фразу в Present Perfect с глаголом run: «У нас закончился кофе».",
       "hintRu": "У глагола run третья форма снова совпадает с первой: have run out of.",
       "explanationRu": "У глагола run (паттерн A-B-A: run – ran – run) после have стоит третья форма run, а не ran.",
       "correctSequence": [
@@ -3870,7 +3870,7 @@
         "irv-fly"
       ],
       "difficulty": 2,
-      "promptRu": "Собери вопрос об опыте с глаголом fly (fly – flew – flown).",
+      "promptRu": "Собери вопрос об опыте с глаголом fly.",
       "hintRu": "После Have you ever нужна третья форма — flown.",
       "explanationRu": "В вопросе об опыте используется третья форма flown: Have you ever flown to Japan?",
       "correctSequence": [
@@ -4019,7 +4019,7 @@
         "irv-lend"
       ],
       "difficulty": 2,
-      "promptRu": "Переведи на английский (глагол lend – lent – lent).",
+      "promptRu": "Переведи на английский (глагол lend).",
       "hintRu": "«Одолжил мне» = lent me.",
       "explanationRu": "Глагол lend («давать взаймы») в Past Simple имеет форму lent: He lent me his charger.",
       "sourceRu": "Он одолжил мне свою зарядку.",
@@ -4037,7 +4037,7 @@
         "irv-hide"
       ],
       "difficulty": 2,
-      "promptRu": "Переведи на английский в Present Perfect (hide – hid – hidden).",
+      "promptRu": "Переведи на английский в Present Perfect (глагол hide).",
       "hintRu": "После Where have you нужна третья форма hidden.",
       "explanationRu": "В Present Perfect используется третья форма hidden: Where have you hidden the keys?",
       "sourceRu": "Куда ты спрятал ключи?",
@@ -4055,7 +4055,7 @@
         "irv-forgive"
       ],
       "difficulty": 2,
-      "promptRu": "Переведи на английский (forgive – forgave – forgiven).",
+      "promptRu": "Переведи на английский (глагол forgive).",
       "hintRu": "В Present Perfect: She has already forgiven me.",
       "explanationRu": "После has нужна третья форма forgiven (как give – gave – given): She has already forgiven me.",
       "sourceRu": "Она уже простила меня.",

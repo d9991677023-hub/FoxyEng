@@ -188,6 +188,29 @@ export function isCardDue(stored: StoredCard, now: Date = new Date()): boolean {
   return new Date(stored.due).getTime() <= now.getTime();
 }
 
+export interface DueCardsBreakdown {
+  /** Уже изучавшиеся карточки, срок повтора которых наступил. */
+  review: number;
+  /** Ни разу не изучавшиеся карточки (State.New). */
+  fresh: number;
+}
+
+/**
+ * Разделяет карточки на реальные повторы (due и не New) и ещё не изученные (New).
+ */
+export function countDueCards(cards: StoredCard[], now: Date = new Date()): DueCardsBreakdown {
+  let review = 0;
+  let fresh = 0;
+  for (const card of cards) {
+    if (card.state === State.New) {
+      fresh += 1;
+    } else if (isCardDue(card, now)) {
+      review += 1;
+    }
+  }
+  return { review, fresh };
+}
+
 /**
  * Выбирает due-карточки, сортируя сначала самые просроченные и уже изучавшиеся.
  */

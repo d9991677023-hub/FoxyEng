@@ -257,7 +257,7 @@ export async function getAppSettings(): Promise<AppSettings> {
   const llm: LlmConfig = {
     provider,
     baseUrl: map.get('llmBaseUrl') || DEFAULT_LLM_CONFIG.baseUrl,
-    model: map.get('llmModel') || (provider === 'gemini' ? 'gemini-2.0-flash' : DEFAULT_LLM_CONFIG.model),
+    model: map.get('llmModel') || (provider === 'gemini' ? 'gemini-2.5-flash' : DEFAULT_LLM_CONFIG.model),
     apiKey: map.get('llmApiKey') || '',
   };
 
@@ -521,8 +521,7 @@ export async function getActiveMistakes(): Promise<ActiveMistakeEntry[]> {
   return getActiveMistakesFromLogs(logs);
 }
 
-export async function getDrillMistakeCounts(): Promise<Record<string, number>> {
-  const logs = await db.reviewLogs.toArray();
+export function getDrillMistakeCountsFromLogs(logs: ReviewLogEntry[]): Record<string, number> {
   const countedAttempts = new Set<string>();
   const counts: Record<string, number> = {};
 
@@ -545,6 +544,11 @@ export async function getDrillMistakeCounts(): Promise<Record<string, number>> {
   return counts;
 }
 
+export async function getDrillMistakeCounts(): Promise<Record<string, number>> {
+  const logs = await db.reviewLogs.toArray();
+  return getDrillMistakeCountsFromLogs(logs);
+}
+
 export async function recordDialogueCompleted(
   dialogueId: string,
   grammarNodeId: string,
@@ -563,8 +567,7 @@ export async function recordDialogueCompleted(
   });
 }
 
-export async function getDialogueLastSeenMap(): Promise<Record<string, string>> {
-  const logs = await db.reviewLogs.toArray();
+export function getDialogueLastSeenMapFromLogs(logs: ReviewLogEntry[]): Record<string, string> {
   const map: Record<string, string> = {};
   for (const log of logs) {
     if (!log.drillId.startsWith(DIALOGUE_LOG_PREFIX)) continue;
@@ -575,6 +578,54 @@ export async function getDialogueLastSeenMap(): Promise<Record<string, string>> 
     }
   }
   return map;
+}
+
+export async function getDialogueLastSeenMap(): Promise<Record<string, string>> {
+  const logs = await db.reviewLogs.toArray();
+  return getDialogueLastSeenMapFromLogs(logs);
+}
+
+export interface ProgressSnapshot {
+  cards: StoredCard[];
+  reviewLogs: ReviewLogEntry[];
+  writingEntries: WritingEntry[];
+  settings: AppSettings;
+  dailyStats: DailyStatEntry[];
+  reviewLogsCount: number;
+  activeMistakes: ActiveMistakeEntry[];
+  drillMistakeCounts: Record<string, number>;
+  lastDialogueSeenMap: Record<string, string>;
+}
+
+/**
+ * Читает каждую таблицу ровно один раз (в одной read-транзакции) и выводит
+ * производные агрегаты чистыми функциями. Раньше `reviewLogs` читался 4 раза
+ * на каждое обновление UI, что заметно тормозило при большой истории.
+ */
+export async function loadProgressSnapshot(): Promise<ProgressSnapshot> {
+  const [cards, reviewLogs, writingEntries, settings, dailyStats] = await db.transaction(
+    'r',
+    [db.cards, db.reviewLogs, db.writingEntries, db.settings, db.dailyStats],
+    () =>
+      Promise.all([
+        getAllCards(),
+        getAllReviewLogs(),
+        getAllWritingEntries(),
+        getAppSettings(),
+        getAllDailyStats(),
+      ])
+  );
+  return {
+    cards,
+    reviewLogs,
+    writingEntries,
+    settings,
+    dailyStats,
+    reviewLogsCount: reviewLogs.length,
+    activeMistakes: getActiveMistakesFromLogs(reviewLogs),
+    drillMistakeCounts: getDrillMistakeCountsFromLogs(reviewLogs),
+    lastDialogueSeenMap: getDialogueLastSeenMapFromLogs(reviewLogs),
+  };
 }
 
 export async function recordVerbAttempt(params: {

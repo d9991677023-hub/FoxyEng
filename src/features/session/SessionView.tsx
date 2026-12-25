@@ -13,6 +13,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible';
+import {
+  Dialog,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogPopup,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Progress, ProgressIndicator, ProgressTrack } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetHeader, SheetPanel, SheetPopup, SheetTitle } from '@/components/ui/sheet';
@@ -79,6 +87,8 @@ function getSpeakableText(drill: DrillTemplate): string {
 export function SessionView() {
   const session = useAppStore((s) => s.session);
   const grammarById = useAppStore((s) => s.catalog.grammarById);
+  const drillById = useAppStore((s) => s.catalog.drillById);
+  const activeMistakes = useAppStore((s) => s.activeMistakes);
   const audioAccent = useAppStore((s) => s.settings.audioAccent);
   const audioRate = useAppStore((s) => s.settings.audioRate);
   const revealHint = useAppStore((s) => s.revealHint);
@@ -89,9 +99,11 @@ export function SessionView() {
   const exitSession = useAppStore((s) => s.exitSession);
   const startSession = useAppStore((s) => s.startSession);
   const startMistakesSession = useAppStore((s) => s.startMistakesSession);
+  const startGrammarTopicSession = useAppStore((s) => s.startGrammarTopicSession);
 
   const [hotkeyCommand, setHotkeyCommand] = useState<HotkeyCommand | null>(null);
   const [ruleSheetOpen, setRuleSheetOpen] = useState(false);
+  const [exitDialogOpen, setExitDialogOpen] = useState(false);
 
   const currentItem = session && !session.completed ? session.items[session.currentIndex] : undefined;
   const isMicroRule = currentItem?.stage === 'micro_rule';
@@ -106,6 +118,27 @@ export function SessionView() {
     setHotkeyCommand(null);
     setRuleSheetOpen(false);
   }, [currentItem?.uid]);
+
+  const handleOpenRuleSheet = useCallback(() => {
+    if (!hasResult) {
+      revealHint();
+    }
+    setRuleSheetOpen(true);
+  }, [hasResult, revealHint]);
+
+  const handleRequestExit = useCallback(() => {
+    if (!session) return;
+    const isFreshStart =
+      session.currentIndex === 0 &&
+      !session.lastResult &&
+      session.correctCount === 0 &&
+      session.mistakeCount === 0;
+    if (isFreshStart) {
+      void exitSession({ keepDraft: false });
+      return;
+    }
+    setExitDialogOpen(true);
+  }, [session, exitSession]);
 
   const handleReplayAudio = useCallback(() => {
     if (!currentItem || currentItem.stage === 'micro_rule' || currentItem.stage === 'dialogue') {
@@ -160,7 +193,7 @@ export function SessionView() {
   }, [currentItem, revealHint]);
 
   useSessionHotkeys({
-    enabled: Boolean(session && !session.completed && !isDialogue && !ruleSheetOpen),
+    enabled: Boolean(session && !session.completed && !isDialogue && !ruleSheetOpen && !exitDialogOpen),
     hasResult,
     isMicroRule,
     onSelectOptionNumber: handleSelectOptionNumber,
@@ -176,6 +209,8 @@ export function SessionView() {
     const totalAttempts = session.correctCount + session.mistakeCount;
     const accuracy =
       totalAttempts > 0 ? Math.round((session.correctCount / totalAttempts) * 100) : 100;
+    const remainingMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
+    const canReplay = session.mode !== 'mistakes' || remainingMistakesCount > 0;
 
     return (
       <div className="animate-panel-in flex flex-1 flex-col items-center justify-center px-2 py-8 text-center">
@@ -214,17 +249,25 @@ export function SessionView() {
           >
             На главный экран
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={() =>
-              session.mode === 'mistakes' ? startMistakesSession() : startSession()
-            }
-            className="pressable min-h-12 w-full rounded-2xl text-sm font-semibold"
-          >
-            <RotateCcw className="h-4 w-4" />
-            Пройти ещё раз
-          </Button>
+          {canReplay && (
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={() => {
+                if (session.mode === 'mistakes') {
+                  startMistakesSession();
+                } else if (session.topicGrammarNodeId) {
+                  startGrammarTopicSession(session.topicGrammarNodeId);
+                } else {
+                  startSession();
+                }
+              }}
+              className="pressable min-h-12 w-full rounded-2xl text-sm font-semibold"
+            >
+              <RotateCcw className="h-4 w-4" />
+              Пройти ещё раз
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -253,7 +296,7 @@ export function SessionView() {
         <Button
           variant="outline"
           size="icon-xl"
-          onClick={() => void exitSession()}
+          onClick={handleRequestExit}
           aria-label="Выйти из сессии"
           className="pressable shrink-0 rounded-xl"
         >
@@ -331,7 +374,7 @@ export function SessionView() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    onClick={() => setRuleSheetOpen(true)}
+                    onClick={handleOpenRuleSheet}
                     className="pressable -my-2 -mr-2 min-h-11 rounded-xl px-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
                   >
                     <BookOpen className="h-3.5 w-3.5 text-primary" />
@@ -390,13 +433,18 @@ export function SessionView() {
           {/* Stable thumb-zone feedback & FSRS rating dock */}
           {session.lastResult && (
             <div
-              className={cn(
-                'animate-panel-in sticky bottom-0 -mx-4 mt-auto border-t px-4 pb-4 pt-4 pb-safe sm:-mx-6 sm:px-6',
-                session.lastResult.isCorrect
-                  ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-success-foreground'
-                  : 'border-[var(--destructive-border)] bg-[var(--destructive-soft)] text-destructive-foreground'
-              )}
+              role="status"
+              aria-live="polite"
+              className="animate-panel-in sticky bottom-0 -mx-4 mt-auto bg-background sm:-mx-6"
             >
+              <div
+                className={cn(
+                  'border-t px-4 pb-4 pt-4 pb-safe sm:px-6',
+                  session.lastResult.isCorrect
+                    ? 'border-[var(--success-border)] bg-[var(--success-soft)] text-success-foreground'
+                    : 'border-[var(--destructive-border)] bg-[var(--destructive-soft)] text-destructive-foreground'
+                )}
+              >
               <div
                 className={cn(
                   'flex items-center justify-between gap-2.5',
@@ -521,6 +569,7 @@ export function SessionView() {
                   Enter
                 </kbd>
               </Button>
+              </div>
             </div>
           )}
 
@@ -539,6 +588,52 @@ export function SessionView() {
           )}
         </div>
       )}
+
+      {/* Exit session confirmation Dialog */}
+      <Dialog open={exitDialogOpen} onOpenChange={setExitDialogOpen}>
+        <DialogPopup>
+          <DialogHeader>
+            <DialogTitle>Выйти из сессии?</DialogTitle>
+            <DialogDescription>
+              Пройденные шаги уже сохранены. Можно отложить сессию и продолжить с экрана «Сегодня»,
+              либо завершить её полностью.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="flex-col gap-2 sm:flex-col">
+            <Button
+              size="lg"
+              disabled={session.isCommittingStep}
+              onClick={() => {
+                setExitDialogOpen(false);
+                void exitSession({ keepDraft: true });
+              }}
+              className="pressable h-auto min-h-12 w-full whitespace-normal rounded-xl py-2.5 text-center text-sm font-semibold"
+            >
+              Сохранить и выйти
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              disabled={session.isCommittingStep}
+              onClick={() => {
+                setExitDialogOpen(false);
+                void exitSession({ keepDraft: false });
+              }}
+              className="pressable h-auto min-h-12 w-full whitespace-normal rounded-xl border-[var(--destructive-border)] py-2.5 text-center text-sm font-semibold text-destructive-foreground hover:bg-[var(--destructive-soft)]"
+            >
+              Завершить без продолжения
+            </Button>
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setExitDialogOpen(false)}
+              className="pressable min-h-11 w-full rounded-xl text-sm font-medium text-muted-foreground"
+            >
+              Остаться в сессии
+            </Button>
+          </DialogFooter>
+        </DialogPopup>
+      </Dialog>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Flame, BookOpen, Languages, AlertCircle, BarChart3, Loader2, RefreshCw, X } from 'lucide-react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -9,12 +9,32 @@ import { cn } from '@/lib/utils';
 import { useAppStore, type AppTab } from './store/useAppStore';
 import { TodayView } from './features/today/TodayView';
 import { GrammarView } from './features/grammar/GrammarView';
-import { VocabularyView } from './features/vocabulary/VocabularyView';
-import { MistakesView } from './features/mistakes/MistakesView';
-import { SettingsView } from './features/settings/SettingsView';
 import { SessionView } from './features/session/SessionView';
-import { WritingView } from './features/writing/WritingView';
-import { PlacementFlow } from './features/placement/PlacementFlow';
+
+const VocabularyView = lazy(() =>
+  import('./features/vocabulary/VocabularyView').then((m) => ({ default: m.VocabularyView }))
+);
+const MistakesView = lazy(() =>
+  import('./features/mistakes/MistakesView').then((m) => ({ default: m.MistakesView }))
+);
+const SettingsView = lazy(() =>
+  import('./features/settings/SettingsView').then((m) => ({ default: m.SettingsView }))
+);
+const WritingView = lazy(() =>
+  import('./features/writing/WritingView').then((m) => ({ default: m.WritingView }))
+);
+const PlacementFlow = lazy(() =>
+  import('./features/placement/PlacementFlow').then((m) => ({ default: m.PlacementFlow }))
+);
+
+function ViewFallback() {
+  return (
+    <div className="flex min-h-48 items-center justify-center gap-2 text-xs text-muted-foreground">
+      <Loader2 className="h-4 w-4 animate-spin text-primary" />
+      <span>Загружаем раздел…</span>
+    </div>
+  );
+}
 
 const NAV_ITEMS: ReadonlyArray<{ id: AppTab; label: string; icon: typeof Flame }> = [
   { id: 'today', label: 'Сегодня', icon: Flame },
@@ -27,6 +47,7 @@ const NAV_ITEMS: ReadonlyArray<{ id: AppTab; label: string; icon: typeof Flame }
 export default function App() {
   const isReady = useAppStore((s) => s.isReady);
   const error = useAppStore((s) => s.error);
+  const theme = useAppStore((s) => s.settings.theme);
   const activeTab = useAppStore((s) => s.activeTab);
   const session = useAppStore((s) => s.session);
   const isWritingOpen = useAppStore((s) => s.isWritingOpen);
@@ -34,6 +55,7 @@ export default function App() {
   const activeMistakes = useAppStore((s) => s.activeMistakes);
   const drillById = useAppStore((s) => s.catalog.drillById);
   const initialize = useAppStore((s) => s.initialize);
+  const clearError = useAppStore((s) => s.clearError);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
 
   const {
@@ -44,6 +66,17 @@ export default function App() {
   useEffect(() => {
     void initialize();
   }, [initialize]);
+
+  useEffect(() => {
+    if (theme !== 'system' || typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', mq.matches);
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, [theme]);
 
   const activeMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
   const isSessionInProgress = Boolean(session && !session.completed);
@@ -153,24 +186,41 @@ export default function App() {
             <AlertDescription className="text-xs font-medium text-destructive-foreground">
               {error}
             </AlertDescription>
+            <AlertAction>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Скрыть сообщение об ошибке"
+                onClick={clearError}
+                className="pressable min-h-11 min-w-11 rounded-xl"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </AlertAction>
           </Alert>
         )}
 
         {session ? (
           <SessionView />
         ) : isPlacementOpen ? (
-          <PlacementFlow />
+          <Suspense fallback={<ViewFallback />}>
+            <PlacementFlow />
+          </Suspense>
         ) : isWritingOpen ? (
           <div key="writing" className="animate-item-in">
-            <WritingView />
+            <Suspense fallback={<ViewFallback />}>
+              <WritingView />
+            </Suspense>
           </div>
         ) : (
           <div key={activeTab} className="animate-item-in">
-            {activeTab === 'today' && <TodayView />}
-            {activeTab === 'grammar' && <GrammarView />}
-            {activeTab === 'mistakes' && <MistakesView />}
-            {activeTab === 'vocabulary' && <VocabularyView />}
-            {activeTab === 'settings' && <SettingsView />}
+            <Suspense fallback={<ViewFallback />}>
+              {activeTab === 'today' && <TodayView />}
+              {activeTab === 'grammar' && <GrammarView />}
+              {activeTab === 'mistakes' && <MistakesView />}
+              {activeTab === 'vocabulary' && <VocabularyView />}
+              {activeTab === 'settings' && <SettingsView />}
+            </Suspense>
           </div>
         )}
       </main>

@@ -84,13 +84,17 @@ describe('writing local analyzer and BYOK LLM client', () => {
       {
         provider: 'gemini',
         baseUrl: '',
-        model: 'gemini-2.0-flash',
+        model: 'gemini-2.5-flash',
         apiKey: 'AIzaTestKey',
       },
       'Hello'
     );
-    expect(geminiReq.url).toContain(
-      'generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaTestKey'
+    expect(geminiReq.url).toBe(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent'
+    );
+    expect(geminiReq.url).not.toContain('AIzaTestKey');
+    expect((geminiReq.init.headers as Record<string, string>)['x-goog-api-key']).toBe(
+      'AIzaTestKey'
     );
   });
 

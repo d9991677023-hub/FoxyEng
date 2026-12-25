@@ -47,6 +47,7 @@ export function SettingsView() {
   const setProgressSubTab = useAppStore((s) => s.setProgressSubTab);
   const settings = useAppStore((s) => s.settings);
   const backupReminder = useAppStore((s) => s.backupReminder);
+  const storagePersistence = useAppStore((s) => s.storagePersistence);
   const streak = useAppStore((s) => s.streak);
   const dailyStats = useAppStore((s) => s.dailyStats);
   const drillMistakeCounts = useAppStore((s) => s.drillMistakeCounts);
@@ -493,7 +494,7 @@ export function SettingsView() {
                       value={settings.llm.provider}
                       onValueChange={(value) => {
                         if (value !== 'openai' && value !== 'gemini') return;
-                        const nextModel = value === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini';
+                        const nextModel = value === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini';
                         void updateLlmSettings({
                           provider: value as LlmProviderType,
                           model: nextModel,
@@ -534,7 +535,7 @@ export function SettingsView() {
                       value={settings.llm.model}
                       onChange={(e) => void updateLlmSettings({ model: e.target.value })}
                       placeholder={
-                        settings.llm.provider === 'gemini' ? 'gemini-2.0-flash' : 'gpt-4o-mini'
+                        settings.llm.provider === 'gemini' ? 'gemini-2.5-flash' : 'gpt-4o-mini'
                       }
                       className="rounded-xl bg-background [&_input]:min-h-11 [&_input]:text-xs"
                     />
@@ -598,6 +599,20 @@ export function SettingsView() {
                       ? `Экспорт: ${new Date(settings.lastBackupAt).toLocaleString('ru-RU')}`
                       : 'Экспорт ещё не выполнялся'}
                   </p>
+                  {storagePersistence !== 'unknown' && (
+                    <p
+                      className={cn(
+                        'mt-1 text-[11px] font-medium',
+                        storagePersistence === 'persisted'
+                          ? 'text-success-foreground'
+                          : 'text-muted-foreground'
+                      )}
+                    >
+                      {storagePersistence === 'persisted'
+                        ? 'Хранилище браузера защищено от автоочистки'
+                        : 'Браузер может очищать локальные данные при нехватке места — сохраняй JSON-бэкап'}
+                    </p>
+                  )}
                   {backupReminder.shouldRemind && (
                     <p className="mt-1 text-xs font-medium text-warning-foreground">
                       {backupReminder.reason === 'never'

@@ -32,6 +32,7 @@ export function TodayView() {
   const streak = useAppStore((s) => s.streak);
   const streakStatus = useAppStore((s) => s.streakStatus);
   const dueCardsCount = useAppStore((s) => s.dueCardsCount);
+  const newCardsCount = useAppStore((s) => s.newCardsCount);
   const todayCompletedDrills = useAppStore((s) => s.todayCompletedDrills);
   const dailyGoal = useAppStore((s) => s.settings.dailyGoal);
   const sessionLength = useAppStore((s) => s.settings.sessionLength);
@@ -57,7 +58,6 @@ export function TodayView() {
   const goalPct = Math.min(100, Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100));
   const goalReached = todayCompletedDrills >= dailyGoal;
   const preset = SESSION_LENGTH_PRESETS[sessionLength];
-  const sessionDrillLabel = Math.min(drillsCount, preset.targetTotal);
   const showIosInstallHint = detectBrowserIosInstallEligible(iosInstallDismissed);
   const draftStepNumber = sessionDraft ? sessionDraft.currentIndex + 1 : 0;
   const draftTotalSteps = sessionDraft ? sessionDraft.items.length : 0;
@@ -233,12 +233,10 @@ export function TodayView() {
           size="xl"
           disabled={isSwitchingPacks || drillsCount === 0}
           onClick={() => startSession()}
-          className="pressable mt-5 min-h-13 w-full rounded-2xl text-[15px] font-semibold"
+          className="pressable mt-5 h-auto min-h-13 w-full whitespace-normal rounded-2xl py-3 text-center text-[15px] font-semibold"
         >
           <Play className="h-4 w-4 fill-current" />
-          <span>
-            Начать сессию • {preset.shortLabelRu} ({sessionDrillLabel} дриллов)
-          </span>
+          <span>Начать сессию · ~{preset.shortLabelRu}</span>
         </Button>
       </Card>
 
@@ -252,8 +250,12 @@ export function TodayView() {
           <div className="tabular-nums mt-1.5 text-2xl font-bold leading-none text-foreground">
             {dueCardsCount}
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {dueCardsCount > 0 ? 'готовы к разминке' : 'всё повторено'}
+          <p className="tabular-nums mt-1 text-xs text-muted-foreground">
+            {dueCardsCount > 0
+              ? 'готовы к разминке'
+              : newCardsCount > 0
+                ? `${newCardsCount} новых к изучению`
+                : 'всё повторено'}
           </p>
         </div>
 
@@ -306,7 +308,7 @@ export function TodayView() {
 
       {/* Content packs switcher */}
       <Card className="overflow-hidden rounded-2xl">
-        <CardHeader className="flex-row items-center justify-between gap-2 px-4 py-2.5">
+        <CardHeader className="flex flex-row items-center justify-between gap-2 px-4 py-2.5">
           <div className="flex items-center gap-2">
             <CardTitle className="text-sm font-semibold">Активные паки</CardTitle>
             {isSwitchingPacks ? (
@@ -372,7 +374,7 @@ export function TodayView() {
 
       {/* Session roadmap */}
       <Card className="rounded-2xl">
-        <CardHeader className="flex-row items-center justify-between gap-2 px-4 pb-1 pt-3">
+        <CardHeader className="flex flex-row items-center justify-between gap-2 px-4 pb-1 pt-3">
           <CardTitle className="text-sm font-semibold">Как строится сессия</CardTitle>
           <Button
             variant="ghost"

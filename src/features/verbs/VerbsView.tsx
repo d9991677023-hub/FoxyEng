@@ -24,6 +24,7 @@ import {
   enqueueVerbRetry,
   filterVerbsByPattern,
   hasContextGapExample,
+  type IrregularVerbItem,
   type VerbDrillPrompt,
   type VerbPatternFilter,
   type VerbTrainerMode,
@@ -37,7 +38,16 @@ const PATTERN_FILTERS: ReadonlyArray<{ id: VerbPatternFilter; label: string }> =
   { id: 'ABB', label: 'A-B-B' },
   { id: 'ABC', label: 'A-B-C' },
   { id: 'IAU', label: 'i-a-u' },
+  { id: 'OTHER', label: 'A-B-A / др.' },
 ];
+
+const PATTERN_LABELS: Readonly<Record<IrregularVerbItem['pattern'], string>> = {
+  AAA: 'A-A-A',
+  ABB: 'A-B-B',
+  ABC: 'A-B-C',
+  IAU: 'i-a-u',
+  OTHER: 'A-B-A / др.',
+};
 
 export function VerbsView() {
   const packs = useAppStore((s) => s.catalog.packs);
@@ -248,7 +258,7 @@ export function VerbsView() {
               <div>
                 <div className="flex items-center gap-1.5">
                   <Badge variant="secondary" className="font-semibold">
-                    {current.verb.pattern}
+                    {PATTERN_LABELS[current.verb.pattern]}
                   </Badge>
                   {current.isRetry && (
                     <Badge variant="warning" className="font-semibold">
@@ -282,7 +292,7 @@ export function VerbsView() {
                     value={inputV2}
                     disabled={Boolean(feedback)}
                     onChange={(e) => setInputV2(e.target.value)}
-                    placeholder="broke"
+                    placeholder="V2…"
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
@@ -297,7 +307,7 @@ export function VerbsView() {
                     value={inputV3}
                     disabled={Boolean(feedback)}
                     onChange={(e) => setInputV3(e.target.value)}
-                    placeholder="broken"
+                    placeholder="V3…"
                     autoCapitalize="none"
                     autoCorrect="off"
                     spellCheck={false}
@@ -482,7 +492,7 @@ export function VerbsView() {
                 <span>{verb.lexeme.translationRu}</span>
                 {verb.ipa && <span className="opacity-75">{verb.ipa}</span>}
                 <Badge variant="secondary" size="sm" className="font-semibold">
-                  {verb.pattern}
+                  {PATTERN_LABELS[verb.pattern]}
                 </Badge>
               </div>
             </div>

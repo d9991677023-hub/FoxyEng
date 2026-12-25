@@ -14,15 +14,8 @@ import {
   deleteWritingEntry,
   ensureCardsSeeded,
   formatLocalDate,
-  getActiveMistakes,
-  getAllCards,
-  getAllDailyStats,
-  getAllReviewLogs,
-  getAllWritingEntries,
   getAppSettings,
-  getDialogueLastSeenMap,
-  getDrillMistakeCounts,
-  getReviewLogsCount,
+  loadProgressSnapshot,
   markSessionCompleted,
   recordDialogueCompleted,
   recordDrillResult,
@@ -34,6 +27,7 @@ import {
   type ActiveMistakeEntry,
   type AppSettings,
   type DailyStatEntry,
+  type ProgressSnapshot,
   type ReviewLogEntry,
   type StreakStatus,
   type ThemeMode,
@@ -58,9 +52,9 @@ import {
   type PlacementSummary,
 } from '../core/placement/evaluator';
 import {
+  countDueCards,
   createNewStoredCard,
   deriveDefaultRating,
-  isCardDue,
   makeCardId,
   previewNextIntervals,
   type ReviewRating,
@@ -82,6 +76,7 @@ import {
   toSessionDraftItems,
   type SessionDraft,
 } from '../core/session/draft';
+import { requestPersistentStorage, type StoragePersistenceStatus } from '../core/pwa/storagePersistence';
 import type { VerbTrainerMode } from '../core/verbs/trainer';
 import type { LlmConfig } from '../core/writing/llmClient';
 
@@ -92,6 +87,8 @@ export type SessionMode = 'daily' | 'mistakes';
 
 export interface ActiveSessionState {
   mode: SessionMode;
+  /** Тема, если сессия запущена из «Правил» (для кнопки «Пройти ещё раз»). */
+  topicGrammarNodeId: string | null;
   items: SessionItem[];
   currentIndex: number;
   retryCounter: number;
@@ -148,7 +145,11 @@ interface AppStore {
   audioCacheProgress: PrecacheProgress | null;
   streak: number;
   streakStatus: StreakStatus;
+  /** Изучавшиеся карточки, срок повтора которых наступил (без новых). */
   dueCardsCount: number;
+  /** Ещё не изученные карточки (FSRS State.New). */
+  newCardsCount: number;
+  storagePersistence: StoragePersistenceStatus;
   todayCompletedDrills: number;
   drillMistakeCounts: Record<string, number>;
   selectedGrammarId: string | null;
@@ -157,6 +158,7 @@ interface AppStore {
 
   initialize: () => Promise<void>;
   refreshData: () => Promise<void>;
+  clearError: () => void;
   setActiveTab: (tab: AppTab) => void;
   setVocabSubTab: (tab: VocabSubTab) => void;
   setProgressSubTab: (tab: ProgressSubTab) => void;
@@ -203,7 +205,8 @@ interface AppStore {
   selectPendingRating: (rating: ReviewRating) => void;
   completeDialogueStep: (dialogue: Dialogue, skipped?: boolean) => Promise<void>;
   nextSessionStep: () => Promise<void>;
-  exitSession: () => Promise<void>;
+  /** keepDraft=true — «Сохранить и выйти»: черновик остаётся для продолжения с экрана «Сегодня». */
+  exitSession: (options?: { keepDraft?: boolean }) => Promise<void>;
 
   exportBackup: () => Promise<string>;
   importBackup: (rawJson: string) => Promise<ImportSummary>;
@@ -283,6 +286,66 @@ function persistSessionDraft(session: ActiveSessionState): SessionDraft | null {
   return draft;
 }
 
+/**
+ * Переводит снимок прогресса из core/db в поля стора (единый путь для initialize/refreshData).
+ */
+function deriveProgressState(snapshot: ProgressSnapshot, now: Date) {
+  const todayKey = formatLocalDate(now);
+  const todayStat = snapshot.dailyStats.find((s) => s.date === todayKey);
+  const streakStatus = computeStreakWithFreeze(snapshot.dailyStats, now);
+  const due = countDueCards(snapshot.cards, now);
+  return {
+    cards: snapshot.cards,
+    reviewLogs: snapshot.reviewLogs,
+    writingEntries: snapshot.writingEntries,
+    settings: snapshot.settings,
+    dailyStats: snapshot.dailyStats,
+    reviewLogsCount: snapshot.reviewLogsCount,
+    activeMistakes: snapshot.activeMistakes,
+    lastDialogueSeenMap: snapshot.lastDialogueSeenMap,
+    drillMistakeCounts: snapshot.drillMistakeCounts,
+    backupReminder: computeBackupReminder(
+      snapshot.settings,
+      snapshot.dailyStats,
+      snapshot.reviewLogsCount,
+      now
+    ),
+    streak: streakStatus.streak,
+    streakStatus,
+    dueCardsCount: due.review,
+    newCardsCount: due.fresh,
+    todayCompletedDrills: todayStat?.completedDrills ?? 0,
+  };
+}
+
+function createSessionState(
+  params: Pick<ActiveSessionState, 'mode' | 'items' | 'drillCount'> &
+    Partial<Pick<ActiveSessionState, 'warmupCount' | 'microRuleCount' | 'dialogueCount' | 'topicGrammarNodeId'>>
+): ActiveSessionState {
+  return {
+    mode: params.mode,
+    topicGrammarNodeId: params.topicGrammarNodeId ?? null,
+    items: params.items,
+    currentIndex: 0,
+    retryCounter: 0,
+    warmupCount: params.warmupCount ?? 0,
+    microRuleCount: params.microRuleCount ?? 0,
+    drillCount: params.drillCount,
+    dialogueCount: params.dialogueCount ?? 0,
+    correctCount: 0,
+    mistakeCount: 0,
+    retriedDrillIds: [],
+    hintVisible: false,
+    lastResult: null,
+    pendingDefaultRating: null,
+    selectedRating: null,
+    pendingIntervalPreview: null,
+    pendingCheckedAt: null,
+    isCommittingStep: false,
+    completed: params.items.length === 0,
+  };
+}
+
 const EMPTY_STREAK_STATUS: StreakStatus = {
   streak: 0,
   freezeAvailable: true,
@@ -320,6 +383,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
   streak: 0,
   streakStatus: EMPTY_STREAK_STATUS,
   dueCardsCount: 0,
+  newCardsCount: 0,
+  storagePersistence: 'unknown',
   todayCompletedDrills: 0,
   drillMistakeCounts: {},
   selectedGrammarId: null,
@@ -336,34 +401,18 @@ export const useAppStore = create<AppStore>((set, get) => ({
       const grammarIds = catalog.grammarNodes.map((g) => g.id);
       const lexemeIds = catalog.lexemes.map((l) => l.id);
 
-      const [
-        cards,
-        reviewLogs,
-        writingEntries,
-        dailyStats,
-        drillMistakeCounts,
-        reviewLogsCount,
-        activeMistakes,
-        lastDialogueSeenMap,
-      ] = await Promise.all([
-        ensureCardsSeeded(grammarIds, lexemeIds),
-        getAllReviewLogs(),
-        getAllWritingEntries(),
-        getAllDailyStats(),
-        getDrillMistakeCounts(),
-        getReviewLogsCount(),
-        getActiveMistakes(),
-        getDialogueLastSeenMap(),
-      ]);
+      await ensureCardsSeeded(grammarIds, lexemeIds);
+      const snapshot = await loadProgressSnapshot();
 
       void audioService.initManifest().then(() => {
         set({ audioManifestStats: audioService.getManifestStats() });
       });
 
+      void requestPersistentStorage().then((storagePersistence) => {
+        set({ storagePersistence });
+      });
+
       const now = new Date();
-      const todayKey = formatLocalDate(now);
-      const todayStat = dailyStats.find((s) => s.date === todayKey);
-      const streakStatus = computeStreakWithFreeze(dailyStats, now);
       const rawDraft = loadSessionDraft(now);
       const sessionDraft =
         rawDraft && hydrateSessionItems(rawDraft, catalog) ? rawDraft : null;
@@ -373,26 +422,13 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
       const showInitialOnboarding = shouldPromptInitialOnboarding({
         onboardingCompleted: settings.onboardingCompleted,
-        totalReviewLogs: reviewLogsCount,
+        totalReviewLogs: snapshot.reviewLogsCount,
       });
 
       set({
+        ...deriveProgressState(snapshot, now),
         catalog,
         activePackIds: catalog.packs.map((p) => p.id),
-        cards,
-        reviewLogs,
-        writingEntries,
-        settings,
-        dailyStats,
-        reviewLogsCount,
-        activeMistakes,
-        lastDialogueSeenMap,
-        backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
-        drillMistakeCounts,
-        streak: streakStatus.streak,
-        streakStatus,
-        dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
-        todayCompletedDrills: todayStat?.completedDrills ?? 0,
         sessionDraft,
         isPlacementOpen: showInitialOnboarding,
         placementMode: 'welcome',
@@ -409,49 +445,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   refreshData: async () => {
-    const [
-      cards,
-      reviewLogs,
-      writingEntries,
-      settings,
-      dailyStats,
-      drillMistakeCounts,
-      reviewLogsCount,
-      activeMistakes,
-      lastDialogueSeenMap,
-    ] = await Promise.all([
-      getAllCards(),
-      getAllReviewLogs(),
-      getAllWritingEntries(),
-      getAppSettings(),
-      getAllDailyStats(),
-      getDrillMistakeCounts(),
-      getReviewLogsCount(),
-      getActiveMistakes(),
-      getDialogueLastSeenMap(),
-    ]);
-    const now = new Date();
-    const todayKey = formatLocalDate(now);
-    const todayStat = dailyStats.find((s) => s.date === todayKey);
-    const streakStatus = computeStreakWithFreeze(dailyStats, now);
-    applyThemeToDocument(settings.theme);
-    set({
-      cards,
-      reviewLogs,
-      writingEntries,
-      settings,
-      dailyStats,
-      reviewLogsCount,
-      activeMistakes,
-      lastDialogueSeenMap,
-      backupReminder: computeBackupReminder(settings, dailyStats, reviewLogsCount, now),
-      drillMistakeCounts,
-      streak: streakStatus.streak,
-      streakStatus,
-      dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
-      todayCompletedDrills: todayStat?.completedDrills ?? 0,
-    });
+    const snapshot = await loadProgressSnapshot();
+    applyThemeToDocument(snapshot.settings.theme);
+    set(deriveProgressState(snapshot, new Date()));
   },
+
+  clearError: () => set({ error: null }),
 
   setActiveTab: (tab) => set({ activeTab: tab, isWritingOpen: false, isPlacementOpen: false }),
 
@@ -510,7 +509,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
         activePackIds: catalog.packs.map((p) => p.id),
         cards,
         settings: updated,
-        dueCardsCount: cards.filter((c) => isCardDue(c, now)).length,
+        dueCardsCount: countDueCards(cards, now).review,
+        newCardsCount: countDueCards(cards, now).fresh,
         sessionDraft: null,
         isPlacementOpen: false,
         isSwitchingPacks: false,
@@ -678,27 +678,14 @@ export const useAppStore = create<AppStore>((set, get) => ({
       maxDrills: options?.maxDrills,
     });
 
-    const nextSession: ActiveSessionState = {
+    const nextSession = createSessionState({
       mode: 'daily',
       items: built.items,
-      currentIndex: 0,
-      retryCounter: 0,
       warmupCount: built.warmupCount,
       microRuleCount: built.microRuleCount,
       drillCount: built.drillCount,
       dialogueCount: built.dialogueCount,
-      correctCount: 0,
-      mistakeCount: 0,
-      retriedDrillIds: [],
-      hintVisible: false,
-      lastResult: null,
-      pendingDefaultRating: null,
-      selectedRating: null,
-      pendingIntervalPreview: null,
-      pendingCheckedAt: null,
-      isCommittingStep: false,
-      completed: built.items.length === 0,
-    };
+    });
 
     const sessionDraft = persistSessionDraft(nextSession);
     set({
@@ -721,27 +708,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const built = buildMistakesSession(filteredIds, catalog.packs, { limit: 12 });
     if (built.items.length === 0) return;
 
-    const nextSession: ActiveSessionState = {
+    const nextSession = createSessionState({
       mode: 'mistakes',
       items: built.items,
-      currentIndex: 0,
-      retryCounter: 0,
-      warmupCount: 0,
-      microRuleCount: 0,
       drillCount: built.drillCount,
-      dialogueCount: 0,
-      correctCount: 0,
-      mistakeCount: 0,
-      retriedDrillIds: [],
-      hintVisible: false,
-      lastResult: null,
-      pendingDefaultRating: null,
-      selectedRating: null,
-      pendingIntervalPreview: null,
-      pendingCheckedAt: null,
-      isCommittingStep: false,
-      completed: false,
-    };
+    });
 
     const sessionDraft = persistSessionDraft(nextSession);
     set({
@@ -759,27 +730,12 @@ export const useAppStore = create<AppStore>((set, get) => ({
     const built = buildMistakesSession(topicDrillIds, catalog.packs, { limit: 10 });
     if (built.items.length === 0) return;
 
-    const nextSession: ActiveSessionState = {
+    const nextSession = createSessionState({
       mode: 'daily',
       items: built.items,
-      currentIndex: 0,
-      retryCounter: 0,
-      warmupCount: 0,
-      microRuleCount: 0,
       drillCount: built.drillCount,
-      dialogueCount: 0,
-      correctCount: 0,
-      mistakeCount: 0,
-      retriedDrillIds: [],
-      hintVisible: false,
-      lastResult: null,
-      pendingDefaultRating: null,
-      selectedRating: null,
-      pendingIntervalPreview: null,
-      pendingCheckedAt: null,
-      isCommittingStep: false,
-      completed: false,
-    };
+      topicGrammarNodeId: grammarNodeId,
+    });
 
     const sessionDraft = persistSessionDraft(nextSession);
     set({
@@ -801,6 +757,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
 
     const resumedSession: ActiveSessionState = {
       mode: sessionDraft.mode,
+      topicGrammarNodeId: null,
       items: hydrated.items,
       currentIndex: hydrated.adjustedIndex,
       retryCounter: sessionDraft.retryCounter,
@@ -1028,9 +985,22 @@ export const useAppStore = create<AppStore>((set, get) => ({
     }
   },
 
-  exitSession: async () => {
+  exitSession: async (options) => {
     const { session } = get();
     audioService.stop();
+
+    if (options?.keepDraft && session && !session.completed) {
+      if (session.lastResult && !session.isCommittingStep) {
+        // Проверенный ответ фиксируем стандартным путём «Далее» (единственная запись FSRS),
+        // который также обновляет черновик на следующий шаг.
+        await get().nextSessionStep();
+      } else {
+        persistSessionDraft(session);
+      }
+      const draft = loadSessionDraft(new Date());
+      set({ session: null, sessionDraft: draft });
+      return;
+    }
 
     if (session && session.lastResult && !session.isCommittingStep) {
       const current = session.items[session.currentIndex];

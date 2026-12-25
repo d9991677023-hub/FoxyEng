@@ -167,10 +167,10 @@ export function GrammarRuleCard({
           >
             <TabsList className="grid w-full grid-cols-2 rounded-2xl p-1">
               <TabsTab value="full" className="min-h-11 rounded-xl text-xs font-semibold">
-                Подробно с примерами
+                Подробно
               </TabsTab>
               <TabsTab value="compact" className="min-h-11 rounded-xl text-xs font-semibold">
-                Кратко (шпаргалка)
+                Шпаргалка
               </TabsTab>
             </TabsList>
           </Tabs>

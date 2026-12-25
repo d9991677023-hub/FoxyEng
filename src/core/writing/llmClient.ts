@@ -82,14 +82,15 @@ export function buildLlmRequest(
     'You are an English tutor for Russian speakers. Respond ONLY with a valid JSON object matching the requested schema.';
 
   if (config.provider === 'gemini') {
-    const model = encodeURIComponent(config.model.trim() || 'gemini-2.0-flash');
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(config.apiKey.trim())}`;
+    const model = encodeURIComponent(config.model.trim() || 'gemini-2.5-flash');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     return {
       url,
       init: {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'x-goog-api-key': config.apiKey.trim(),
         },
         body: JSON.stringify({
           systemInstruction: {

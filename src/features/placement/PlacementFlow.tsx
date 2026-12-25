@@ -331,7 +331,7 @@ export function PlacementFlow() {
                   )}
                 >
                   <span className="text-xs font-bold">~{preset.minutes} мин</span>
-                  <span className="text-[11px] opacity-80">{preset.labelRu}</span>
+                  <span className="text-[11px] opacity-80">{preset.labelRu.replace(/\s*\(.*\)$/, '')}</span>
                 </Button>
               );
             })}
@@ -359,7 +359,7 @@ export function PlacementFlow() {
               size="lg"
               disabled={isSwitchingPacks}
               onClick={() => void handleApplySelfAssessment('open_weak_theory')}
-              className="pressable min-h-12 w-full rounded-xl bg-[var(--info-soft)] text-sm font-semibold text-info-foreground hover:bg-[var(--info-soft)]/80"
+              className="pressable h-auto min-h-12 w-full whitespace-normal rounded-xl bg-[var(--info-soft)] py-2.5 text-center text-sm font-semibold text-info-foreground hover:bg-[var(--info-soft)]/80"
             >
               <BookOpen className="h-4 w-4" />
               Сначала почитать теорию
@@ -370,7 +370,7 @@ export function PlacementFlow() {
             size="sm"
             disabled={isSwitchingPacks}
             onClick={() => void handleApplySelfAssessment('today')}
-            className="pressable min-h-10 w-full rounded-xl text-xs font-medium text-muted-foreground"
+            className="pressable h-auto min-h-10 w-full whitespace-normal rounded-xl py-2 text-center text-xs font-medium text-muted-foreground"
           >
             Применить план и открыть экран «Сегодня»
           </Button>
@@ -463,11 +463,11 @@ export function PlacementFlow() {
             type="button"
             variant="ghost"
             onClick={() => handleAnswer(null)}
-            className="pressable mt-1 flex min-h-12 w-full items-center justify-between rounded-2xl border border-dashed border-border px-4 text-xs font-semibold text-muted-foreground hover:bg-muted/55 hover:text-foreground"
+            className="pressable mt-1 flex h-auto min-h-12 w-full items-center justify-between whitespace-normal rounded-2xl border border-dashed border-border px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground hover:bg-muted/55 hover:text-foreground"
           >
-            <span className="flex items-center gap-2">
-              <HelpCircle className="h-4 w-4" />
-              Не знаю / Не уверен — отметить как зону роста
+            <span className="flex min-w-0 items-center gap-2">
+              <HelpCircle className="h-4 w-4 shrink-0" />
+              Не знаю — отметить как зону роста
             </span>
             <kbd className="hidden rounded-md border border-border bg-muted px-2 py-0.5 font-sans text-[10px] font-semibold sm:inline-flex">
               0
@@ -697,7 +697,7 @@ export function PlacementFlow() {
               variant="ghost"
               size="sm"
               onClick={() => setShowAllPacks((v) => !v)}
-              className="pressable min-h-10 w-full rounded-xl text-xs font-medium text-muted-foreground"
+              className="pressable h-auto min-h-10 w-full whitespace-normal rounded-xl py-2 text-center text-xs font-medium text-muted-foreground"
             >
               {showAllPacks
                 ? 'Свернуть список паков'
@@ -726,7 +726,7 @@ export function PlacementFlow() {
               )}
             >
               <span className="text-xs font-bold">~{preset.minutes} мин</span>
-              <span className="text-[10px] opacity-80">{preset.labelRu}</span>
+              <span className="text-[10px] opacity-80">{preset.labelRu.replace(/\s*\(.*\)$/, '')}</span>
             </Button>
           );
         })}
@@ -753,10 +753,10 @@ export function PlacementFlow() {
           size="lg"
           disabled={isSwitchingPacks}
           onClick={() => void handleApplyDiagnosticResult('open_weak_theory')}
-          className="pressable min-h-12 w-full rounded-2xl bg-[var(--info-soft)] text-sm font-semibold text-info-foreground hover:bg-[var(--info-soft)]/80"
+          className="pressable h-auto min-h-12 w-full whitespace-normal rounded-2xl bg-[var(--info-soft)] py-2.5 text-center text-sm font-semibold text-info-foreground hover:bg-[var(--info-soft)]/80"
         >
           <BookOpen className="h-4 w-4" />
-          Сначала почитать теорию по слабой теме
+          Теория по слабой теме
         </Button>
 
         <Button
@@ -764,7 +764,7 @@ export function PlacementFlow() {
           size="sm"
           disabled={isSwitchingPacks}
           onClick={() => void handleApplyDiagnosticResult('today')}
-          className="pressable min-h-10 w-full rounded-xl text-xs font-medium text-muted-foreground"
+          className="pressable h-auto min-h-10 w-full whitespace-normal rounded-xl py-2 text-center text-xs font-medium text-muted-foreground"
         >
           Применить план и перейти на экран «Сегодня»
         </Button>
