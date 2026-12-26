@@ -1,4 +1,6 @@
-export type HapticPattern = 'tap' | 'success' | 'error' | 'celebrate';
+import { getTelegramWebApp, isTelegramMiniApp } from '../telegram/telegramService';
+
+export type HapticPattern = 'tap' | 'success' | 'error' | 'warning' | 'celebrate';
 
 export interface FeedbackPreferences {
   hapticsEnabled: boolean;
@@ -9,6 +11,7 @@ const VIBRATION_PATTERNS: Record<HapticPattern, number | number[]> = {
   tap: 10,
   success: [15, 40, 22],
   error: [30, 35, 30],
+  warning: [20, 40, 20],
   celebrate: [18, 35, 18, 35, 32],
 };
 
@@ -29,6 +32,10 @@ const UI_SOUND_PATTERNS: Record<HapticPattern, ToneStep[]> = {
   error: [
     { freq: 240, durationSec: 0.09, delaySec: 0, type: 'sawtooth', gain: 0.045 },
     { freq: 185, durationSec: 0.13, delaySec: 0.08, type: 'sawtooth', gain: 0.04 },
+  ],
+  warning: [
+    { freq: 440, durationSec: 0.07, delaySec: 0, type: 'triangle', gain: 0.055 },
+    { freq: 392, durationSec: 0.09, delaySec: 0.06, type: 'triangle', gain: 0.05 },
   ],
   celebrate: [
     { freq: 523.25, durationSec: 0.08, delaySec: 0, type: 'triangle', gain: 0.065 },
@@ -67,6 +74,16 @@ class HapticsService {
     return { ...this.prefs };
   }
 
+  isTelegramHapticsSupported(): boolean {
+    if (!isTelegramMiniApp()) return false;
+    const hf = getTelegramWebApp()?.HapticFeedback;
+    return Boolean(
+      hf &&
+        typeof hf.impactOccurred === 'function' &&
+        typeof hf.notificationOccurred === 'function'
+    );
+  }
+
   isVibrationSupported(): boolean {
     return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
   }
@@ -76,17 +93,25 @@ class HapticsService {
   }
 
   isHapticsSupported(): boolean {
-    return this.isVibrationSupported() || this.isIosTapticSupported();
+    return (
+      this.isTelegramHapticsSupported() ||
+      this.isVibrationSupported() ||
+      this.isIosTapticSupported()
+    );
   }
 
   /**
-   * Запускает тактильный отклик (Android Vibration API или iOS 17.4+ Taptic Engine switch-трюк)
-   * и/или короткий звук интерфейса.
+   * Запускает тактильный отклик по приоритету:
+   * 1. Telegram WebApp HapticFeedback (внутри Telegram Mini App)
+   * 2. navigator.vibrate (Android)
+   * 3. iOS 17.4+ Taptic Engine switch-трюк (iOS Safari PWA)
    * Вызывать строго синхронно в контексте пользовательского жеста (клик/тап).
    */
   trigger(pattern: HapticPattern = 'tap'): void {
     if (this.prefs.hapticsEnabled) {
-      if (this.isVibrationSupported()) {
+      if (this.isTelegramHapticsSupported()) {
+        this.triggerTelegramHaptic(pattern);
+      } else if (this.isVibrationSupported()) {
         try {
           navigator.vibrate(VIBRATION_PATTERNS[pattern]);
         } catch {
@@ -99,6 +124,30 @@ class HapticsService {
 
     if (this.prefs.uiSoundsEnabled) {
       this.playToneSequence(UI_SOUND_PATTERNS[pattern]);
+    }
+  }
+
+  private triggerTelegramHaptic(pattern: HapticPattern): void {
+    const hf = getTelegramWebApp()?.HapticFeedback;
+    if (!hf) return;
+    try {
+      switch (pattern) {
+        case 'tap':
+          hf.impactOccurred('light');
+          break;
+        case 'success':
+        case 'celebrate':
+          hf.notificationOccurred('success');
+          break;
+        case 'error':
+          hf.notificationOccurred('error');
+          break;
+        case 'warning':
+          hf.notificationOccurred('warning');
+          break;
+      }
+    } catch {
+      // Ignore Telegram HapticFeedback errors
     }
   }
 

@@ -26,6 +26,8 @@ import { Switch } from '@/components/ui/switch';
 import { hapticsService } from '@/core/feedback/hapticsService';
 import { getNotificationPreview, type NagLevel } from '@/core/notifications/escalation';
 import { generateDailyReminderIcs, triggerIcsDownload } from '@/core/notifications/icsCalendar';
+import { isTelegramBotConfigured } from '@/core/telegram/botSync';
+import { isTelegramMiniApp } from '@/core/telegram/telegramService';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -49,8 +51,10 @@ export function NotificationsSection() {
   const activeMistakes = useAppStore((s) => s.activeMistakes);
   const drillById = useAppStore((s) => s.catalog.drillById);
   const toggleWebPush = useAppStore((s) => s.toggleWebPush);
+  const toggleBotNotifications = useAppStore((s) => s.toggleBotNotifications);
   const updateNotificationPreferences = useAppStore((s) => s.updateNotificationPreferences);
   const sendTestPushNotification = useAppStore((s) => s.sendTestPushNotification);
+  const sendTelegramTestNotification = useAppStore((s) => s.sendTelegramTestNotification);
   const setHapticsEnabled = useAppStore((s) => s.setHapticsEnabled);
   const setUiSoundsEnabled = useAppStore((s) => s.setUiSoundsEnabled);
 
@@ -61,8 +65,12 @@ export function NotificationsSection() {
   const [isSendingTest, setIsSendingTest] = useState(false);
   const [feedbackTested, setFeedbackTested] = useState(false);
 
+  const inTelegram = isTelegramMiniApp();
+  const tgBotConfigured = isTelegramBotConfigured();
   const { notifications } = settings;
   const isPushActive = pushCapability === 'subscribed' && notifications.pushEnabled;
+  const isTelegramActive = inTelegram && notifications.botNotificationsEnabled;
+  const showScheduleSettings = inTelegram ? isTelegramActive : isPushActive;
   const isSwitchDisabled =
     isUpdatingPush ||
     pushCapability === 'unconfigured' ||
@@ -85,8 +93,11 @@ export function NotificationsSection() {
     weakTopic: previewWeakTopic,
   });
 
-  const statusBadge =
-    isPushActive
+  const statusBadge = inTelegram
+    ? notifications.botNotificationsEnabled
+      ? { label: 'Активны', variant: 'success' as const }
+      : { label: 'На паузе', variant: 'secondary' as const }
+    : isPushActive
       ? { label: 'Активны', variant: 'success' as const }
       : pushCapability === 'denied'
         ? { label: 'Отключены в системе', variant: 'error' as const }
@@ -118,22 +129,32 @@ export function NotificationsSection() {
     });
   };
 
+  const handleToggleBotNotifications = (checked: boolean) => {
+    setPushMessage(null);
+    hapticsService.trigger(checked ? 'success' : 'tap');
+    void toggleBotNotifications(checked);
+  };
+
   const handleSendTestPush = async () => {
     hapticsService.trigger('tap');
     setIsSendingTest(true);
     setPushMessage(null);
     try {
-      const res = await sendTestPushNotification();
+      const res = inTelegram
+        ? await sendTelegramTestNotification()
+        : await sendTestPushNotification();
       if (res.ok) {
         hapticsService.trigger('success');
         setPushMessage({
           type: 'ok',
-          text: 'Тестовый пуш отправлен! Заблокируй экран или проверь шторку уведомлений.',
+          text: inTelegram
+            ? 'Тестовое напоминание отправлено в чат с ботом!'
+            : 'Тестовый пуш отправлен! Заблокируй экран или проверь шторку уведомлений.',
         });
       } else {
         setPushMessage({
           type: 'err',
-          text: res.error ?? 'Не удалось отправить тестовый пуш.',
+          text: res.error ?? 'Не удалось отправить тестовое напоминание.',
         });
       }
     } finally {
@@ -168,28 +189,47 @@ export function NotificationsSection() {
           </Badge>
         </div>
 
-        {/* Главный переключатель Push (двойной контур без технических полей URL/VAPID) */}
-        <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="text-xs font-semibold text-foreground">
-              Напоминания лисички (Push)
+        {/* Главный переключатель: в Telegram — напоминания бота в чат, в браузере/PWA — Web Push */}
+        {inTelegram ? (
+          <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground">
+                Напоминания от бота в чат
+              </div>
+              <div className="text-xs text-muted-foreground">
+                Сообщения от лисички в чате Telegram, если цель дня ещё не закрыта.
+              </div>
             </div>
-            <div className="text-xs text-muted-foreground">
-              Тихие нативные уведомления в стиле Duolingo, если цель дня ещё не закрыта.
+            <div className="flex shrink-0 items-center gap-2">
+              <Switch
+                checked={notifications.botNotificationsEnabled}
+                onCheckedChange={handleToggleBotNotifications}
+              />
             </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {isUpdatingPush && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
-            <Switch
-              checked={isPushActive}
-              disabled={isSwitchDisabled}
-              onCheckedChange={handleTogglePush}
-            />
-          </div>
-        </label>
+          </label>
+        ) : (
+          <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-foreground">
+                Напоминания лисички (Push)
+              </div>
+              <div className="text-xs text-muted-foreground">
+                Тихие нативные уведомления в стиле Duolingo, если цель дня ещё не закрыта.
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              {isUpdatingPush && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
+              <Switch
+                checked={isPushActive}
+                disabled={isSwitchDisabled}
+                onCheckedChange={handleTogglePush}
+              />
+            </div>
+          </label>
+        )}
 
-        {/* Контекстные подсказки по статусу getPushCapability() */}
-        {pushCapability === 'ios_needs_install' && (
+        {/* Контекстные подсказки по статусу getPushCapability() (только вне Telegram) */}
+        {!inTelegram && pushCapability === 'ios_needs_install' && (
           <Alert variant="info" className="rounded-xl">
             <Smartphone className="h-4 w-4" />
             <AlertTitle className="text-xs font-semibold">
@@ -224,7 +264,7 @@ export function NotificationsSection() {
           </Alert>
         )}
 
-        {pushCapability === 'denied' && (
+        {!inTelegram && pushCapability === 'denied' && (
           <Alert variant="warning" className="rounded-xl">
             <BellOff className="h-4 w-4" />
             <AlertTitle className="text-xs font-semibold">
@@ -240,7 +280,7 @@ export function NotificationsSection() {
           </Alert>
         )}
 
-        {pushCapability === 'unconfigured' && (
+        {!inTelegram && pushCapability === 'unconfigured' && (
           <Alert variant="default" className="rounded-xl">
             <Bell className="h-4 w-4" />
             <AlertTitle className="text-xs font-semibold">
@@ -269,7 +309,7 @@ export function NotificationsSection() {
           </Alert>
         )}
 
-        {pushCapability === 'unsupported' && (
+        {!inTelegram && pushCapability === 'unsupported' && (
           <Alert variant="default" className="rounded-xl">
             <BellOff className="h-4 w-4" />
             <AlertTitle className="text-xs font-semibold">
@@ -277,6 +317,18 @@ export function NotificationsSection() {
             </AlertTitle>
             <AlertDescription className="text-xs">
               Воспользуйся альтернативой ниже — ежедневным событием в Календаре (.ics).
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {inTelegram && !tgBotConfigured && (
+          <Alert variant="default" className="rounded-xl">
+            <Bell className="h-4 w-4" />
+            <AlertTitle className="text-xs font-semibold">
+              Синхронизация с ботом не подключена в этой сборке
+            </AlertTitle>
+            <AlertDescription className="text-xs">
+              Все тренировки и прогресс работают локально и через облако Telegram.
             </AlertDescription>
           </Alert>
         )}
@@ -299,8 +351,8 @@ export function NotificationsSection() {
           </Alert>
         )}
 
-        {/* Настройки расписания, режима и живое превью (когда Push активен) */}
-        {isPushActive && (
+        {/* Настройки расписания, режима и живое превью (когда Push или бот активен) */}
+        {showScheduleSettings && (
           <div className="animate-panel-in space-y-3.5 pt-1">
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -400,21 +452,23 @@ export function NotificationsSection() {
               </label>
             </div>
 
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={isSendingTest}
-              onClick={() => void handleSendTestPush()}
-              className="pressable min-h-11 w-full rounded-xl text-xs font-semibold"
-            >
-              {isSendingTest ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Send className="h-4 w-4" />
-              )}
-              Отправить тестовый пуш
-              <HapticOverlay disabled={isSendingTest} />
-            </Button>
+            {(!inTelegram || tgBotConfigured) && (
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={isSendingTest}
+                onClick={() => void handleSendTestPush()}
+                className="pressable min-h-11 w-full rounded-xl text-xs font-semibold"
+              >
+                {isSendingTest ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Send className="h-4 w-4" />
+                )}
+                {inTelegram ? 'Прислать тестовое напоминание в чат' : 'Отправить тестовый пуш'}
+                <HapticOverlay disabled={isSendingTest} />
+              </Button>
+            )}
           </div>
         )}
 

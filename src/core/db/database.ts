@@ -69,6 +69,7 @@ export interface NotificationSettings extends NotificationSchedulePreferences {
   pushEnabled: boolean;
   pushClientId: string;
   pushPromptDismissed: boolean;
+  botNotificationsEnabled: boolean;
 }
 
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
@@ -76,6 +77,7 @@ export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   pushEnabled: false,
   pushClientId: '',
   pushPromptDismissed: false,
+  botNotificationsEnabled: true,
 };
 
 export interface AppSettings {
@@ -299,10 +301,17 @@ export async function getAppSettings(): Promise<AppSettings> {
   const quietStartRaw = map.get('quietHoursStart');
   const quietEndRaw = map.get('quietHoursEnd');
 
+  const botNotifRaw = map.get('botNotificationsEnabled');
+  const botNotificationsEnabled =
+    botNotifRaw === undefined
+      ? DEFAULT_NOTIFICATION_SETTINGS.botNotificationsEnabled
+      : botNotifRaw === 'true';
+
   const notifications: NotificationSettings = {
     pushEnabled: map.get('pushEnabled') === 'true',
     pushClientId: map.get('pushClientId') || '',
     pushPromptDismissed: map.get('pushPromptDismissed') === 'true',
+    botNotificationsEnabled,
     nagLevel,
     reminderTime: isValidHhMm(reminderTimeRaw)
       ? reminderTimeRaw.trim()
@@ -381,6 +390,10 @@ export async function saveAppSettings(partial: Partial<AppSettings>): Promise<Ap
     { key: 'uiSoundsEnabled', value: String(merged.uiSoundsEnabled) },
     { key: 'pushEnabled', value: String(merged.notifications.pushEnabled) },
     { key: 'pushPromptDismissed', value: String(merged.notifications.pushPromptDismissed) },
+    {
+      key: 'botNotificationsEnabled',
+      value: String(merged.notifications.botNotificationsEnabled),
+    },
     { key: 'nagLevel', value: merged.notifications.nagLevel },
     { key: 'reminderTime', value: merged.notifications.reminderTime },
     { key: 'quietHoursStart', value: merged.notifications.quietHoursStart },

@@ -1,0 +1,19 @@
+name = "foxyeng-tg-bot-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+# Замените на origin вашего GitHub Pages (без завершающего /), например:
+# https://username.github.io
+ALLOWED_ORIGIN = "https://d9991677023-hub.github.io"
+
+# Полный URL развёрнутого Mini App FoxyEng для кнопки web_app
+APP_URL = "https://d9991677023-hub.github.io/FoxyEng/"
+
+# Замените id после выполнения `npx wrangler kv namespace create FOXY_TG_KV`
+[[kv_namespaces]]
+binding = "FOXY_TG_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[triggers]
+crons = ["*/30 * * * *"]

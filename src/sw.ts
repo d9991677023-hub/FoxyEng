@@ -4,7 +4,7 @@ import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, precacheAndRoute, type PrecacheEntry } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
-import { CacheFirst } from 'workbox-strategies';
+import { CacheFirst, NetworkFirst } from 'workbox-strategies';
 
 declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: Array<PrecacheEntry | string>;
@@ -36,6 +36,24 @@ interface PushSubscriptionChangeEventLike extends ExtendableEvent {
 clientsClaim();
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
+
+// Runtime-кэширование Telegram WebApp SDK (NetworkFirst с таймаутом 2с для мгновенного офлайна)
+registerRoute(
+  ({ url }) => url.origin === 'https://telegram.org' && url.pathname === '/js/telegram-web-app.js',
+  new NetworkFirst({
+    cacheName: 'foxyeng-tg-sdk-v1',
+    networkTimeoutSeconds: 2,
+    plugins: [
+      new ExpirationPlugin({
+        maxEntries: 2,
+        maxAgeSeconds: 30 * 24 * 60 * 60,
+      }),
+      new CacheableResponsePlugin({
+        statuses: [0, 200],
+      }),
+    ],
+  })
+);
 
 // Runtime-кэширование опциональных MP3-озвучек (отдельно от precache)
 registerRoute(

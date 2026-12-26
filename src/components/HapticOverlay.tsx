@@ -16,7 +16,12 @@ interface HapticOverlayProps {
 export function HapticOverlay({ disabled = false }: HapticOverlayProps) {
   const hapticsEnabled = useAppStore((s) => s.settings.hapticsEnabled);
 
-  if (disabled || !hapticsEnabled || !hapticsService.isIosTapticSupported()) {
+  if (
+    disabled ||
+    !hapticsEnabled ||
+    hapticsService.isTelegramHapticsSupported() ||
+    !hapticsService.isIosTapticSupported()
+  ) {
     return null;
   }
 

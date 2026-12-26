@@ -7,6 +7,7 @@ import {
 } from '../src/core/db/backup';
 import {
   db,
+  getAppSettings,
   saveAppSettings,
   type DailyStatEntry,
   type ReviewLogEntry,
@@ -118,6 +119,7 @@ async function seedRealisticDatabase(baseDate: Date) {
       pushEnabled: true,
       pushClientId: 'device-local-uuid-must-not-export',
       pushPromptDismissed: true,
+      botNotificationsEnabled: false,
       nagLevel: 'drama',
       reminderTime: '20:15',
       quietHoursStart: '23:30',
@@ -152,6 +154,9 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
     // User notification preferences ARE exported
     expect(data.tables.settings.find((s) => s.key === 'nagLevel')?.value).toBe('drama');
     expect(data.tables.settings.find((s) => s.key === 'reminderTime')?.value).toBe('20:15');
+    expect(
+      data.tables.settings.find((s) => s.key === 'botNotificationsEnabled')?.value
+    ).toBe('false');
     expect(data.tables.writingEntries.length).toBe(1);
 
     const beforeWipe = {
@@ -176,6 +181,7 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
 
     // Local device pushClientId is preserved across import
     expect((await db.settings.get('pushClientId'))?.value).toBe('target-phone-own-uuid');
+    expect((await getAppSettings()).notifications.botNotificationsEnabled).toBe(false);
 
     const afterImport = {
       cards: (await db.cards.toArray()).sort((a, b) => a.id.localeCompare(b.id)),
@@ -190,7 +196,7 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
     expect(afterImport).toEqual(beforeWipe);
   });
 
-  it('imports legacy v1 backups without writingEntries without error', async () => {
+  it('imports legacy v1 backups without writingEntries or botNotificationsEnabled cleanly', async () => {
     const legacyV1 = JSON.stringify({
       app: 'FoxyEng',
       schemaVersion: 1,
@@ -206,6 +212,7 @@ describe('backup export/import round-trip, v1 compatibility, and API-key privacy
     const summary = await importDatabaseBackup(legacyV1);
     expect(summary.writingEntriesCount).toBe(0);
     expect(await db.writingEntries.count()).toBe(0);
+    expect((await getAppSettings()).notifications.botNotificationsEnabled).toBe(true);
   });
 
   it('rejects corrupted JSON and foreign schemas without erasing existing data', async () => {

@@ -29,6 +29,7 @@ import { Mascot } from '@/components/Mascot';
 import { hapticsService } from '@/core/feedback/hapticsService';
 import { detectBrowserIosInstallEligible } from '@/core/pwa/iosInstall';
 import { SESSION_LENGTH_PRESETS } from '@/core/session/builder';
+import { isTelegramMiniApp } from '@/core/telegram/telegramService';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 
@@ -67,13 +68,14 @@ export function TodayView() {
 
   const [pushPromptError, setPushPromptError] = useState<string | null>(null);
 
+  const inTelegram = isTelegramMiniApp();
   const goalPct = Math.min(100, Math.round((todayCompletedDrills / Math.max(1, dailyGoal)) * 100));
   const goalReached = todayCompletedDrills >= dailyGoal;
   const preset = SESSION_LENGTH_PRESETS[sessionLength];
-  const showIosInstallHint = detectBrowserIosInstallEligible(iosInstallDismissed);
+  const showIosInstallHint = !inTelegram && detectBrowserIosInstallEligible(iosInstallDismissed);
   const hasCompletedWorkout = dailyStats.some((s) => s.sessionsCompleted > 0);
   const showPushPrompt =
-    pushCapability === 'ready' && hasCompletedWorkout && !pushPromptDismissed;
+    !inTelegram && pushCapability === 'ready' && hasCompletedWorkout && !pushPromptDismissed;
   const draftStepNumber = sessionDraft ? sessionDraft.currentIndex + 1 : 0;
   const draftTotalSteps = sessionDraft ? sessionDraft.items.length : 0;
 

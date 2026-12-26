@@ -37,6 +37,7 @@ import {
   REVIEW_RATINGS,
   type ReviewRating,
 } from '@/core/fsrs/scheduler';
+import { bindTelegramBackButton } from '@/core/telegram/telegramService';
 import { SpeakButton } from '@/features/audio/SpeakButton';
 import { GrammarRuleCard } from '@/features/grammar/GrammarView';
 import { useAppStore } from '@/store/useAppStore';
@@ -141,6 +142,26 @@ export function SessionView() {
     }
     setExitDialogOpen(true);
   }, [session, exitSession]);
+
+  const handleTelegramBack = useCallback(() => {
+    if (ruleSheetOpen) {
+      setRuleSheetOpen(false);
+      return;
+    }
+    if (exitDialogOpen) {
+      setExitDialogOpen(false);
+      return;
+    }
+    if (session?.completed) {
+      void exitSession();
+      return;
+    }
+    handleRequestExit();
+  }, [ruleSheetOpen, exitDialogOpen, session?.completed, exitSession, handleRequestExit]);
+
+  useEffect(() => {
+    return bindTelegramBackButton(true, handleTelegramBack);
+  }, [handleTelegramBack]);
 
   const handleReplayAudio = useCallback(() => {
     if (!currentItem || currentItem.stage === 'micro_rule' || currentItem.stage === 'dialogue') {

@@ -6,6 +6,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Mascot } from '@/components/Mascot';
 import { cn } from '@/lib/utils';
+import {
+  bindTelegramBackButton,
+  bindTelegramSafeAreaEvents,
+  initTelegramApp,
+} from './core/telegram/telegramService';
 import { useAppStore, type AppTab } from './store/useAppStore';
 import { TodayView } from './features/today/TodayView';
 import { GrammarView } from './features/grammar/GrammarView';
@@ -49,6 +54,7 @@ export default function App() {
   const error = useAppStore((s) => s.error);
   const theme = useAppStore((s) => s.settings.theme);
   const activeTab = useAppStore((s) => s.activeTab);
+  const selectedGrammarId = useAppStore((s) => s.selectedGrammarId);
   const session = useAppStore((s) => s.session);
   const isWritingOpen = useAppStore((s) => s.isWritingOpen);
   const isPlacementOpen = useAppStore((s) => s.isPlacementOpen);
@@ -57,6 +63,9 @@ export default function App() {
   const initialize = useAppStore((s) => s.initialize);
   const clearError = useAppStore((s) => s.clearError);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
+  const setSelectedGrammarId = useAppStore((s) => s.setSelectedGrammarId);
+  const closeWriting = useAppStore((s) => s.closeWriting);
+  const closePlacement = useAppStore((s) => s.closePlacement);
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
@@ -68,15 +77,43 @@ export default function App() {
   }, [initialize]);
 
   useEffect(() => {
+    return bindTelegramSafeAreaEvents();
+  }, []);
+
+  useEffect(() => {
     if (theme !== 'system' || typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
       document.documentElement.classList.toggle('dark', mq.matches);
+      initTelegramApp(mq.matches);
     };
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
   }, [theme]);
+
+  useEffect(() => {
+    if (session) return;
+    if (isPlacementOpen) {
+      return bindTelegramBackButton(true, closePlacement);
+    }
+    if (isWritingOpen) {
+      return bindTelegramBackButton(true, closeWriting);
+    }
+    if (activeTab === 'grammar' && selectedGrammarId !== null) {
+      return bindTelegramBackButton(true, () => setSelectedGrammarId(null));
+    }
+    return bindTelegramBackButton(false, () => {});
+  }, [
+    session,
+    isPlacementOpen,
+    isWritingOpen,
+    activeTab,
+    selectedGrammarId,
+    closePlacement,
+    closeWriting,
+    setSelectedGrammarId,
+  ]);
 
   const activeMistakesCount = activeMistakes.filter((m) => drillById.has(m.drillId)).length;
   const isSessionInProgress = Boolean(session && !session.completed);

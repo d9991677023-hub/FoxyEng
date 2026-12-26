@@ -115,6 +115,10 @@
   --duration-enter: 220ms;
   --duration-progress: 240ms;
   --duration-shake: 220ms;
+
+  /* Safe area tokens (Safari env() fallback, overridden inside Telegram Mini App) */
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .dark {
@@ -220,13 +224,13 @@
   }
 }
 
-/* ─── Safe-area utilities for iOS notch and Home Indicator ─── */
+/* ─── Safe-area utilities for iOS notch, Home Indicator, and Telegram Mini App ─── */
 @utility pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
+  padding-top: var(--app-safe-top, env(safe-area-inset-top, 0px));
 }
 
 @utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: var(--app-safe-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 @utility pl-safe {
@@ -243,12 +247,12 @@
 }
 
 @utility py-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-top: var(--app-safe-top, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--app-safe-bottom, env(safe-area-inset-bottom, 0px));
 }
 
 @utility pb-safe-nav {
-  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(5.25rem + var(--app-safe-bottom, env(safe-area-inset-bottom, 0px)));
 }
 
 /* ─── GPU-only Motion Keyframes & Interaction Utilities ─── */

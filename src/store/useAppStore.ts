@@ -93,6 +93,18 @@ import {
   type PushCapability,
 } from '../core/notifications/pushClient';
 import { requestPersistentStorage, type StoragePersistenceStatus } from '../core/pwa/storagePersistence';
+import {
+  buildTelegramBotSyncPayload,
+  sendTelegramTestReminder,
+  syncTelegramBotStatus,
+} from '../core/telegram/botSync';
+import {
+  getTelegramCloudBackupMeta,
+  restoreBackupFromTelegramCloud,
+  saveBackupToTelegramCloud,
+  type CloudBackupMeta,
+} from '../core/telegram/cloudBackup';
+import { initTelegramApp, isTelegramMiniApp } from '../core/telegram/telegramService';
 import type { VerbTrainerMode } from '../core/verbs/trainer';
 import type { LlmConfig } from '../core/writing/llmClient';
 
@@ -168,6 +180,8 @@ interface AppStore {
   storagePersistence: StoragePersistenceStatus;
   pushCapability: PushCapability;
   isUpdatingPush: boolean;
+  tgCloudBackupMeta: CloudBackupMeta | null;
+  isSyncingTgCloud: boolean;
   todayCompletedDrills: number;
   drillMistakeCounts: Record<string, number>;
   selectedGrammarId: string | null;
@@ -204,10 +218,16 @@ interface AppStore {
   setUiSoundsEnabled: (enabled: boolean) => Promise<void>;
   refreshPushCapability: () => Promise<PushCapability>;
   toggleWebPush: (enable: boolean) => Promise<EnableWebPushResult>;
+  toggleBotNotifications: (enabled: boolean) => Promise<void>;
   updateNotificationPreferences: (partial: Partial<NotificationSchedulePreferences>) => Promise<void>;
   dismissPushPrompt: () => Promise<void>;
   sendTestPushNotification: () => Promise<{ ok: boolean; error?: string }>;
   syncPushNow: () => Promise<boolean>;
+  syncTelegramBotNow: () => Promise<boolean>;
+  sendTelegramTestNotification: () => Promise<{ ok: boolean; error?: string }>;
+  refreshTgCloudBackupMeta: () => Promise<CloudBackupMeta | null>;
+  saveBackupToTgCloud: () => Promise<CloudBackupMeta>;
+  restoreBackupFromTgCloud: () => Promise<ImportSummary>;
   updateLlmSettings: (partial: Partial<LlmConfig>) => Promise<void>;
   cacheOfflineAudio: () => Promise<PrecacheProgress>;
   togglePack: (packId: string) => Promise<void>;
@@ -244,6 +264,7 @@ function applyThemeToDocument(theme: ThemeMode): void {
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
   document.documentElement.classList.toggle('dark', isDark);
+  initTelegramApp(isDark);
 }
 
 function computeBackupReminder(
@@ -440,6 +461,8 @@ export const useAppStore = create<AppStore>((set, get) => ({
   storagePersistence: 'unknown',
   pushCapability: getPushCapability({ isSubscribed: false }),
   isUpdatingPush: false,
+  tgCloudBackupMeta: null,
+  isSyncingTgCloud: false,
   todayCompletedDrills: 0,
   drillMistakeCounts: {},
   selectedGrammarId: null,
@@ -500,22 +523,30 @@ export const useAppStore = create<AppStore>((set, get) => ({
         void clearAppBadgeSafely();
       }
 
-      void resolvePushCapability().then(async (capability) => {
-        const shouldBeEnabled = capability === 'subscribed';
-        set({ pushCapability: capability });
-        if (snapshot.settings.notifications.pushEnabled !== shouldBeEnabled && capability !== 'unconfigured') {
-          const syncedSettings = await saveAppSettings({
-            notifications: {
-              ...snapshot.settings.notifications,
-              pushEnabled: shouldBeEnabled,
-            },
-          });
-          set({ settings: syncedSettings });
-        }
-        if (capability === 'subscribed') {
-          void get().syncPushNow();
-        }
-      });
+      if (isTelegramMiniApp()) {
+        void get().syncTelegramBotNow();
+        void get().refreshTgCloudBackupMeta();
+      } else {
+        void resolvePushCapability().then(async (capability) => {
+          const shouldBeEnabled = capability === 'subscribed';
+          set({ pushCapability: capability });
+          if (
+            snapshot.settings.notifications.pushEnabled !== shouldBeEnabled &&
+            capability !== 'unconfigured'
+          ) {
+            const syncedSettings = await saveAppSettings({
+              notifications: {
+                ...snapshot.settings.notifications,
+                pushEnabled: shouldBeEnabled,
+              },
+            });
+            set({ settings: syncedSettings });
+          }
+          if (capability === 'subscribed') {
+            void get().syncPushNow();
+          }
+        });
+      }
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Не удалось инициализировать приложение',
@@ -778,6 +809,15 @@ export const useAppStore = create<AppStore>((set, get) => ({
     }
   },
 
+  toggleBotNotifications: async (enabled) => {
+    const current = get().settings.notifications;
+    const updated = await saveAppSettings({
+      notifications: { ...current, botNotificationsEnabled: enabled },
+    });
+    set({ settings: updated });
+    void get().syncTelegramBotNow();
+  },
+
   updateNotificationPreferences: async (partial) => {
     const current = get().settings.notifications;
     const updated = await saveAppSettings({
@@ -787,6 +827,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
     if (updated.notifications.pushEnabled) {
       void get().syncPushNow();
     }
+    void get().syncTelegramBotNow();
   },
 
   dismissPushPrompt: async () => {
@@ -800,6 +841,75 @@ export const useAppStore = create<AppStore>((set, get) => ({
   sendTestPushNotification: async () => {
     const clientId = get().settings.notifications.pushClientId;
     return sendTestPush(clientId);
+  },
+
+  syncTelegramBotNow: async () => {
+    if (!isTelegramMiniApp()) {
+      return false;
+    }
+    const state = get();
+    const { notifications, dailyGoal } = state.settings;
+    const now = new Date();
+    const completedToday = isDailyTargetCompleted(state.dailyStats, dailyGoal, now);
+    const weakTopic = findWeakestTopicTitle(state.catalog, state.cards, state.reviewLogs);
+    const payload = buildTelegramBotSyncPayload({
+      completedToday,
+      streak: state.streak,
+      dueCount: state.dueCardsCount,
+      weakTopic,
+      nagLevel: notifications.nagLevel,
+      reminderTime: notifications.reminderTime,
+      quietHoursStart: notifications.quietHoursStart,
+      quietHoursEnd: notifications.quietHoursEnd,
+      botNotificationsEnabled: notifications.botNotificationsEnabled,
+      now,
+    });
+    return syncTelegramBotStatus(payload);
+  },
+
+  sendTelegramTestNotification: async () => {
+    return sendTelegramTestReminder();
+  },
+
+  refreshTgCloudBackupMeta: async () => {
+    const meta = await getTelegramCloudBackupMeta();
+    set({ tgCloudBackupMeta: meta });
+    return meta;
+  },
+
+  saveBackupToTgCloud: async () => {
+    set({ isSyncingTgCloud: true });
+    try {
+      const meta = await saveBackupToTelegramCloud();
+      set({ tgCloudBackupMeta: meta });
+      await get().refreshData();
+      return meta;
+    } finally {
+      set({ isSyncingTgCloud: false });
+    }
+  },
+
+  restoreBackupFromTgCloud: async () => {
+    set({ isSyncingTgCloud: true });
+    try {
+      const { meta, summary } = await restoreBackupFromTelegramCloud();
+      const settings = await getAppSettings();
+      const catalog = await loadPacks(settings.activePackIds);
+      await ensureCardsSeeded(
+        catalog.grammarNodes.map((g) => g.id),
+        catalog.lexemes.map((l) => l.id)
+      );
+      set({
+        catalog,
+        activePackIds: catalog.packs.map((p) => p.id),
+        tgCloudBackupMeta: meta,
+      });
+      await get().refreshData();
+      void get().syncTelegramBotNow();
+      return summary;
+    } finally {
+      set({ isSyncingTgCloud: false });
+    }
   },
 
   updateLlmSettings: async (partial) => {
@@ -1097,6 +1207,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       await markSessionCompleted();
       await get().refreshData();
       void get().syncPushNow();
+      void get().syncTelegramBotNow();
     } catch (err) {
       set({
         error: err instanceof Error ? err.message : 'Ошибка завершения диалога',
@@ -1208,6 +1319,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         afterState.todayCompletedDrills >= afterState.settings.dailyGoal;
       if (isFinished || justReachedGoal) {
         void get().syncPushNow();
+        void get().syncTelegramBotNow();
       }
     } catch (err) {
       set({

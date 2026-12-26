@@ -13,6 +13,9 @@ import {
   ChevronDown,
   KeyRound,
   Loader2,
+  Cloud,
+  CloudUpload,
+  CloudDownload,
 } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -36,7 +39,10 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import type { ThemeMode } from '@/core/db/database';
+import { hapticsService } from '@/core/feedback/hapticsService';
 import { SESSION_LENGTH_PRESETS, type SessionLength } from '@/core/session/builder';
+import { isTelegramCloudStorageAvailable } from '@/core/telegram/cloudBackup';
+import { isTelegramMiniApp } from '@/core/telegram/telegramService';
 import { testLlmConnection, type LlmProviderType } from '@/core/writing/llmClient';
 import { useAppStore } from '@/store/useAppStore';
 import { ProgressDashboard } from '@/features/progress/ProgressDashboard';
@@ -67,9 +73,16 @@ export function SettingsView() {
   const exportBackup = useAppStore((s) => s.exportBackup);
   const importBackup = useAppStore((s) => s.importBackup);
   const resetProgress = useAppStore((s) => s.resetProgress);
+  const tgCloudBackupMeta = useAppStore((s) => s.tgCloudBackupMeta);
+  const isSyncingTgCloud = useAppStore((s) => s.isSyncingTgCloud);
+  const saveBackupToTgCloud = useAppStore((s) => s.saveBackupToTgCloud);
+  const restoreBackupFromTgCloud = useAppStore((s) => s.restoreBackupFromTgCloud);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(
+    null
+  );
+  const [cloudMessage, setCloudMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null
   );
   const [llmOpen, setLlmOpen] = useState(false);
@@ -78,6 +91,8 @@ export function SettingsView() {
   const [llmTestStatus, setLlmTestStatus] = useState<{ type: 'ok' | 'err'; text: string } | null>(
     null
   );
+  const inTelegram = isTelegramMiniApp();
+  const tgCloudAvailable = inTelegram && isTelegramCloudStorageAvailable();
 
   const totalCompleted = dailyStats.reduce((sum, s) => sum + s.completedDrills, 0);
   const totalCorrect = dailyStats.reduce((sum, s) => sum + s.correctDrills, 0);
@@ -116,6 +131,44 @@ export function SettingsView() {
       });
     } finally {
       event.target.value = '';
+    }
+  };
+
+  const handleSaveToTgCloud = async () => {
+    hapticsService.trigger('tap');
+    setCloudMessage(null);
+    try {
+      const meta = await saveBackupToTgCloud();
+      hapticsService.trigger('success');
+      setCloudMessage({
+        type: 'ok',
+        text: `Прогресс сохранён в облако Telegram (фрагментов: ${meta.chunks}, API-ключи исключены).`,
+      });
+    } catch (err) {
+      hapticsService.trigger('error');
+      setCloudMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Не удалось сохранить прогресс в Telegram.',
+      });
+    }
+  };
+
+  const handleRestoreFromTgCloud = async () => {
+    hapticsService.trigger('tap');
+    setCloudMessage(null);
+    try {
+      const summary = await restoreBackupFromTgCloud();
+      hapticsService.trigger('success');
+      setCloudMessage({
+        type: 'ok',
+        text: `Восстановлено из Telegram: ${summary.cardsCount} карточек, ${summary.reviewLogsCount} записей, ${summary.writingEntriesCount} писем.`,
+      });
+    } catch (err) {
+      hapticsService.trigger('error');
+      setCloudMessage({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Не удалось восстановить прогресс из Telegram.',
+      });
     }
   };
 
@@ -591,6 +644,75 @@ export function SettingsView() {
 
           {/* Vocabulary Anki / CSV export */}
           <VocabularyExportSection />
+
+          {/* Telegram CloudStorage Backup (only inside Telegram Mini App) */}
+          {inTelegram && (
+            <Card className="rounded-2xl">
+              <CardPanel className="space-y-3 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 className="text-sm font-semibold text-foreground">Облако Telegram</h2>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {tgCloudBackupMeta
+                        ? `Сохранено: ${new Date(tgCloudBackupMeta.updatedAt).toLocaleString('ru-RU')} (${tgCloudBackupMeta.chunks} ч.)`
+                        : tgCloudAvailable
+                          ? 'В облаке Telegram ещё нет сохранённой копии'
+                          : 'Облако Telegram недоступно в этой версии клиента'}
+                    </p>
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      Синхронизация прогресса между устройствами (API-ключи исключены).
+                    </p>
+                  </div>
+                  <Cloud className="h-4 w-4 shrink-0 text-primary" />
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <Button
+                    size="lg"
+                    disabled={!tgCloudAvailable || isSyncingTgCloud}
+                    onClick={() => void handleSaveToTgCloud()}
+                    className="pressable min-h-12 rounded-xl text-xs font-semibold"
+                  >
+                    {isSyncingTgCloud ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <CloudUpload className="h-4 w-4" />
+                    )}
+                    Сохранить прогресс в Telegram
+                  </Button>
+
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    disabled={!tgCloudAvailable || !tgCloudBackupMeta || isSyncingTgCloud}
+                    onClick={() => void handleRestoreFromTgCloud()}
+                    className="pressable min-h-12 rounded-xl text-xs font-semibold"
+                  >
+                    <CloudDownload className="h-4 w-4" />
+                    Восстановить из Telegram
+                  </Button>
+                </div>
+
+                {cloudMessage && (
+                  <Alert
+                    variant={cloudMessage.type === 'ok' ? 'success' : 'error'}
+                    className="animate-panel-in rounded-xl py-2.5"
+                  >
+                    <AlertDescription
+                      className={cn(
+                        'text-xs font-medium',
+                        cloudMessage.type === 'ok'
+                          ? 'text-success-foreground'
+                          : 'text-destructive-foreground'
+                      )}
+                    >
+                      {cloudMessage.text}
+                    </AlertDescription>
+                  </Alert>
+                )}
+              </CardPanel>
+            </Card>
+          )}
 
           {/* JSON Backup */}
           <Card className="rounded-2xl">
