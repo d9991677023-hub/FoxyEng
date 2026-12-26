@@ -13,7 +13,7 @@ APP_URL = "https://d9991677023-hub.github.io/FoxyEng/"
 # Замените id после выполнения `npx wrangler kv namespace create FOXY_TG_KV`
 [[kv_namespaces]]
 binding = "FOXY_TG_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "45e50d429c274d5394a61ad27c7c01ed"
 
 [triggers]
 crons = ["*/30 * * * *"]
